@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph Client["Browser Client — Static React 19 SPA"]
+        UI["React 19 + Tailwind CSS 4 UI<br/>Landing, Simulator, Guide, Architecture, Diary, Releases, Feedback"]
+        Engine["Pure TypeScript Engine (src/engine/)<br/>sankeyModel, policyEvents, conservation, stressTest, bvgCalculator, careSafetyModel"]
+        Charts["Apache ECharts 6 (echarts/core)<br/>Tree-shaken Sankey, Line, Bar, Waterfall (#FFFFFF export)"]
+        I18n["react-i18next + Intl.NumberFormat<br/>EN / FR / DE / IT / RM (CHF Swiss locales)"]
+        Codec["Stateless URL Codec (scenarioCodec.ts)<br/>lz-string + zod (#s=..., 2,000-char limit)"]
+        ArchViewer["Lazy /architecture Viewer<br/>Dynamic import('mermaid') + strict SVG"]
+        UI --> Engine
+        UI --> Charts
+        UI --> I18n
+        UI <--> Codec
+        UI -.->|"on /architecture"| ArchViewer
+    end
+
+    subgraph Worker["In-Browser BI Web Worker (Lazy-Loaded)"]
+        DuckDB["@duckdb/duckdb-wasm (mvp / eh bundles)<br/>src/workers/duckdb.worker.ts — No COOP/COEP required"]
+        Parquet["Helvetic_Pact_Flows.parquet Export"]
+        SQLExplorer["Read-Only SQL Explorer<br/>SELECT / WITH / DESCRIBE / SHOW"]
+        DuckDB --> Parquet
+        DuckDB --> SQLExplorer
+    end
+
+    subgraph CF["Cloudflare Workers Builds (wrangler.jsonc)"]
+        CFWorker["Edge Worker Entry (worker/index.ts)<br/>compatibility_date: 2026-12-20"]
+        Assets["ASSETS Binding (./dist)<br/>not_found_handling: single-page-application"]
+        FeedbackAPI["POST /api/feedback<br/>functions/api/feedback.ts (FEEDBACK_WEBHOOK_URL)"]
+        CFWorker -->|"GET / static & SPA routes"| Assets
+        CFWorker -->|"POST /api/feedback"| FeedbackAPI
+    end
+
+    subgraph Warehouse["Optional BI Data Warehouse"]
+        Sync["npm run db:sync (db/sync-neon.mjs)<br/>Transactional DDL + Seed + Views"]
+        Neon[("Neon Serverless PostgreSQL<br/>6 Tables + v_bi_annual_flows + v_bi_kpis")]
+        ExtBI["External BI Tools<br/>Metabase, Apache Superset, Looker Studio"]
+        Sync --> Neon --> ExtBI
+    end
+
+    CFWorker -->|"Serves static SPA bundle"| Client
+    UI -.->|"On Parquet export / SQL Explorer"| DuckDB
+    UI -->|"Zero-tracker feedback POST"| FeedbackAPI

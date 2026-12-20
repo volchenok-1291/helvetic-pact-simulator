@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Helvetic Pact Simulator",
+    "version": "1.0.0",
+    "description": "Open, accessible Swiss direct-democracy simulator for AI & automation impact on social protection flows (2025-2035), 2nd-pillar pensions, healthcare workforce, and fiscal reforms.",
+    "licenses": {
+      "code": "MIT",
+      "data": "CC BY 4.0"
+    }
+  },
+  "hosting": {
+    "provider": "Cloudflare Workers Builds",
+    "configFile": "wrangler.jsonc",
+    "workerEntry": "worker/index.ts",
+    "assetsDirectory": "./dist",
+    "assetsBinding": "ASSETS",
+    "notFoundHandling": "single-page-application",
+    "apiRoutes": [
+      {
+        "method": "POST",
+        "path": "/api/feedback",
+        "handler": "functions/api/feedback.ts",
+        "envVars": ["FEEDBACK_WEBHOOK_URL"]
+      }
+    ]
+  },
+  "techStack": [
+    {
+      "layer": "UI Framework",
+      "name": "React",
+      "version": "^19.0.0",
+      "role": "Component UI, hooks, and lazy route/page splitting",
+      "rationale": "Modern concurrent rendering with zero runtime CSS-in-JS overhead"
+    },
+    {
+      "layer": "Language",
+      "name": "TypeScript",
+      "version": "^5.7.3",
+      "role": "Strict-mode type safety across engine, state, data, and UI",
+      "rationale": "Catches schema and flow-model regressions at compile time"
+    },
+    {
+      "layer": "Build Tool",
+      "name": "Vite",
+      "version": "6.x",
+      "role": "ESBuild/Rollup bundler, manualChunks, ES Web Workers, ?raw asset imports",
+      "rationale": "Fast dev HMR and deterministic chunk isolation for ECharts, Mermaid, and DuckDB"
+    },
+    {
+      "layer": "Styling",
+      "name": "Tailwind CSS",
+      "version": "^4.0.9",
+      "role": "Utility-first Swiss editorial design system (#D52B1E / #FFFFFF)",
+      "rationale": "Minimal CSS bundle with consistent spacing and responsive breakpoints"
+    },
+    {
+      "layer": "Charts",
+      "name": "Apache ECharts",
+      "version": "^6.0.0",
+      "role": "Selective tree-shaken imports (echarts/core) for Sankey, Line, Bar, Waterfall, Tree",
+      "rationale": "Fixed-column Sankey layout and #FFFFFF PNG/SVG export without Plotly or D3 bloat"
+    },
+    {
+      "layer": "Architecture Diagrams",
+      "name": "Mermaid",
+      "version": "^13.0.0",
+      "role": "Lazy-loaded strict-mode SVG rendering from docs/diagrams/*.mmd",
+      "rationale": "Single-source diagrams usable in GitHub, VS Code, docs, and the /architecture page"
+    },
+    {
+      "layer": "Icons",
+      "name": "Lucide React",
+      "version": "^0.475.0",
+      "role": "Tree-shaken SVG UI icons",
+      "rationale": "Crisp, consistent stroke icons with zero font-loading overhead"
+    },
+    {
+      "layer": "Validation & URL Codec",
+      "name": "Zod + LZ-String",
+      "version": "^3.24.2 / ^1.5.0",
+      "role": "Runtime schema validation and compressed #s=... URL state under 2,000 chars",
+      "rationale": "Stateless scenario sharing without server-side session storage"
+    },
+    {
+      "layer": "Internationalization",
+      "name": "i18next + react-i18next",
+      "version": "^24.2.3 / ^15.4.1",
+      "role": "5-language UI (en, fr, de, it, rm) with Intl.NumberFormat Swiss locales (*-CH, CHF)",
+      "rationale": "Full national language parity including Rumantsch Grischun"
+    },
+    {
+      "layer": "In-Browser BI",
+      "name": "DuckDB-WASM",
+      "version": "^1.29.0",
+      "role": "Lazy Web Worker (mvp/eh) for Parquet export and read-only SQL Explorer",
+      "rationale": "Cloudflare-safe (no COOP/COEP headers) and excluded from main entry bundle"
+    },
+    {
+      "layer": "BI Warehouse",
+      "name": "Neon PostgreSQL + pg",
+      "version": "^8.14.1",
+      "role": "Idempotent SQL schema, seed, and star-schema views (v_bi_annual_flows, v_bi_kpis)",
+      "rationale": "Direct connection for Metabase, Apache Superset, and Looker Studio"
+    },
+    {
+      "layer": "Testing & QA",
+      "name": "Vitest + Node Audit Scripts",
+      "version": "^3.0.7",
+      "role": "Math invariants, i18n parity/glossary audit, static WCAG/bundle audit, link checks",
+      "rationale": "Automated guardrails prevent silent math drift, untranslated keys, or bundle bloat"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "01-system-deployment",
+      "file": "docs/diagrams/01-system-deployment.mmd",
+      "diagramType": "flowchart",
+      "title": "System & Deployment Architecture",
+      "covers": [
+        "Browser Static SPA",
+        "Cloudflare Workers Builds",
+        "ASSETS binding",
+        "POST /api/feedback",
+        "DuckDB-WASM Web Worker",
+        "Neon PostgreSQL"
+      ]
+    },
+    {
+      "id": "02-simulation-engine-dataflow",
+      "file": "docs/diagrams/02-simulation-engine-dataflow.mmd",
+      "diagramType": "flowchart",
+      "title": "Pure Simulation Engine & Math Dataflow",
+      "covers": [
+        "Anchor interpolation",
+        "Guardrail #1 (no double-counting)",
+        "Guardrail #2 (flow conservation)",
+        "Compenswiss AHV reserve",
+        "Stress test",
+        "BVG cliff",
+        "Care & safety"
+      ]
+    },
+    {
+      "id": "03-frontend-state-i18n",
+      "file": "docs/diagrams/03-frontend-state-i18n.mmd",
+      "diagramType": "flowchart",
+      "title": "Frontend, State, URL Codec & i18n Architecture",
+      "covers": [
+        "RouterProvider",
+        "useSimulatorStore",
+        "scenarioCodec",
+        "i18next (EN/FR/DE/IT/RM)",
+        "EChartCanvas",
+        "MermaidDiagram"
+      ]
+    },
+    {
+      "id": "04-data-lineage-bi-pipeline",
+      "file": "docs/diagrams/04-data-lineage-bi-pipeline.mmd",
+      "diagramType": "flowchart",
+      "title": "Data Lineage, Neon Schema & BI Export Pipeline",
+      "covers": [
+        "VERIFIED_SOURCES",
+        "Git-tracked seeds",
+        "DuckDB-WASM Parquet/SQL",
+        "Neon PostgreSQL views"
+      ]
+    },
+    {
+      "id": "05-neon-database-erd",
+      "file": "docs/diagrams/05-neon-database-erd.mmd",
+      "diagramType": "erDiagram",
+      "title": "Neon PostgreSQL Schema & BI Views ERD",
+      "covers": [
+        "sources",
+        "parameter_baselines",
+        "statutory_thresholds",
+        "sankey_baseline_flows",
+        "policy_event_templates",
+        "saved_scenarios",
+        "v_bi_annual_flows",
+        "v_bi_kpis"
+      ]
+    }
+  ],
+  "modules": [
+    { "path": "src/engine/", "purpose": "Pure TypeScript simulation math, flow conservation, policy events, stress test, BVG cliff, care/safety, and URL codec" },
+    { "path": "src/data/", "purpose": "Verified institutional sources, anchor baselines (2025-2035), presets, policy templates, diary entries, releases, and architecture manifest loader" },
+    { "path": "src/state/", "purpose": "useSimulatorStore hook connecting ScenarioConfig, memoized trajectories, URL hash sync, and source drawer" },
+    { "path": "src/router/", "purpose": "Lightweight History API router with legacy /#s=... redirect" },
+    { "path": "src/components/", "purpose": "Layout shell, 5 simulator tabs, common ECharts wrapper, and lazy MermaidDiagram viewer" },
+    { "path": "src/pages/", "purpose": "Top-level route pages (Landing, Simulator, Guide, Architecture, Diary, Releases, Feedback)" },
+    { "path": "src/workers/", "purpose": "Isolated DuckDB-WASM Web Worker for Parquet export and read-only SQL" },
+    { "path": "src/i18n/", "purpose": "5-language locale bundles (en, fr, de, it, rm) and Swiss CHF formatters" },
+    { "path": "worker/", "purpose": "Cloudflare Workers Builds entry (worker/index.ts) routing /api/feedback and ASSETS" },
+    { "path": "functions/api/", "purpose": "Zero-tracker feedback endpoint handler (feedback.ts)" },
+    { "path": "db/", "purpose": "Neon-compatible PostgreSQL DDL (schema.sql), seed data (seed.sql), BI views (bi_views.sql), and sync script" },
+    { "path": "scripts/", "purpose": "Automated i18n, static security/WCAG/bundle hygiene, and external link auditors" },
+    { "path": "docs/", "purpose": "Git-tracked architecture, functional spec, tech stack, contributor blueprint, .mmd diagrams, and architecture.json" }
+  ],
+  "invariants": [
+    "Pure TypeScript engine (src/engine/) is completely decoupled from React UI components.",
+    "Guardrail #1: No double-counting between Tab 1 primary levers and Tab 4 policy events.",
+    "Guardrail #2: Strict per-institution flow conservation (sumIn === sumOut) and non-negative Sankey links (> 0.001).",
+    "Lazy-loading hygiene: Both duckdb.worker and mermaid must remain excluded from the main index-*.js bundle.",
+    "Stateless URL sharing: Compressed #s=... URLs must stay under 2,000 characters with graceful JSON fallback.",
+    "5-language parity: EN/FR/DE/IT/RM with FR/IT AI-vs-IA and CSIAS/COSAS terminology enforcement.",
+    "Privacy-first: Zero analytics cookies or third-party trackers."
+  ],
+  "qaCommands": [
+    "npm run typecheck",
+    "npm run test",
+    "npm run test:i18n",
+    "npm run build",
+    "npm run test:static",
+    "npm run test:links"
+  ]
+}

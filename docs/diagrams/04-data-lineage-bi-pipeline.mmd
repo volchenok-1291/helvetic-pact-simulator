@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph Sources["Verified Primary Sources (src/data/sources.ts)"]
+        S1["Official Federal / Cantonal<br/>BSV, BFS, EFV, SECO, Compenswiss, OAK BV, Obsan, SUVA"]
+        S2["Academic / Industry Studies<br/>ETH / KOF, McKinsey, Avenir Suisse, BG BAU"]
+        S3["Citizen-Proposed Scenarios<br/>Five-Pillar Rebalancing, Helvetic Pact 2.0 (Illustrative)"]
+    end
+
+    subgraph Seeds["Git-Tracked Data & Seeds"]
+        TS["TypeScript Data Modules<br/>baselines.ts, presets.ts, policyTemplates.ts"]
+        SQL["PostgreSQL Seed Files<br/>db/schema.sql, db/seed.sql, db/bi_views.sql"]
+    end
+
+    subgraph BrowserBI["Track A: In-Browser BI (Zero Backend Required)"]
+        SimRows["AnnualFlowResult[] -> FlowRow[]"]
+        Worker["src/workers/duckdb.worker.ts<br/>v_bi_annual_flows table"]
+        OutBrowser["Parquet Download (.parquet)<br/>Read-Only SQL Explorer<br/>JSON Scenario Export"]
+        SimRows --> Worker --> OutBrowser
+    end
+
+    subgraph WarehouseBI["Track B: Neon PostgreSQL Warehouse"]
+        SyncScript["npm run db:sync (db/sync-neon.mjs)"]
+        NeonDB[("Neon PostgreSQL<br/>v_bi_annual_flows & v_bi_kpis")]
+        ExtTools["Metabase / Apache Superset / Looker Studio"]
+        SyncScript --> NeonDB --> ExtTools
+    end
+
+    S1 --> TS
+    S2 --> TS
+    S3 --> TS
+    S1 --> SQL
+    S2 --> SQL
+    S3 --> SQL
+
+    TS --> SimRows
+    SQL --> SyncScript
