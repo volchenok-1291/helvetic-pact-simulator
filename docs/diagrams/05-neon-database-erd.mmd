@@ -1,0 +1,101 @@
+erDiagram
+    sources {
+        TEXT id PK
+        TEXT institution
+        TEXT document_title
+        TEXT data_type "official_actual | official_forecast | industry_study | scenario_assumption"
+        TEXT lineage_group "Official Federal/Cantonal | Academic/Industry Study | Citizen-Proposed Scenario"
+        TEXT thematic_category
+        DATE published_date
+        TEXT data_vintage
+        TEXT key_figures
+        TEXT url
+    }
+
+    parameter_baselines {
+        TEXT param_key PK
+        TEXT category
+        TEXT label_en
+        NUMERIC value
+        TEXT unit
+        TEXT data_type
+        TEXT source_id FK
+    }
+
+    statutory_thresholds {
+        SERIAL id PK
+        TEXT param_key "UQ(param_key, effective_from_year)"
+        INTEGER effective_from_year
+        NUMERIC value
+        TEXT unit
+        TEXT notes
+        TEXT source_id FK
+    }
+
+    sankey_baseline_flows {
+        SERIAL id PK
+        TEXT scenario_key "baseline | high_disruption"
+        INTEGER year "2025..2035"
+        TEXT stage "input_to_institution | institution_to_output"
+        TEXT source_node
+        TEXT target_node
+        NUMERIC chf_bn ">= 0"
+        TEXT source_id FK
+    }
+
+    policy_event_templates {
+        TEXT event_key PK
+        TEXT name_en
+        TEXT package_group "five_pillar | pact_2_0 | standalone"
+        INTEGER default_start_year "2026..2035"
+        TEXT formula_type
+        JSONB default_params
+        NUMERIC benchmark_yield_bn
+        TEXT data_type
+        TEXT source_id FK
+    }
+
+    saved_scenarios {
+        UUID id PK
+        TEXT slug UK
+        TEXT title
+        TEXT preset_base
+        INTEGER schema_version
+        JSONB config_json
+        TIMESTAMPTZ created_at
+    }
+
+    v_bi_annual_flows {
+        TEXT scenario_id
+        INTEGER year
+        TEXT stage
+        TEXT source_node
+        TEXT target_node
+        NUMERIC chf_bn
+        TEXT source_citation
+        TEXT data_type
+        TEXT source_url
+    }
+
+    v_bi_kpis {
+        TEXT scenario_id
+        INTEGER year
+        NUMERIC total_volume_bn
+        NUMERIC payroll_bn
+        NUMERIC payroll_share_pct
+        NUMERIC taxes_bn
+        NUMERIC health_prem_bn
+        NUMERIC capital_deficit_bn
+        NUMERIC capital_pressure_pct
+        NUMERIC pensions_bn
+        NUMERIC healthcare_bn
+        NUMERIC reserves_admin_bn
+    }
+
+    sources ||--o{ parameter_baselines : "cites"
+    sources ||--o{ statutory_thresholds : "cites"
+    sources ||--o{ sankey_baseline_flows : "cites"
+    sources ||--o{ policy_event_templates : "cites"
+    sankey_baseline_flows ||--o{ v_bi_annual_flows : "projects"
+    sources ||--o{ v_bi_annual_flows : "enriches"
+    sankey_baseline_flows ||--o{ v_bi_kpis : "aggregates"

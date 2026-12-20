@@ -24,6 +24,11 @@ const NAV_ITEMS: NavItem[] = [
     isActive: (r) => r.name === 'guide',
   },
   {
+    to: '/architecture',
+    labelKey: 'nav.architecture',
+    isActive: (r) => r.name === 'architecture',
+  },
+  {
     to: '/diary',
     labelKey: 'nav.diary',
     isActive: (r) => r.name === 'diary-index' || r.name === 'diary-article',

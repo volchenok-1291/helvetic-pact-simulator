@@ -15,6 +15,7 @@ export type AppRoute =
   | { name: 'home' }
   | { name: 'simulator'; tab?: ActiveTab }
   | { name: 'guide' }
+  | { name: 'architecture' }
   | { name: 'diary-index' }
   | { name: 'diary-article'; slug: string }
   | { name: 'releases' }
@@ -73,6 +74,10 @@ export function matchRoute(pathname: string, search = ''): AppRoute {
 
   if (norm === '/guide') {
     return { name: 'guide' };
+  }
+
+  if (norm === '/architecture') {
+    return { name: 'architecture' };
   }
 
   if (norm === '/diary') {

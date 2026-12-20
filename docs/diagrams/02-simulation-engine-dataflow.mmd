@@ -1,0 +1,33 @@
+flowchart LR
+    Inputs["ScenarioConfig Inputs<br/>PrimaryLevers (6 sliders)<br/>AdvancedStatutoryParams (4 params)<br/>PolicyEventConfig[] + selectedYear (2025–2035)"]
+
+    subgraph Anchors["Stage 1 — Anchor & Disruption Interpolation (sankeyModel.ts)"]
+        Y2527["2025 / 2026 / 2027<br/>Exact Official Anchors"]
+        Y2835["2028–2035 Linear Interpolation<br/>ANCHOR_FLOWS_2035_BASELINE ↔ HIGH_DISRUPTION"]
+        Weight["Disruption Weight:<br/>65% High-Wage AI + 35% Mid-Wage Auto<br/>Mitigated up to 40% by Retraining"]
+        Weight --> Y2835
+    end
+
+    subgraph Deltas["Stage 2 — Post-2026 Structural Deltas (policyEvents.ts)"]
+        HC["Healthcare Inflation (-20% to +40%)<br/>OKP: 80% Health Premiums / 20% Taxes"]
+        Events["Tab 4 Policy Events<br/>Five-Pillar, Pact 2.0 Waves 1–3, Standalone"]
+        G1["Guardrail #1: No Double-Counting<br/>pact2ExecutionPct = single source for Pact 2.0<br/>CIT Capture disables standalone profit capture"]
+        Events --> G1
+    end
+
+    subgraph Conserve["Stage 3 — Conservation & Clamping (conservation.ts)"]
+        G2["Guardrail #2: balanceAndClampLinks()<br/>1. Clamp links >= 0 (drop <= 0.001)<br/>2. Enforce sumIn === sumOut per institution<br/>Surplus -> zero Capital_Deficit -> Reserves_Admin<br/>Deficit -> Capital_Deficit inflow"]
+    end
+
+    subgraph Outputs["Stage 4 — Trajectory & Companion Models"]
+        Traj["simulateTrajectory (2025–2035)<br/>Rolls Compenswiss AHV Reserve<br/>CHF 44.6 Bn end-2025 @ 6.0% return"]
+        Stress["computeFourYearStressTest (stressTest.ts)<br/>546,098 jobs | CHF 58.7 Bn wages<br/>CHF 35.8 Bn peak | CHF 25.1 Bn structural gap"]
+        BVG["calculateBvgCliff (bvgCalculator.ts)<br/>Age 35–58 displacement -> Age 65 capital<br/>Vested freeze vs Portable BVG"]
+        Care["calculateCareAndSafety (careSafetyModel.ts)<br/>Obsan nursing gap + Quereinstieg<br/>SUVA / BG BAU exoskeleton grants"]
+    end
+
+    Inputs --> Anchors --> Deltas --> Conserve --> Traj
+    Inputs --> Stress
+    Traj --> Stress
+    Inputs --> BVG
+    Inputs --> Care

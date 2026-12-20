@@ -26,6 +26,9 @@ export function Footer({ onOpenAbout }: FooterProps) {
           <Link to="/guide" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
             {t('nav.guide')}
           </Link>
+          <Link to="/architecture" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
+            {t('nav.architecture')}
+          </Link>
           <Link to="/diary" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
             {t('nav.diary')}
           </Link>

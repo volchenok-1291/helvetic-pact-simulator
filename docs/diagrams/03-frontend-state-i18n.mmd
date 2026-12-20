@@ -1,0 +1,38 @@
+flowchart TB
+    BrowserURL["Browser Location (pathname, search, hash)<br/>Legacy /#s=... auto-redirects to /simulator#s=..."]
+
+    subgraph Router["Custom History API Router (src/router/Router.tsx)"]
+        Match["matchRoute()"]
+        Routes["AppRoute Union:<br/>/ | /simulator?tab= | /guide | /architecture<br/>/diary | /diary/:slug | /releases | /feedback"]
+        Match --> Routes
+    end
+
+    subgraph Shell["AppShell (src/App.tsx)"]
+        Header["SiteHeader.tsx<br/>Nav links + 5-lang switcher + mobile drawer"]
+        Pages["Route Views<br/>LandingPage, SimulatorPage, GuidePage,<br/>Lazy ArchitecturePage, Diary, Releases, Feedback"]
+        Footer["Footer.tsx + AboutModal.tsx<br/>Attribution, LinkedIn, ICUBE SA badge, MIT / CC BY 4.0"]
+    end
+
+    subgraph Store["Simulator State (src/state/useSimulatorStore.ts)"]
+        Config["ScenarioConfig (schemaVersion: 1)"]
+        Memo["Memoized Engine Outputs<br/>trajectory, baselineTrajectory, stressTest"]
+        Drawer["SourceDrawer State<br/>inspectedSource (VERIFIED_SOURCES)"]
+        Config --> Memo
+    end
+
+    subgraph Sync["Stateless URL & Localization"]
+        Codec["scenarioCodec.ts<br/>lz-string compressToEncodedURIComponent + zod<br/>URL_CHAR_LIMIT = 2,000 (JSON export fallback)"]
+        I18n["src/i18n/index.ts<br/>en | fr | de | it | rm + Intl.NumberFormat (*-CH, CHF)<br/>FR/IT rules: IA = AI tech, AI = Disability, CSIAS/COSAS"]
+    end
+
+    subgraph Viz["Visualization Layer"]
+        ECharts["EChartCanvas.tsx<br/>echarts/core selective imports<br/>#FFFFFF PNG/SVG export background"]
+        Mermaid["MermaidDiagram.tsx<br/>Lazy import('mermaid'), strict mode<br/>View Source, Copy Mermaid, Download SVG"]
+    end
+
+    BrowserURL --> Router --> Shell
+    Pages --> Store
+    Store <-->|"Quiet replaceState #s=..."| Codec
+    Shell --> I18n
+    Pages --> ECharts
+    Pages -.->|"On /architecture"| Mermaid

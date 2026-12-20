@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AboutModal } from './components/layout/AboutModal';
 import { Footer } from './components/layout/Footer';
@@ -11,6 +11,10 @@ import { LandingPage } from './pages/LandingPage';
 import { ReleasesPage } from './pages/ReleasesPage';
 import { SimulatorPage } from './pages/SimulatorPage';
 import { Link, RouterProvider, useRouter } from './router/Router';
+
+const ArchitecturePage = lazy(() =>
+  import('./pages/ArchitecturePage').then((m) => ({ default: m.ArchitecturePage })),
+);
 
 function NotFoundView({ pathname }: { pathname: string }) {
   const { t } = useTranslation();
@@ -39,6 +43,7 @@ function NotFoundView({ pathname }: { pathname: string }) {
 }
 
 function AppShell() {
+  const { t } = useTranslation();
   const { route } = useRouter();
   const [aboutOpen, setAboutOpen] = useState(false);
 
@@ -52,6 +57,17 @@ function AppShell() {
         <main className="flex-1">
           {route.name === 'home' && <LandingPage />}
           {route.name === 'guide' && <GuidePage />}
+          {route.name === 'architecture' && (
+            <Suspense
+              fallback={
+                <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-12 text-xs text-[#575B5F]">
+                  {t('architecture.loadingPage')}
+                </div>
+              }
+            >
+              <ArchitecturePage />
+            </Suspense>
+          )}
           {route.name === 'diary-index' && <DiaryIndexPage />}
           {route.name === 'diary-article' && <DiaryArticlePage slug={route.slug} />}
           {route.name === 'releases' && <ReleasesPage />}
