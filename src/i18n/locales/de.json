@@ -81,7 +81,11 @@
     "use2027Thresholds": "BVG-Grenzwerte 2027 nutzen (CHF 23'040 Eintritt / CHF 26'880 Koordination)",
     "alvCap": "ALV-Versicherungsobergrenze (CHF/Jahr)",
     "skosIntake": "SKOS-Sozialhilfequote (%)",
-    "dcPower": "Strombedarf Rechenzentren (TWh)"
+    "dcPower": "Strombedarf Rechenzentren (TWh)",
+    "tourTitle": "Neu hier? Zur 60-Sekunden-Tour",
+    "tourDesc": "Erfahren Sie in einer Minute, wie das 3-Spalten-Sankey funktioniert und wie Sie Szenarien vergleichen und teilen.",
+    "tourCta": "60-Sekunden-Tour starten",
+    "tourDismiss": "Hinweis zur 60-Sekunden-Tour ausblenden"
   },
   "tab2": {
     "title": "10-Jahres-Verlauf & Fiskalschere (2025–2035)",
@@ -292,7 +296,9 @@
     "notFoundDesc": "Der angeforderte Tagebucheintrag existiert nicht oder wurde verschoben.",
     "articleNavAria": "Artikel-Navigation",
     "previousEntry": "Vorheriger Eintrag",
-    "nextEntry": "Nächster Eintrag"
+    "nextEntry": "Nächster Eintrag",
+    "englishOriginalNote": "Der vollständige Artikeltext liegt derzeit auf Englisch vor; Übersetzungen sind geplant.",
+    "verifiedSourcesHeading": "Geprüfte Primärquellen"
   },
   "releases": {
     "badge": "Versionierung & Änderungsprotokoll",

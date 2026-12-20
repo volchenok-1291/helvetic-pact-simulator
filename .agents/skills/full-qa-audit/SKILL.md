@@ -69,24 +69,33 @@ Start the production preview server:
 ```sh
 npm run preview -- --port 4173
 ```
-Run `/browser` (`Model: "flash"`) against `http://localhost:4173/` on **Desktop (`1280×800`)** and **Mobile (`390×844`)**:
-1. **Console & Overflow:** Assert `0` console errors, `0` uncaught page errors, and `0` horizontal overflow on all 5 tabs.
-2. **Tab 1:** Switch all 4 presets (confirm *Citizen-Proposed Scenario (Illustrative)* badge on Five-Pillar & Pact 2.0), scrub years `2025 → 2035`, move sliders, verify KPIs & Sankey update without label clipping, and click **PNG** and **SVG** export buttons (`0` console errors).
-3. **Tab 2:** Verify both trajectory charts render and reserve exhaustion indicator updates (`Baseline → High-Disruption`).
-4. **Tab 3:** Toggle 2026 vs. 2027 rules, adjust BVG Age-45 & Nursing/Suva controls, verify zero `NaN`.
-5. **Tab 4:** Toggle events, shift a start year, add a custom event, verify Waterfall updates cleanly.
-6. **Tab 5:** Test all 4 provenance filter pills, search bar, click a source node → Source Drawer opens with a valid external URL.
-7. **Global & Resilience:**
-   - Test Share Link (`#s=...` restores exact state on reload).
-   - Load `/#s=corrupted_garbage_123` and assert graceful fallback (no crash).
+Run `/browser` (`Model: "flash"`) against `http://localhost:4173/` on **Desktop (`1280×800`)** and **Mobile (`390×844`)** across **all 5 locales (`EN → FR → DE → IT → RM`)**:
+1. **Console & Overflow (All 8 Routes):** Visit `/`, `/simulator`, `/guide`, `/diary`, `/diary/*` (at least one `entry-*` and one `series-*` article with infographics), `/releases`, `/feedback`, and `/architecture` at both `1280×800` and `390×844`. Assert `0` console errors, `0` uncaught page errors, and `0` horizontal overflow (`scrollWidth <= clientWidth`).
+2. **Landing (`/`), Guide (`/guide`), Releases (`/releases`), Feedback (`/feedback`), Architecture (`/architecture`):**
+   - Verify `/` platform cards link cleanly to `/simulator`, `/guide`, `/diary`, `/releases`, `/feedback`, and `/architecture`.
+   - Verify `/guide` CTAs navigate to `/simulator` tabs.
+   - Verify `/releases` displays `v1.1.1`, `v1.1.0`, and `v1.0.0`.
+   - Verify `/feedback` structured summary copy and zero-tracker privacy note.
+   - Verify `/architecture` renders all 5 Mermaid diagrams cleanly with `#FFFFFF` SVG export and `architecture.json` download.
+3. **Diary (`/diary`, `/diary/*`):**
+   - Test all 3 series filter pills (`All`, `Build Diary`, `Journalistic Series`).
+   - Verify Build Diary (`entry-01`..`entry-07`) and Journalistic Series (`series-00`..`series-11`) articles render tables, blockquotes, verified primary-source badges, and infographic PNGs (`naturalWidth > 0`) without broken image URLs.
+4. **Simulator (`/simulator`) — Tab 1:** Verify the dismissible 60-second tour banner links to `/guide` and persists dismissal across reload; switch all 4 presets (confirm *Citizen-Proposed Scenario (Illustrative)* badge on Five-Pillar & Pact 2.0), scrub years `2025 → 2035`, move sliders, verify KPIs & Sankey update without label clipping, and click **PNG** and **SVG** export buttons (`0` console errors).
+5. **Simulator (`/simulator`) — Tab 2:** Verify both trajectory charts render and reserve exhaustion indicator updates (`Baseline → High-Disruption`).
+6. **Simulator (`/simulator`) — Tab 3:** Toggle 2026 vs. 2027 rules, adjust BVG Age-45 & Nursing/Suva controls, verify zero `NaN`.
+7. **Simulator (`/simulator`) — Tab 4:** Toggle events, shift a start year, add a custom event, verify Waterfall updates cleanly.
+8. **Simulator (`/simulator`) — Tab 5:** Test all 4 provenance filter pills, search bar, click a source node → Source Drawer opens with a valid external URL.
+9. **Global & Resilience:**
+   - Test Share Link (`/simulator#s=...` restores exact state on reload).
+   - Load `/simulator#s=corrupted_garbage_123` and assert graceful fallback (no crash).
    - Open About Modal and dismiss via keyboard `Escape` key.
    - Verify footer links (`https://icube-sa.ch`, LinkedIn).
-8. **5-Language Live Sweep (`EN → FR → DE → IT → RM`):**
-   - Switch languages across Tabs 1–5.
-   - Assert zero raw i18n key leaks (`tab1.`, `tab4.`, `nodes.`).
-   - Assert switching languages preserves active tab, year, and scenario.
+10. **5-Language Live Sweep (`EN → FR → DE → IT → RM`):**
+   - Switch languages across `/`, `/simulator` (Tabs 1–5), `/guide`, `/diary`, `/diary/*`, `/releases`, `/feedback`, and `/architecture`.
+   - Assert zero raw i18n key leaks (`tab1.`, `tab4.`, `nodes.`, `diary.`, `architecture.`).
+   - Assert switching languages preserves active route, tab, year, and scenario.
    - Assert Romansh feedback footnote appears **only** in `rm`.
-   - Flag any leftover English text rendered in charts, tables, or tooltips.
+   - Flag any leftover English text rendered in UI chrome, charts, tables, or tooltips.
 
 Stop the preview server daemon after Phase 5 completes.
 

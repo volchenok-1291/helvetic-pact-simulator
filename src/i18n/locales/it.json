@@ -81,7 +81,11 @@
     "use2027Thresholds": "Usa soglie LPP 2027 (CHF 23'040 entrata / CHF 26'880 coordinamento)",
     "alvCap": "Tetto salario assicurato AD (CHF/anno)",
     "skosIntake": "Ricorso aiuto sociale COSAS (%)",
-    "dcPower": "Fabbisogno elettrico data center (TWh)"
+    "dcPower": "Fabbisogno elettrico data center (TWh)",
+    "tourTitle": "Prima visita? Fai il tour in 60 secondi",
+    "tourDesc": "Scopri come leggere il diagramma Sankey a 3 colonne, confrontare gli scenari e condividerli in un minuto.",
+    "tourCta": "Inizia il tour (60 s)",
+    "tourDismiss": "Chiudi il banner del tour guidato"
   },
   "tab2": {
     "title": "Traiettoria decennale & Forbice fiscale (2025–2035)",
@@ -292,7 +296,9 @@
     "notFoundDesc": "La voce richiesta non esiste o è stata spostata.",
     "articleNavAria": "Navigazione tra articoli",
     "previousEntry": "Articolo precedente",
-    "nextEntry": "Articolo successivo"
+    "nextEntry": "Articolo successivo",
+    "englishOriginalNote": "Il testo completo di questo articolo è pubblicato in inglese; le traduzioni seguiranno.",
+    "verifiedSourcesHeading": "Fonti primarie verificate"
   },
   "releases": {
     "badge": "Versioni & Cronologia",

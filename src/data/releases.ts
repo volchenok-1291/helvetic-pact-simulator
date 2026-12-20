@@ -11,6 +11,57 @@ export interface ReleaseNote {
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: 'v1.1.1',
+    date: '2026-12-20',
+    status: 'released',
+    title: {
+      en: 'Full Build Diary, 12-Part Journalistic Series & Tab 1 Onboarding',
+      fr: 'Journal de bord complet, série journalistique en 12 volets & accueil Onglet 1',
+      de: 'Vollständiges Bautagebuch, 12-teilige Artikelserie & Tab-1-Schnelleinstieg',
+      it: 'Diario di sviluppo completo, serie giornalistica in 12 parti & guida Scheda 1',
+      rm: 'Diari da svilup cumplet, seria schurnalistica en 12 parts & accoglientscha Tab 1',
+    },
+    summary: {
+      en: 'Adds all 7 dated build-diary entries, the complete 12-part Swiss AI Transition journalistic series with 17 infographics, a dismissible 60-second tour banner on Tab 1, and expanded 8-route QA coverage.',
+      fr: 'Ajoute les 7 entrées du journal de bord, la série journalistique complète en 12 volets avec 17 infographies, une bannière de visite guidée en 60 secondes sur l’Onglet 1 et un audit QA étendu aux 8 routes.',
+      de: 'Ergänzt alle 7 Bautagebuch-Einträge, die 12-teilige Artikelserie mit 17 Infografiken, ein ausblendbares 60-Sekunden-Tour-Banner in Tab 1 und erweiterte QA-Prüfungen für alle 8 Routen.',
+      it: 'Aggiunge tutte le 7 voci del diario di sviluppo, la serie giornalistica completa in 12 parti con 17 infografiche, un banner di tour guidato in 60 secondi nella Scheda 1 e copertura QA su 8 rotte.',
+      rm: 'Agiunta tut las 7 endataziuns dal diari da svilup, la seria schurnalistica cumpletta en 12 parts cun 17 infograficas, in banner da tur da 60 secundas sin Tab 1 e controlla QA per tut las 8 rutas.',
+    },
+    highlights: {
+      en: [
+        '7 dated Build Diary entries (Dec 14–20, 2026) and 12-part Journalistic Series (Overview, Parts 1–10, and 4-Part Epilogue) loaded via code-split diaryContent/*.ts modules.',
+        '17 extracted infographic PNGs (diary/assets/en/fig-*.png) with lazy image loading, Markdown tables, blockquotes, and verified primary-source badges.',
+        'Dismissible "60-second tour" onboarding strip on Tab 1 (Money Flows) linking directly to /guide.',
+        'Expanded full-qa-audit skill covering /, /simulator, /guide, /diary, /diary/*, /releases, /feedback, and /architecture at 1280×800 and 390×844 across EN/FR/DE/IT/RM.',
+      ],
+      fr: [
+        '7 entrées datées du journal de bord (14–20 déc. 2026) et série journalistique en 12 volets (Présentation, Volets 1–10 et Épilogue en 4 parties) chargés à la demande via diaryContent/*.ts.',
+        '17 infographies PNG extraites (diary/assets/en/fig-*.png) avec chargement paresseux, tableaux Markdown, citations et badges de sources primaires vérifiées.',
+        'Bandeau d’accueil « Visite guidée en 60 secondes » masquable sur l’Onglet 1 (Flux financiers) pointant vers /guide.',
+        'Compétence full-qa-audit étendue aux 8 routes (/, /simulator, /guide, /diary, /diary/*, /releases, /feedback, /architecture) en 1280×800 et 390×844 dans les 5 langues.',
+      ],
+      de: [
+        '7 datierte Bautagebuch-Einträge (14.–20. Dez. 2026) und 12-teilige Artikelserie (Übersicht, Teile 1–10 und 4-teiliger Epilog) als code-gesplittete diaryContent/*.ts-Module.',
+        '17 extrahierte Infografik-PNGs (diary/assets/en/fig-*.png) mit Lazy Loading, Markdown-Tabellen, Zitaten und geprüften Primärquellen-Badges.',
+        'Ausblendbare «60-Sekunden-Tour»-Leiste auf Tab 1 (Geldflüsse) mit direktem Link zu /guide.',
+        'Erweiterter full-qa-audit-Skill für alle 8 Routen (/, /simulator, /guide, /diary, /diary/*, /releases, /feedback, /architecture) bei 1280×800 und 390×844 in EN/FR/DE/IT/RM.',
+      ],
+      it: [
+        '7 voci datate del diario di sviluppo (14–20 dic. 2026) e serie giornalistica in 12 parti (Panoramica, Parti 1–10 ed Epilogo in 4 parti) caricate tramite moduli code-split diaryContent/*.ts.',
+        '17 infografiche PNG estratte (diary/assets/en/fig-*.png) con caricamento lazy, tabelle Markdown, citazioni e badge delle fonti primarie verificate.',
+        'Barra introduttiva «Tour in 60 secondi» richiudibile nella Scheda 1 (Flussi finanziari) con collegamento diretto a /guide.',
+        'Skill full-qa-audit aggiornato per coprire tutte le 8 rotte (/, /simulator, /guide, /diary, /diary/*, /releases, /feedback, /architecture) a 1280×800 e 390×844 nelle 5 lingue.',
+      ],
+      rm: [
+        '7 endataziuns datadas dal diari da svilup (14–20 dec. 2026) e seria schurnalistica en 12 parts (Survista, Parts 1–10 ed Epilog en 4 parts) chargiadas via moduls diaryContent/*.ts.',
+        '17 infograficas PNG extratgas (diary/assets/en/fig-*.png) cun chargiament lazy, tabellas Markdown, citats e badges da funtaunas primaras verifitgadas.',
+        'Bindel introductiv «Tur da 60 secundas» che sa lascha serrar sin Tab 1 (Flus finanzials) cun colliaziun directa a /guide.',
+        'Skill full-qa-audit schlargià per tut las 8 rutas (/, /simulator, /guide, /diary, /diary/*, /releases, /feedback, /architecture) en 1280×800 e 390×844 en tut las 5 linguas.',
+      ],
+    },
+  },
+  {
     version: 'v1.1.0',
     date: '2026-12-20',
     status: 'released',

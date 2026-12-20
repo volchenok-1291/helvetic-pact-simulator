@@ -81,7 +81,11 @@
     "use2027Thresholds": "Seuils LPP 2027 (entrée 23 040 CHF / déduction 26 880 CHF)",
     "alvCap": "Plafond salaire assuré AC (CHF/an)",
     "skosIntake": "Recours aide sociale CSIAS (%)",
-    "dcPower": "Demande électrique centres de données (TWh)"
+    "dcPower": "Demande électrique centres de données (TWh)",
+    "tourTitle": "Nouveau ici ? Suivez la visite guidée en 60 secondes",
+    "tourDesc": "Comprenez le diagramme Sankey en 3 colonnes, comparez les scénarios et partagez vos simulations en une minute.",
+    "tourCta": "Visite guidée (60 s)",
+    "tourDismiss": "Masquer la bannière de visite guidée"
   },
   "tab2": {
     "title": "Trajectoire sur 10 ans & Ciseaux fiscaux (2025–2035)",
@@ -292,7 +296,9 @@
     "notFoundDesc": "L'entrée demandée n'existe pas ou a été déplacée.",
     "articleNavAria": "Navigation entre articles",
     "previousEntry": "Article précédent",
-    "nextEntry": "Article suivant"
+    "nextEntry": "Article suivant",
+    "englishOriginalNote": "Le texte complet de cet article est publié en anglais ; les traductions suivront.",
+    "verifiedSourcesHeading": "Sources primaires vérifiées"
   },
   "releases": {
     "badge": "Versions & Historique",

@@ -81,7 +81,11 @@
     "use2027Thresholds": "Use 2027 Statutory BVG Thresholds (CHF 23,040 entry / CHF 26,880 coordination)",
     "alvCap": "ALV Insured Salary Cap (CHF/yr)",
     "skosIntake": "SKOS Social Assistance Intake (%)",
-    "dcPower": "Data Center Power Demand (TWh)"
+    "dcPower": "Data Center Power Demand (TWh)",
+    "tourTitle": "New here? Take the 60-second tour",
+    "tourDesc": "Learn how to read the 3-column Sankey, compare presets, and share scenarios in under a minute.",
+    "tourCta": "Start 60-second tour",
+    "tourDismiss": "Dismiss 60-second tour banner"
   },
   "tab2": {
     "title": "10-Year Trajectory & Fiscal Scissors (2025–2035)",
@@ -292,7 +296,9 @@
     "notFoundDesc": "The requested diary entry does not exist or has been moved.",
     "articleNavAria": "Article navigation",
     "previousEntry": "Previous entry",
-    "nextEntry": "Next entry"
+    "nextEntry": "Next entry",
+    "englishOriginalNote": "Full article body is published in English; localized translations are planned.",
+    "verifiedSourcesHeading": "Verified Primary Sources"
   },
   "releases": {
     "badge": "Versioning & Changelog",

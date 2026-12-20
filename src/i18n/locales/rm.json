@@ -81,7 +81,11 @@
     "use2027Thresholds": "Utilisar limits LPP 2027 (CHF 23'040 entrada / CHF 26'880 coordinaziun)",
     "alvCap": "Limit paja assicurada AD (CHF/onn)",
     "skosIntake": "Quota agid social COSAS (%)",
-    "dcPower": "Consumpziun electrica centers da datas (TWh)"
+    "dcPower": "Consumpziun electrica centers da datas (TWh)",
+    "tourTitle": "Nov qua? Fa il tur da 60 secundas",
+    "tourDesc": "Emprenda en ina minuta da leger il diagram Sankey en 3 colonnas, cumparegliar scenaris e cundivider simulaziuns.",
+    "tourCta": "Cumenzar il tur (60 s)",
+    "tourDismiss": "Zuppentar l’avertiment dal tur da 60 secundas"
   },
   "tab2": {
     "title": "Curs da 10 onns & Furbisch fiscala (2025–2035)",
@@ -292,7 +296,9 @@
     "notFoundDesc": "L'endataziun dumandada n'exista betg u è vegnida spustada.",
     "articleNavAria": "Navigaziun tranter artitgels",
     "previousEntry": "Artitgel precedent",
-    "nextEntry": "Proxim artitgel"
+    "nextEntry": "Proxim artitgel",
+    "englishOriginalNote": "Il text cumplet da quest artitgel è publitgà en englais; translaziuns èn planisadas.",
+    "verifiedSourcesHeading": "Funtaunas primaras verifitgadas"
   },
   "releases": {
     "badge": "Versiuns & Istorgia",
