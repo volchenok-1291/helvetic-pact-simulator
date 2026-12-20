@@ -1,14 +1,16 @@
-import { useTranslation } from 'react-i18next';
 import { AboutModal } from './components/layout/AboutModal';
 import { Footer } from './components/layout/Footer';
 import { SourceDrawer } from './components/layout/SourceDrawer';
 import { TabNav } from './components/layout/TabNav';
 import { TopBar } from './components/layout/TopBar';
 import { MoneyFlowsTab } from './components/tab1/MoneyFlowsTab';
+import { TrajectoryTab } from './components/tab2/TrajectoryTab';
+import { CitizenImpactTab } from './components/tab3/CitizenImpactTab';
+import { PolicyExportTab } from './components/tab4/PolicyExportTab';
+import { LineageMapTab } from './components/tab5/LineageMapTab';
 import { useSimulatorStore } from './state/useSimulatorStore';
 
 export function App() {
-  const { t } = useTranslation();
   const store = useSimulatorStore();
 
   return (
@@ -35,10 +37,35 @@ export function App() {
           />
         )}
 
-        {store.activeTab !== 'flows' && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-8 text-center text-sm text-[#575B5F]">
-            {t(`tabs.${store.activeTab === 'trajectory' ? 'trajectory' : store.activeTab === 'citizen' ? 'citizenLab' : store.activeTab === 'policy' ? 'policyBi' : 'lineageMap'}`)}
-          </div>
+        {store.activeTab === 'trajectory' && (
+          <TrajectoryTab
+            trajectory={store.trajectory}
+            baselineTrajectory={store.baselineTrajectory}
+            stressTest={store.stressTest}
+            onInspect={store.inspectSourceById}
+          />
+        )}
+
+        {store.activeTab === 'citizen' && (
+          <CitizenImpactTab
+            use2027Thresholds={store.config.advanced.use2027Thresholds}
+            onInspect={store.inspectSourceById}
+          />
+        )}
+
+        {store.activeTab === 'policy' && (
+          <PolicyExportTab
+            config={store.config}
+            trajectory={store.trajectory}
+            onUpdateEvent={store.updateEvent}
+            onAddCustomEvent={store.addCustomEvent}
+            onImportConfig={store.importConfig}
+            onInspect={store.inspectSourceById}
+          />
+        )}
+
+        {store.activeTab === 'lineage' && (
+          <LineageMapTab onInspect={store.inspectSourceById} />
         )}
       </main>
 
