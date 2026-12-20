@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Curated baseline datasets, parameter tables, and source lineage mappings in this
+repository (`db/`, `src/data/`, and `verified_swiss_sources.md`) are licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to Share and Adapt the curated datasets for any purpose, provided you
+give appropriate credit to the Helvetic Pact Simulator and preserve links to the
+underlying primary Swiss federal, cantonal, and academic sources.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode

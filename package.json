@@ -1,0 +1,38 @@
+{
+  "name": "helvetic-pact-simulator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Open, accessible Swiss direct-democracy simulator for AI & automation impact on social protection flows (2025–2035), 2nd-pillar pensions, healthcare workforce, and fiscal reforms.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:sync": "node db/sync-neon.mjs"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "^1.29.0",
+    "echarts": "^6.0.0",
+    "i18next": "^24.2.3",
+    "lucide-react": "^0.475.0",
+    "lz-string": "^1.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-i18next": "^15.4.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/lz-string": "^1.3.34",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "pg": "^8.14.1",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}
