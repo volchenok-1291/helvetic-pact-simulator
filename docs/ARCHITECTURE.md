@@ -50,5 +50,6 @@ Source: [`docs/diagrams/03-frontend-state-i18n.mmd`](./diagrams/03-frontend-stat
 - **Lazy Chunks**:
   - `echarts-*.js`: Selective `echarts/core` imports via `vite.config.ts` `manualChunks`.
   - `ArchitecturePage` + `mermaid`: Code-split via `React.lazy` and dynamic `import('mermaid')` so Mermaid never loads on `/` or `/simulator`.
+  - `diaryContent/*.ts`: Code-split article chunks parsed from `diary/en/*.md?raw` via `src/data/diaryMarkdown.ts`, with lazy-loaded infographic PNGs (`diary/assets/en/*.png`).
   - `duckdb.worker-*.js`: Isolated ES Web Worker instantiated on-demand in Tab 4.
 - Verified automatically on every build by `scripts/audit-static.mjs`.

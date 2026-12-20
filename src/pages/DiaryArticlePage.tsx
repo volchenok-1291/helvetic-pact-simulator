@@ -144,7 +144,7 @@ function renderBlock(block: DiaryContentBlock, idx: number): ReactNode {
             src={block.src}
             alt={block.alt}
             loading="lazy"
-            className="w-full rounded-lg border border-slate-200 bg-white"
+            className="max-w-full h-auto mx-auto rounded-lg border border-slate-200 bg-white"
           />
           <figcaption className="text-xs text-[#575B5F]">{block.alt}</figcaption>
         </figure>

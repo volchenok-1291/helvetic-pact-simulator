@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": {
     "name": "Helvetic Pact Simulator",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "Open, accessible Swiss direct-democracy simulator for AI & automation impact on social protection flows (2025-2035), 2nd-pillar pensions, healthcare workforce, and fiscal reforms.",
     "licenses": {
       "code": "MIT",
@@ -186,7 +186,7 @@
   ],
   "modules": [
     { "path": "src/engine/", "purpose": "Pure TypeScript simulation math, flow conservation, policy events, stress test, BVG cliff, care/safety, and URL codec" },
-    { "path": "src/data/", "purpose": "Verified institutional sources, anchor baselines (2025-2035), presets, policy templates, diary entries, releases, and architecture manifest loader" },
+    { "path": "src/data/", "purpose": "Verified institutional sources, anchor baselines (2025-2035), presets, policy templates, diary entries, diaryMarkdown.ts, code-split diaryContent/*.ts modules, releases, and architecture manifest loader" },
     { "path": "src/state/", "purpose": "useSimulatorStore hook connecting ScenarioConfig, memoized trajectories, URL hash sync, and source drawer" },
     { "path": "src/router/", "purpose": "Lightweight History API router with legacy /#s=... redirect" },
     { "path": "src/components/", "purpose": "Layout shell, 5 simulator tabs, common ECharts wrapper, and lazy MermaidDiagram viewer" },
@@ -197,7 +197,8 @@
     { "path": "functions/api/", "purpose": "Zero-tracker feedback endpoint handler (feedback.ts)" },
     { "path": "db/", "purpose": "Neon-compatible PostgreSQL DDL (schema.sql), seed data (seed.sql), BI views (bi_views.sql), and sync script" },
     { "path": "scripts/", "purpose": "Automated i18n, static security/WCAG/bundle hygiene, and external link auditors" },
-    { "path": "docs/", "purpose": "Git-tracked architecture, functional spec, tech stack, contributor blueprint, .mmd diagrams, and architecture.json" }
+    { "path": "docs/", "purpose": "Git-tracked architecture, functional spec, tech stack, contributor blueprint, .mmd diagrams, and architecture.json" },
+    { "path": "diary/", "purpose": "Translation-ready Markdown build diary (7 entries), 12-part journalistic series, and localized infographic PNGs (diary/assets/en/)" }
   ],
   "invariants": [
     "Pure TypeScript engine (src/engine/) is completely decoupled from React UI components.",

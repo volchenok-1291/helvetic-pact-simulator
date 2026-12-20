@@ -31,7 +31,7 @@ Or run everything in sequence with `npm run qa:all`.
 | Path | Purpose |
 | :--- | :--- |
 | `src/engine/` | Pure TypeScript simulation math, flow conservation, policy events, stress test, BVG cliff, care/safety, and URL codec |
-| `src/data/` | Verified primary sources (`sources.ts`), 2025–2035 anchor baselines (`baselines.ts`), presets (`presets.ts`), policy templates, diary, releases, and architecture docs loader |
+| `src/data/` | Verified primary sources (`sources.ts`), 2025–2035 anchor baselines (`baselines.ts`), presets (`presets.ts`), policy templates, `diaryMarkdown.ts` + code-split `diaryContent/*.ts`, releases, and architecture docs loader |
 | `src/state/` | `useSimulatorStore.ts` — connects `ScenarioConfig`, memoized trajectories, URL hash sync, and Source Drawer |
 | `src/router/` | Lightweight History API router (`Router.tsx`) with legacy `/#s=...` redirect |
 | `src/components/` | Layout shell (`SiteHeader`, `Footer`, `AboutModal`, `SourceDrawer`), Tabs 1–5, `EChartCanvas`, and lazy `MermaidDiagram` |
@@ -41,6 +41,7 @@ Or run everything in sequence with `npm run qa:all`.
 | `worker/` & `functions/api/` | Cloudflare Workers Builds entry (`worker/index.ts`) and `/api/feedback` handler |
 | `db/` | Neon PostgreSQL DDL (`schema.sql`), seeds (`seed.sql`), BI views (`bi_views.sql`), and `sync-neon.mjs` |
 | `docs/` | Architecture guides, functional spec, tech stack, `.mmd` diagrams, and `architecture.json` |
+| `diary/` | Translation-ready Markdown build diary (7 entries), 12-part journalistic series, and localized infographic PNGs (`diary/assets/en/`) |
 | `scripts/` | Automated i18n, static security/WCAG/bundle, and link-check auditors |
 
 ---
