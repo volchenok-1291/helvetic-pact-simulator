@@ -12,6 +12,9 @@
     "presetsLabel": "Scénarios",
     "citizenProposedBadge": "Scénario citoyen proposé (illustratif)"
   },
+  "units": {
+    "chfBn": "Mia CHF"
+  },
   "presets": {
     "baseline": "Référence 2025–2035",
     "high_disruption": "Forte disruption IA",
@@ -87,7 +90,8 @@
     "reserveExhausted": "Épuisement prévu des réserves AVS : {{year}}",
     "reserveSafe": "La réserve AVS reste solvable jusqu'en 2035 ({{amount}} Mia CHF)",
     "inputsChartTitle": "Sources de financement (2025–2035, Mia CHF) — Plein : Actif · Pointillé : Référence",
-    "outputsChartTitle": "Prestations versées (2025–2035, Mia CHF) — Plein : Actif · Pointillé : Référence"
+    "outputsChartTitle": "Prestations versées (2025–2035, Mia CHF) — Plein : Actif · Pointillé : Référence",
+    "baseSuffix": "Réf."
   },
   "tab3": {
     "title": "Labo d'impact citoyen — Réalité individuelle & emploi",
@@ -102,6 +106,10 @@
     "capitalLoss": "Perte de capital prévue à 65 ans",
     "annuityLoss": "Perte de rente annuelle (taux 6,8%)",
     "portableRecovery": "Récupéré via LPP portable",
+    "axisAge": "Âge",
+    "seriesUninterrupted": "Carrière continue",
+    "seriesVested": "Libre passage 0,5%",
+    "seriesPortable": "Réforme LPP portable",
     "careTitle": "Reconversion soins (Obsan) & Sécurité (Suva / OMas)",
     "careSubtitle": "Choc de revenu en reconversion adulte (Quereinstieg) et ROI de la prime de prévention 50%.",
     "trainees": "Adultes en reconversion soins",
@@ -112,15 +120,29 @@
     "obsanGrads": "Diplômés tertiaires suisses (rétention 47% à 40 ans)",
     "incomeShock": "Choc de revenu annuel en formation",
     "preventedCases": "Accidents professionnels Suva évités",
-    "savedPayouts": "Économies estimées LAA"
+    "savedPayouts": "Économies estimées LAA",
+    "barDomesticGrads": "Diplômés suisses",
+    "barQuereinstieg": "+ Reconversion",
+    "barDemandLow": "Besoin Obsan (Bas)",
+    "barDemandHigh": "Besoin Obsan (Haut)"
   },
   "tab4": {
     "title": "Chronologie des réformes & Studio d'export BI",
     "timelineTitle": "Événements politiques datés (2027–2035)",
     "timelineSubtitle": "Activez, décalez les années ou ajustez les taux. Les vagues 1–3 du Pacte 2.0 sont synchronisées avec l'onglet 1.",
     "addCustom": "Ajouter une mesure",
+    "measureName": "Nom de la mesure",
+    "measurePlaceholder": "ex. Taxe numérique cantonale",
+    "yieldChfBn": "Rendement (Mia CHF)",
+    "addBtn": "Ajouter",
+    "startLabel": "Début",
     "waterfallTitle": "Pont du déficit structurel (-25,1 Mia CHF → Solde restant)",
     "waterfallSub": "Part du déficit structurel permanent du test de stress sur 4 ans (546 098 emplois déplacés à 107 500 CHF).",
+    "stressGapCard": "Déficit stress 4 ans",
+    "activeOffsetsCard": "Compensations actives",
+    "remainingGapCard": "Écart restant",
+    "tooltipImpact": "Effet",
+    "tooltipCumulative": "Cumul",
     "biTitle": "Studio d'export BI & SQL",
     "biSubtitle": "Exportez en JSON, CSV ou Apache Parquet (DuckDB-WASM dans le navigateur, compatible Cloudflare).",
     "exportJson": "Télécharger JSON",
@@ -129,7 +151,25 @@
     "exportParquet": "Exporter Apache Parquet",
     "openSql": "Ouvrir l'explorateur SQL DuckDB",
     "runSql": "Exécuter",
-    "neonGuideTitle": "Neon PostgreSQL & BI externe (Metabase / Superset / Looker Studio)"
+    "copyBtn": "Copier",
+    "copiedNeonCmd": "Commande Neon copiée.",
+    "neonGuideTitle": "Neon PostgreSQL & BI externe (Metabase / Superset / Looker Studio)",
+    "neonConnectNote": "Connectez Metabase, Apache Superset ou Looker Studio directement aux vues PostgreSQL v_bi_annual_flows et v_bi_kpis.",
+    "events": {
+      "stress_gap_start": { "short": "Déficit stress" },
+      "remaining_gap_end": { "short": "Écart restant" },
+      "five_pillar_vat": { "name": "Surtaxe TVA (+2,0 pp)", "short": "TVA (+2 pp)", "rateLabel": "Hausse TVA" },
+      "five_pillar_cit": { "name": "Impôt fédéral sociétés coordonné (+3,0 pp)", "short": "Impôt soc. (+3 pp)", "rateLabel": "Hausse impôt" },
+      "five_pillar_compute_micro": { "name": "Taxe calcul IA étranger (5%) + micro-taxe 0,05%", "short": "Calcul IA / Micro", "rateLabel": "Mise en œuvre" },
+      "five_pillar_cit_capture": { "name": "Capture automatique impôt sociétés / surprofits", "short": "Capture profits", "rateLabel": "Taux de capture" },
+      "five_pillar_cap_gains": { "name": "Impôt sur gains en capital (15% > 25k CHF/an)", "short": "Gains en capital", "rateLabel": "Taux d'impôt" },
+      "pact2_wave1": { "name": "Pacte Helvétique 2.0 — Vague 1 (LPP portable & Pivot AC 24 mois)", "short": "Vague 1 (2027)", "rateLabel": "Exécution" },
+      "pact2_wave2": { "name": "Pacte Helvétique 2.0 — Vague 2 (Pilier propriété citoyenne)", "short": "Vague 2 (2029)", "rateLabel": "Exécution" },
+      "pact2_wave3": { "name": "Pacte Helvétique 2.0 — Vague 3 (Salaires neutres & échange EBIT)", "short": "Vague 3 (2031)", "rateLabel": "Exécution" },
+      "dc_power_tax": { "name": "Taxe électricité centres de données (« test solution miracle »)", "short": "Taxe centres données", "rateLabel": "Redevance" },
+      "maschv_safety_grant": { "name": "Subvention sécurité OMas 2027 (prime prévention 50%)", "short": "Subvention OMas", "rateLabel": "Part subvention" },
+      "nursing_safe_staffing": { "name": "Mandat dotation soins & reconversion Quereinstieg", "short": "Mandat soins", "rateLabel": "Déploiement" }
+    }
   },
   "tab5": {
     "title": "Carte des sources & lignage des données",
@@ -138,7 +178,21 @@
     "filterOfficial": "Officiel Fédéral/Cantonal",
     "filterStudy": "Étude Académique/Secteur",
     "filterScenario": "Scénario Citoyen Proposé",
-    "searchPlaceholder": "Rechercher une institution, un thème ou un chiffre clé..."
+    "searchPlaceholder": "Rechercher une institution, un thème ou un chiffre clé...",
+    "treeRoot": "Sources\nPacte Helvétique",
+    "groups": {
+      "official": "Officiel Fédéral/Cantonal",
+      "study": "Étude Académique/Secteur",
+      "scenario": "Scénario Citoyen Proposé"
+    },
+    "categories": {
+      "labor": "Marché du travail & exposition IA",
+      "social": "Sécurité sociale & finances publiques",
+      "taxes": "Fiscalité, calcul IA, énergie & souveraineté",
+      "care": "Santé, soins infirmiers & sécurité LAA",
+      "democracy": "Démocratie directe & leviers 2027",
+      "scenarios": "Scénarios proposés par des citoyens"
+    }
   },
   "drawer": {
     "title": "Inspecteur de source & lignage",

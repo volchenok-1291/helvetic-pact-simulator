@@ -11,6 +11,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:i18n": "node scripts/audit-i18n.mjs",
+    "test:links": "node scripts/audit-links.mjs",
+    "test:static": "node scripts/audit-static.mjs",
+    "qa:all": "npm run typecheck && npm run test && npm run test:i18n && npm run build && npm run test:static && npm run test:links",
     "db:sync": "node db/sync-neon.mjs"
   },
   "dependencies": {

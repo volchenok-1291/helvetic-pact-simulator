@@ -12,6 +12,9 @@
     "presetsLabel": "Scenarios",
     "citizenProposedBadge": "Scenario proponì da burgais (illustrativ)"
   },
+  "units": {
+    "chfBn": "Mia CHF"
+  },
   "presets": {
     "baseline": "Referenza 2025–2035",
     "high_disruption": "Forte midada IA",
@@ -62,7 +65,7 @@
     "kpiNetGapTooltip": "Aggiuntas annualas a las reservas (senza LPP) minus retratgs en l'onn tschernì. Il tab 4 mussa il deficit structural permanent dal test da stress IA (-25,1 Mia CHF/onn).",
     "vsBaseline": "vs Referenza",
     "yearLabel": "Onn",
-    "play": "Play",
+    "play": "Cumenzar",
     "pause": "Pausa",
     "exportPng": "PNG",
     "exportSvg": "SVG",
@@ -87,7 +90,8 @@
     "reserveExhausted": "Exauriment previs da la reserva AVS: {{year}}",
     "reserveSafe": "La reserva AVS resta solventa fin il 2035 (CHF {{amount}} Mia)",
     "inputsChartTitle": "Funtaunas da finanziaziun (2025–2035, Mia CHF)",
-    "outputsChartTitle": "Prestaziuns pajadas (2025–2035, Mia CHF)"
+    "outputsChartTitle": "Prestaziuns pajadas (2025–2035, Mia CHF)",
+    "baseSuffix": "Ref."
   },
   "tab3": {
     "title": "Lab dals burgais — Effect individual & lavur",
@@ -102,6 +106,10 @@
     "capitalLoss": "Perdita da chapital cun 65 onns",
     "annuityLoss": "Perdita da renta annuala (6,8%)",
     "portableRecovery": "Recuperà cun LPP portabla",
+    "axisAge": "Vegliadetgna",
+    "seriesUninterrupted": "Carriera continua",
+    "seriesVested": "Libra cunvegnientscha 0,5%",
+    "seriesPortable": "Refurma LPP portabla",
     "careTitle": "Requalificaziun tgira (Obsan) & Segirezza (Suva / OMasch)",
     "careSubtitle": "Midada da professiun per creschids e premi da prevenziun 50%.",
     "trainees": "Creschids en requalificaziun",
@@ -112,15 +120,29 @@
     "obsanGrads": "Diplomads terziars svizzers (47% activ cun 40 onns)",
     "incomeShock": "Reducziun annuala d'entrada",
     "preventedCases": "Accidents professiunals Suva evitads",
-    "savedPayouts": "Spargns stimads LAINF"
+    "savedPayouts": "Spargns stimads LAINF",
+    "barDomesticGrads": "Diplomads svizzers",
+    "barQuereinstieg": "+ Midada professiun",
+    "barDemandLow": "Basegn Obsan (Bass)",
+    "barDemandHigh": "Basegn Obsan (Aut)"
   },
   "tab4": {
     "title": "Cronologia da refurmas & Studio d'export BI",
     "timelineTitle": "Mesiras politicas datadas (2027–2035)",
     "timelineSubtitle": "Activai, spustai onns u adattai las quotas. Las undas 1–3 dal Patg 2.0 suondan il tab 1.",
     "addCustom": "Agiuntar mesira",
+    "measureName": "Num da la mesira",
+    "measurePlaceholder": "p.ex. Taglia digitala chantunala",
+    "yieldChfBn": "Retratg (Mia CHF)",
+    "addBtn": "Agiuntar",
+    "startLabel": "Cumenzament",
     "waterfallTitle": "Punt dal deficit structural (-25,1 Mia CHF → Rest)",
     "waterfallSub": "Cumenza tar il deficit permanent dal test da stress da 4 onns (546'098 plazzas).",
+    "stressGapCard": "Deficit stress 4 onns",
+    "activeOffsetsCard": "Cumpensaziuns activas",
+    "remainingGapCard": "Rest structural",
+    "tooltipImpact": "Effect",
+    "tooltipCumulative": "Cumulà",
     "biTitle": "Studio d'export BI & SQL",
     "biSubtitle": "Exportai en JSON, CSV u Apache Parquet (DuckDB-WASM en il navigatur).",
     "exportJson": "Telechargiar JSON",
@@ -129,7 +151,25 @@
     "exportParquet": "Exportar Apache Parquet",
     "openSql": "Avrir l'exploratur SQL DuckDB",
     "runSql": "Exequir",
-    "neonGuideTitle": "Neon PostgreSQL & BI extern (Metabase / Superset / Looker Studio)"
+    "copyBtn": "Copiar",
+    "copiedNeonCmd": "Cumond Neon copià.",
+    "neonGuideTitle": "Neon PostgreSQL & BI extern (Metabase / Superset / Looker Studio)",
+    "neonConnectNote": "Colliai Metabase, Apache Superset u Looker Studio directamain cun las vistas PostgreSQL v_bi_annual_flows e v_bi_kpis.",
+    "events": {
+      "stress_gap_start": { "short": "Deficit stress" },
+      "remaining_gap_end": { "short": "Rest structural" },
+      "five_pillar_vat": { "name": "Supplement TPV (+2,0 pp)", "short": "TPV (+2 pp)", "rateLabel": "Augment TPV" },
+      "five_pillar_cit": { "name": "Taglia federala sin gudogns (+3,0 pp)", "short": "Taglia gud. (+3 pp)", "rateLabel": "Augment taglia" },
+      "five_pillar_compute_micro": { "name": "Taglia calcul IA ester (5%) + micro-taglia 0,05%", "short": "Calcul IA / Micro", "rateLabel": "Realisaziun" },
+      "five_pillar_cit_capture": { "name": "Tschiffada automatica da gudogns", "short": "Tschiffada gud.", "rateLabel": "Quota" },
+      "five_pillar_cap_gains": { "name": "Taglia sin gudogns da chapital (15% > 25k CHF/onn)", "short": "Gudogns chapital", "rateLabel": "Quota taglia" },
+      "pact2_wave1": { "name": "Patg Elvetic 2.0 — Unda 1 (LPP portabla & Pivot AD 24 mais)", "short": "Unda 1 (2027)", "rateLabel": "Execuziun" },
+      "pact2_wave2": { "name": "Patg Elvetic 2.0 — Unda 2 (Pitga da proprietad dals burgais)", "short": "Unda 2 (2029)", "rateLabel": "Execuziun" },
+      "pact2_wave3": { "name": "Patg Elvetic 2.0 — Unda 3 (Pajas neutralas & barat EBIT)", "short": "Unda 3 (2031)", "rateLabel": "Execuziun" },
+      "dc_power_tax": { "name": "Taglia electrica centers da datas («test miracul»)", "short": "Taglia centers", "rateLabel": "Taxa" },
+      "maschv_safety_grant": { "name": "Contribuziun segirezza OMasch 2027 (premi 50%)", "short": "Contrib. OMasch", "rateLabel": "Quota" },
+      "nursing_safe_staffing": { "name": "Mandat dotaziun tgira & midada da professiun", "short": "Mandat tgira", "rateLabel": "Extensiun" }
+    }
   },
   "tab5": {
     "title": "Charta da funtaunas & derivanza da datas",
@@ -138,7 +178,21 @@
     "filterOfficial": "Uffizial Confederaziun/Chantuns",
     "filterStudy": "Studi Academic/Branscha",
     "filterScenario": "Scenario proponì da burgais",
-    "searchPlaceholder": "Tschertgar instituziun, tema u cifra..."
+    "searchPlaceholder": "Tschertgar instituziun, tema u cifra...",
+    "treeRoot": "Funtaunas\nPatg Elvetic",
+    "groups": {
+      "official": "Uffizial Confederaziun/Chantuns",
+      "study": "Studi Academic/Branscha",
+      "scenario": "Scenario proponì da burgais"
+    },
+    "categories": {
+      "labor": "Martgà da lavur & exposiziun IA",
+      "social": "Segirezza sociala & finanzas publicas",
+      "taxes": "Taglias, calcul IA, energia & suveranitad",
+      "care": "Sanadad, tgira & segirezza LAINF",
+      "democracy": "Democrazia directa & levas 2027",
+      "scenarios": "Scenarios proponids da burgais"
+    }
   },
   "drawer": {
     "title": "Inspectur da funtaunas & derivanza",

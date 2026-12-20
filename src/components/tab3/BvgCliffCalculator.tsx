@@ -54,7 +54,7 @@ export function BvgCliffCalculator({
       tooltip: { trigger: 'axis' },
       legend: { bottom: 0 },
       grid: { left: 60, right: 20, top: 20, bottom: 45 },
-      xAxis: { type: 'category', data: ages, name: 'Age' },
+      xAxis: { type: 'category', data: ages, name: t('tab3.axisAge') },
       yAxis: {
         type: 'value',
         axisLabel: {
@@ -63,7 +63,7 @@ export function BvgCliffCalculator({
       },
       series: [
         {
-          name: 'Uninterrupted Career',
+          name: t('tab3.seriesUninterrupted'),
           type: 'line',
           smooth: true,
           lineStyle: { width: 2.5, color: '#1A73E8' },
@@ -71,7 +71,7 @@ export function BvgCliffCalculator({
           data: result.points.map((p) => p.uninterruptedChf),
         },
         {
-          name: '0.5% Vested Account',
+          name: t('tab3.seriesVested'),
           type: 'line',
           smooth: true,
           lineStyle: { width: 2.5, color: '#D93025', type: 'dashed' },
@@ -81,7 +81,7 @@ export function BvgCliffCalculator({
         ...(portableBvgEnabled
           ? [
               {
-                name: 'Portable BVG Reform',
+                name: t('tab3.seriesPortable'),
                 type: 'line',
                 smooth: true,
                 lineStyle: { width: 2.5, color: '#0F8B78' },
@@ -92,7 +92,7 @@ export function BvgCliffCalculator({
           : []),
       ],
     };
-  }, [result, portableBvgEnabled]);
+  }, [result, portableBvgEnabled, t]);
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-4">

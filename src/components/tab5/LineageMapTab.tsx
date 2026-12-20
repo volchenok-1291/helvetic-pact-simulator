@@ -18,6 +18,21 @@ const GROUP_COLORS: Record<LineageGroup, string> = {
   'Citizen-Proposed Scenario': '#D97706',
 };
 
+const GROUP_KEY_MAP: Record<LineageGroup, string> = {
+  'Official Federal/Cantonal': 'tab5.groups.official',
+  'Academic/Industry Study': 'tab5.groups.study',
+  'Citizen-Proposed Scenario': 'tab5.groups.scenario',
+};
+
+const CATEGORY_KEY_MAP: Record<string, string> = {
+  'Labor Market & AI Exposure': 'tab5.categories.labor',
+  'Social Security & Public Finances': 'tab5.categories.social',
+  'Taxes, Compute, Energy & Sovereign AI': 'tab5.categories.taxes',
+  'Healthcare, Nursing & Safety': 'tab5.categories.care',
+  'Direct Democracy & 2027 Levers': 'tab5.categories.democracy',
+  'Citizen-Proposed Scenarios': 'tab5.categories.scenarios',
+};
+
 export function LineageMapTab({ onInspect }: LineageMapTabProps) {
   const { t } = useTranslation();
   const [groupFilter, setGroupFilter] = useState<GroupFilter>('all');
@@ -51,10 +66,10 @@ export function LineageMapTab({ onInspect }: LineageMapTabProps) {
 
         const categories = Array.from(new Set(items.map((i) => i.thematicCategory)));
         return {
-          name: `${grp} (${items.length})`,
+          name: `${t(GROUP_KEY_MAP[grp])} (${items.length})`,
           itemStyle: { color: GROUP_COLORS[grp], borderColor: GROUP_COLORS[grp] },
           children: categories.map((cat) => ({
-            name: cat,
+            name: t(CATEGORY_KEY_MAP[cat] ?? cat, { defaultValue: cat }),
             itemStyle: { color: GROUP_COLORS[grp] },
             children: items
               .filter((i) => i.thematicCategory === cat)
@@ -78,7 +93,7 @@ export function LineageMapTab({ onInspect }: LineageMapTabProps) {
           type: 'tree',
           data: [
             {
-              name: 'Helvetic Pact\nSources',
+              name: t('tab5.treeRoot'),
               itemStyle: { color: '#D52B1E', borderColor: '#D52B1E' },
               children,
             },
@@ -116,7 +131,7 @@ export function LineageMapTab({ onInspect }: LineageMapTabProps) {
         },
       ],
     };
-  }, [filteredSources]);
+  }, [filteredSources, t]);
 
   const filterButtons: Array<{ id: GroupFilter; label: string }> = [
     { id: 'all', label: `${t('tab5.filterAll')} (${VERIFIED_SOURCES.length})` },

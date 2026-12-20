@@ -16,6 +16,11 @@ export const SWISS_LOCALE_MAP: Record<SupportedLang, string> = {
   rm: 'rm-CH',
 };
 
+function normalizeZero(val: number, decimals: number): number {
+  const threshold = 0.5 * Math.pow(10, -decimals);
+  return Object.is(val, -0) || Math.abs(val) < threshold ? 0 : val;
+}
+
 export function formatChf(amount: number, lang: SupportedLang, decimals = 0): string {
   const locale = SWISS_LOCALE_MAP[lang] ?? 'en-CH';
   return new Intl.NumberFormat(locale, {
@@ -23,7 +28,7 @@ export function formatChf(amount: number, lang: SupportedLang, decimals = 0): st
     currency: 'CHF',
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
-  }).format(amount);
+  }).format(normalizeZero(amount, decimals));
 }
 
 export function formatChfBn(amountBn: number, lang: SupportedLang, decimals = 1): string {
@@ -31,7 +36,7 @@ export function formatChfBn(amountBn: number, lang: SupportedLang, decimals = 1)
   const num = new Intl.NumberFormat(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
-  }).format(amountBn);
+  }).format(normalizeZero(amountBn, decimals));
   const unit = lang === 'fr' ? 'Mia CHF' : lang === 'de' ? 'Mrd. CHF' : lang === 'it' ? 'Mia CHF' : lang === 'rm' ? 'Mia CHF' : 'CHF Bn';
   return `${num} ${unit}`;
 }
@@ -41,7 +46,7 @@ export function formatNumber(value: number, lang: SupportedLang, decimals = 0): 
   return new Intl.NumberFormat(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
-  }).format(value);
+  }).format(normalizeZero(value, decimals));
 }
 
 i18n.use(initReactI18next).init({

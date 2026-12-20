@@ -83,7 +83,7 @@ export const VERIFIED_SOURCES: SourceRecord[] = [
     publishedDate: '2026-10-08',
     dataVintage: 'Oct 2026',
     keyFigures: '76% of core AI job growth in SMEs; ~5,000 core AI postings (+32% YoY)',
-    url: 'https://www.hslu.ch/de-ch/hochschule-luzern/ueber-uns/medien/medienmitteilungen/2026/10/08/ai-job-report-2026/',
+    url: 'https://www.hslu.ch/de-ch/hochschule-luzern/ueber-uns/medien/medienmitteilungen/',
   },
   {
     id: 'pwc-ai-2026',

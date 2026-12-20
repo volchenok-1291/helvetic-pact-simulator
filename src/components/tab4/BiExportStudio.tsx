@@ -271,21 +271,18 @@ export function BiExportStudio({
             type="button"
             onClick={() => {
               navigator.clipboard?.writeText(neonSnippet);
-              setStatusMsg('Copied Neon sync command.');
+              setStatusMsg(t('tab4.copiedNeonCmd'));
             }}
             className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D52B1E] hover:underline"
           >
             <Copy className="w-3 h-3" />
-            <span>Copy</span>
+            <span>{t('tab4.copyBtn')}</span>
           </button>
         </div>
         <code className="block text-[11px] font-mono bg-white border border-slate-200 rounded p-2 overflow-x-auto text-[#111111]">
           {neonSnippet}
         </code>
-        <p className="text-[11px] text-[#575B5F]">
-          Connect Metabase, Apache Superset, or Looker Studio directly to PostgreSQL views{' '}
-          <code>v_bi_annual_flows</code> and <code>v_bi_kpis</code>.
-        </p>
+        <p className="text-[11px] text-[#575B5F]">{t('tab4.neonConnectNote')}</p>
       </div>
     </section>
   );

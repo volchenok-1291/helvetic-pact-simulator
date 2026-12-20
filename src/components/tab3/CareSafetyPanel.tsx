@@ -36,7 +36,12 @@ export function CareSafetyPanel({ onInspect }: CareSafetyPanelProps) {
       grid: { left: 55, right: 16, top: 20, bottom: 32 },
       xAxis: {
         type: 'category',
-        data: ['Domestic Grads', '+ Quereinstieg', 'Obsan Demand (Low)', 'Obsan Demand (High)'],
+        data: [
+          t('tab3.barDomesticGrads'),
+          t('tab3.barQuereinstieg'),
+          t('tab3.barDemandLow'),
+          t('tab3.barDemandHigh'),
+        ],
       },
       yAxis: { type: 'value' },
       series: [
@@ -52,7 +57,7 @@ export function CareSafetyPanel({ onInspect }: CareSafetyPanelProps) {
         },
       ],
     }),
-    [care, quereinstiegTrainees],
+    [care, quereinstiegTrainees, t],
   );
 
   return (

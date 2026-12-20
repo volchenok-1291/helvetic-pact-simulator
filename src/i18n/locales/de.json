@@ -12,6 +12,9 @@
     "presetsLabel": "Szenarien",
     "citizenProposedBadge": "Bürger-Vorschlagsszenario (Illustrativ)"
   },
+  "units": {
+    "chfBn": "Mrd. CHF"
+  },
   "presets": {
     "baseline": "Basislinie 2025–2035",
     "high_disruption": "Hohe KI-Disruption",
@@ -87,7 +90,8 @@
     "reserveExhausted": "Voraussichtliche Erschöpfung AHV-Reserve: {{year}}",
     "reserveSafe": "AHV-Reserve bleibt bis 2035 solvent (CHF {{amount}} Mrd.)",
     "inputsChartTitle": "Finanzierungszuflüsse (2025–2035, Mrd. CHF) — Durchgezogen: Aktiv · Gestrichelt: Basislinie",
-    "outputsChartTitle": "Leistungsabflüsse (2025–2035, Mrd. CHF) — Durchgezogen: Aktiv · Gestrichelt: Basislinie"
+    "outputsChartTitle": "Leistungsabflüsse (2025–2035, Mrd. CHF) — Durchgezogen: Aktiv · Gestrichelt: Basislinie",
+    "baseSuffix": "Basis"
   },
   "tab3": {
     "title": "Bürger-Labor — Individuelle & Arbeitsmarkt-Effekte",
@@ -102,6 +106,10 @@
     "capitalLoss": "Kapitalverlust mit 65",
     "annuityLoss": "Jährlicher Rentenverlust (6,8% Ref.)",
     "portableRecovery": "Gerettet durch Portable BVG",
+    "axisAge": "Alter",
+    "seriesUninterrupted": "Durchgehende Erwerbsbiografie",
+    "seriesVested": "Freizügigkeitskonto 0,5%",
+    "seriesPortable": "Portable-BVG-Reform",
     "careTitle": "Pflege-Quereinstieg (Obsan) & Sicherheit (Suva / MaschV)",
     "careSubtitle": "Einkommensschock beim Quereinstieg und 50% Präventionsprämie ROI.",
     "trainees": "Quereinstieg-Studierende",
@@ -112,15 +120,29 @@
     "obsanGrads": "Inländische Abschlüsse (47% Verbleib mit 40)",
     "incomeShock": "Jährlicher Einkommensschock",
     "preventedCases": "Vermiedene Suva-Berufsunfälle",
-    "savedPayouts": "Geschätzte UVG-Einsparung"
+    "savedPayouts": "Geschätzte UVG-Einsparung",
+    "barDomesticGrads": "Inländische Abschlüsse",
+    "barQuereinstieg": "+ Quereinstieg",
+    "barDemandLow": "Obsan-Bedarf (Tief)",
+    "barDemandHigh": "Obsan-Bedarf (Hoch)"
   },
   "tab4": {
     "title": "Massnahmen-Zeitachse & BI-Export-Studio",
     "timelineTitle": "Datierte Politikmassnahmen (2027–2035)",
     "timelineSubtitle": "Massnahmen ein-/ausschalten, Jahre verschieben oder Sätze anpassen. Pact 2.0 Wellen 1–3 folgen Tab 1.",
     "addCustom": "Eigene Massnahme",
+    "measureName": "Massnahmen-Name",
+    "measurePlaceholder": "z.B. Kantonale Digitalsteuer",
+    "yieldChfBn": "Ertrag (Mrd. CHF)",
+    "addBtn": "Hinzufügen",
+    "startLabel": "Startjahr",
     "waterfallTitle": "Brücke zum strukturellen Defizit (-25,1 Mrd. CHF → Restlücke)",
     "waterfallSub": "Startet beim dauerhaften 4-Jahres-Stresstest-Defizit (546'098 verdrängte Stellen à CHF 107'500).",
+    "stressGapCard": "4-J.-Stresstest-Lücke",
+    "activeOffsetsCard": "Aktive Gegenmassnahmen",
+    "remainingGapCard": "Restlücke",
+    "tooltipImpact": "Wirkung",
+    "tooltipCumulative": "Kumuliert",
     "biTitle": "BI-Export & SQL-Studio",
     "biSubtitle": "JSON, CSV oder Apache Parquet (DuckDB-WASM im Browser, Cloudflare-kompatibel) exportieren.",
     "exportJson": "JSON laden",
@@ -129,7 +151,25 @@
     "exportParquet": "Apache Parquet exportieren",
     "openSql": "DuckDB SQL-Explorer öffnen",
     "runSql": "Abfrage ausführen",
-    "neonGuideTitle": "Neon PostgreSQL & Externe BI (Metabase / Superset / Looker Studio)"
+    "copyBtn": "Kopieren",
+    "copiedNeonCmd": "Neon-Sync-Befehl kopiert.",
+    "neonGuideTitle": "Neon PostgreSQL & Externe BI (Metabase / Superset / Looker Studio)",
+    "neonConnectNote": "Verbinden Sie Metabase, Apache Superset oder Looker Studio direkt mit den PostgreSQL-Views v_bi_annual_flows und v_bi_kpis.",
+    "events": {
+      "stress_gap_start": { "short": "Stresstest-Lücke" },
+      "remaining_gap_end": { "short": "Restlücke" },
+      "five_pillar_vat": { "name": "MWST-Zuschlag (+2,0 Pp.)", "short": "MWST (+2 Pp.)", "rateLabel": "MWST-Erhöhung" },
+      "five_pillar_cit": { "name": "Koordinierte Bundes-Gewinnsteuer (+3,0 Pp.)", "short": "Gewinnst. (+3 Pp.)", "rateLabel": "Steuererhöhung" },
+      "five_pillar_compute_micro": { "name": "Ausländische KI-Rechenabgabe (5%) + 0,05% Mikro-Abgabe", "short": "KI-Rechen / Mikro", "rateLabel": "Umsetzung" },
+      "five_pillar_cit_capture": { "name": "Automatische Gewinnsteuer- / Übergewinn-Abschöpfung", "short": "Gewinnabschöpfung", "rateLabel": "Abschöpfungsquote" },
+      "five_pillar_cap_gains": { "name": "Kapitalgewinnsteuer (15% > CHF 25'000/Jahr)", "short": "Kapitalgewinne", "rateLabel": "Steuersatz" },
+      "pact2_wave1": { "name": "Helvetic Pact 2.0 — Welle 1 (Portable BVG & 24-Mt.-ALV-Pivot)", "short": "Welle 1 (2027)", "rateLabel": "Umsetzung" },
+      "pact2_wave2": { "name": "Helvetic Pact 2.0 — Welle 2 (Bürger-Eigentumssäule)", "short": "Welle 2 (2029)", "rateLabel": "Umsetzung" },
+      "pact2_wave3": { "name": "Helvetic Pact 2.0 — Welle 3 (Automationsneutrale Löhne + EBIT-Tausch)", "short": "Welle 3 (2031)", "rateLabel": "Umsetzung" },
+      "dc_power_tax": { "name": "Rechenzentrum-Stromabgabe («Wunderwaffen-Test»)", "short": "RZ-Stromabgabe", "rateLabel": "Abgabe" },
+      "maschv_safety_grant": { "name": "MaschV 2027 Sicherheitstechnik-Beitrag (50% Präventionsprämie)", "short": "MaschV-Beitrag", "rateLabel": "Beitragsquote" },
+      "nursing_safe_staffing": { "name": "Pflege-Personaldotation & Quereinstieg-Mandat", "short": "Pflegemandat", "rateLabel": "Umsetzung" }
+    }
   },
   "tab5": {
     "title": "Quellen- & Datenherkunfts-Mindmap",
@@ -138,7 +178,21 @@
     "filterOfficial": "Offiziell Bund/Kantone",
     "filterStudy": "Studie / Wissenschaft",
     "filterScenario": "Bürger-Vorschlagsszenario",
-    "searchPlaceholder": "Institution, Thema oder Kennzahl suchen..."
+    "searchPlaceholder": "Institution, Thema oder Kennzahl suchen...",
+    "treeRoot": "Helvetic Pact\nQuellen",
+    "groups": {
+      "official": "Offiziell Bund/Kantone",
+      "study": "Studie / Wissenschaft",
+      "scenario": "Bürger-Vorschlagsszenario"
+    },
+    "categories": {
+      "labor": "Arbeitsmarkt & KI-Exposition",
+      "social": "Sozialversicherung & Bundesfinanzen",
+      "taxes": "Steuern, Rechenleistung, Energie & KI",
+      "care": "Gesundheit, Pflege & Arbeitssicherheit",
+      "democracy": "Direkte Demokratie & Hebel 2027",
+      "scenarios": "Bürger-Vorschlagsszenarien"
+    }
   },
   "drawer": {
     "title": "Quellen- & Herkunftsinspektor",

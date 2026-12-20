@@ -12,27 +12,6 @@ interface WaterfallBridgeChartProps {
   onInspect: (sourceId: string, metricLabel?: string, metricValue?: string) => void;
 }
 
-const SHORT_EVENT_LABELS: Record<string, string> = {
-  stress_gap_start: 'Stress Gap',
-  remaining_gap_end: 'Remaining Gap',
-  pact2_wave1: 'Wave 1 (2027)',
-  pact2_wave2: 'Wave 2 (2029)',
-  pact2_wave3: 'Wave 3 (2031)',
-  five_pillar_vat: 'VAT (+2pp)',
-  five_pillar_cit: 'Fed. CIT (+3pp)',
-  five_pillar_compute_micro: 'Compute/Micro',
-  five_pillar_cit_capture: 'CIT Capture',
-  five_pillar_cap_gains: 'Cap. Gains',
-  dc_power_tax: 'DC Power Tax',
-  maschv_safety_grant: 'MaschV Grant',
-  nursing_safe_staffing: 'Nursing Mandate',
-};
-
-function getConciseLabel(id: string, fullLabel: string): string {
-  if (SHORT_EVENT_LABELS[id]) return SHORT_EVENT_LABELS[id];
-  return fullLabel.length > 16 ? `${fullLabel.slice(0, 14)}…` : fullLabel;
-}
-
 export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChartProps) {
   const { t, i18n } = useTranslation();
   const lang = (i18n.language as SupportedLang) || 'en';
@@ -40,9 +19,12 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
   const bridge = useMemo(() => computeWaterfallBridge(config, 2035), [config]);
 
   const option = useMemo<EChartsCoreOption>(() => {
-    const labels = bridge.steps.map((s) => getConciseLabel(s.id, s.label));
+    const labels = bridge.steps.map((s) => {
+      const translated = t(`tab4.events.${s.id}.short`, { defaultValue: '' });
+      if (translated) return translated;
+      return s.label.length > 16 ? `${s.label.slice(0, 14)}…` : s.label;
+    });
 
-    // True cumulative waterfall using paired negative & positive stacks
     const negBase: Array<number | '-'> = [];
     const negVisible: Array<{ value: number | '-'; itemStyle?: { color: string }; labelText?: string }> = [];
     const posBase: Array<number | '-'> = [];
@@ -54,7 +36,7 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
       if (step.kind === 'start') {
         negBase.push(0);
         negVisible.push({
-          value: step.valueBn, // -25.1
+          value: step.valueBn,
           itemStyle: { color: '#D93025' },
           labelText: step.valueBn.toFixed(1),
         });
@@ -85,7 +67,6 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
         const nextCum = step.cumulativeBn;
         const delta = step.valueBn;
         if (prevCum < 0 && nextCum <= 0) {
-          // Step upward from prevCum toward nextCum (both <= 0)
           negBase.push(nextCum);
           negVisible.push({
             value: -delta,
@@ -95,7 +76,6 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
           posBase.push('-');
           posVisible.push({ value: '-' });
         } else if (prevCum < 0 && nextCum > 0) {
-          // Crosses zero: negative portion from prevCum to 0, positive portion from 0 to nextCum
           negBase.push(0);
           negVisible.push({
             value: prevCum,
@@ -109,7 +89,6 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
             labelText: `+${delta.toFixed(1)}`,
           });
         } else {
-          // Both >= 0
           negBase.push('-');
           negVisible.push({ value: '-' });
           posBase.push(prevCum);
@@ -131,7 +110,13 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
           const idx = params[0]?.dataIndex ?? 0;
           const s = bridge.steps[idx];
           if (!s) return '';
-          return `<div class="text-xs"><strong>${s.label}</strong><br/>Impact: ${s.valueBn >= 0 ? '+' : ''}${formatChfBn(s.valueBn, lang, 2)}<br/>Cumulative: ${formatChfBn(s.cumulativeBn, lang, 2)}</div>`;
+          const stepTitle =
+            s.kind === 'start'
+              ? t('tab4.stressGapCard')
+              : s.kind === 'end'
+                ? t('tab4.remainingGapCard')
+                : t(`tab4.events.${s.id}.name`, { defaultValue: s.label });
+          return `<div class="text-xs"><strong>${stepTitle}</strong><br/>${t('tab4.tooltipImpact')}: ${s.valueBn >= 0 ? '+' : ''}${formatChfBn(s.valueBn, lang, 2)}<br/>${t('tab4.tooltipCumulative')}: ${formatChfBn(s.cumulativeBn, lang, 2)}</div>`;
         },
       },
       grid: { left: 48, right: 16, top: 24, bottom: 52 },
@@ -142,12 +127,12 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
       },
       yAxis: {
         type: 'value',
-        name: 'CHF Bn',
+        name: t('units.chfBn'),
         min: (value: { min: number }) => Math.min(-28, Math.floor(value.min)),
       },
       series: [
         {
-          name: 'NegBase',
+          name: 'stack_neg_base',
           type: 'bar',
           stack: 'neg',
           silent: true,
@@ -156,7 +141,7 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
           data: negBase,
         },
         {
-          name: 'NegBar',
+          name: 'stack_neg_bar',
           type: 'bar',
           stack: 'neg',
           barWidth: '48%',
@@ -171,7 +156,7 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
           data: negVisible,
         },
         {
-          name: 'PosBase',
+          name: 'stack_pos_base',
           type: 'bar',
           stack: 'pos',
           barGap: '-100%',
@@ -181,7 +166,7 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
           data: posBase,
         },
         {
-          name: 'PosBar',
+          name: 'stack_pos_bar',
           type: 'bar',
           stack: 'pos',
           barWidth: '48%',
@@ -197,7 +182,7 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
         },
       ],
     };
-  }, [bridge, lang]);
+  }, [bridge, lang, t]);
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
@@ -216,13 +201,13 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
 
       <div className="grid grid-cols-3 gap-2 text-xs">
         <div className="p-2 rounded bg-red-50 border border-red-200">
-          <div className="text-[11px] text-[#575B5F]">4-Yr Stress Gap</div>
+          <div className="text-[11px] text-[#575B5F]">{t('tab4.stressGapCard')}</div>
           <div className="font-bold tabular-nums text-[#D93025]">
             {formatChfBn(bridge.startingGapBn, lang, 1)}
           </div>
         </div>
         <div className="p-2 rounded bg-blue-50 border border-blue-200">
-          <div className="text-[11px] text-[#575B5F]">Active Offsets</div>
+          <div className="text-[11px] text-[#575B5F]">{t('tab4.activeOffsetsCard')}</div>
           <div className="font-bold tabular-nums text-[#1A73E8]">
             +{formatChfBn(bridge.totalOffsetBn, lang, 1)}
           </div>
@@ -234,7 +219,7 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
               : 'bg-amber-50 border-amber-200 text-amber-900'
           }`}
         >
-          <div className="text-[11px] text-[#575B5F]">Remaining Gap</div>
+          <div className="text-[11px] text-[#575B5F]">{t('tab4.remainingGapCard')}</div>
           <div className="font-bold tabular-nums">
             {formatChfBn(bridge.remainingGapBn, lang, 1)}
           </div>

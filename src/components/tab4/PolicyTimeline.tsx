@@ -67,17 +67,17 @@ export function PolicyTimeline({
       {showAdd && (
         <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 flex flex-wrap items-end gap-2 text-xs">
           <label className="flex-1 min-w-[160px] space-y-1">
-            <span className="font-semibold text-[#575B5F]">Measure Name</span>
+            <span className="font-semibold text-[#575B5F]">{t('tab4.measureName')}</span>
             <input
               type="text"
               value={customName}
               onChange={(e) => setCustomName(e.target.value)}
-              placeholder="e.g., Cantonal Digital Tax"
+              placeholder={t('tab4.measurePlaceholder')}
               className="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white"
             />
           </label>
           <label className="w-28 space-y-1">
-            <span className="font-semibold text-[#575B5F]">Yield (CHF Bn)</span>
+            <span className="font-semibold text-[#575B5F]">{t('tab4.yieldChfBn')}</span>
             <input
               type="number"
               min={0.1}
@@ -93,7 +93,7 @@ export function PolicyTimeline({
             onClick={handleCreateCustom}
             className="px-3 py-1.5 rounded bg-[#D52B1E] text-white font-semibold"
           >
-            Add
+            {t('tab4.addBtn')}
           </button>
         </div>
       )}
@@ -102,6 +102,10 @@ export function PolicyTimeline({
         {config.events.map((ev) => {
           const tpl = templateMap.get(ev.templateKey);
           const yieldBn = evaluatePolicyEventYieldBn(ev, 2035, config);
+          const displayName = t(`tab4.events.${ev.templateKey}.name`, { defaultValue: ev.name });
+          const displayRateLabel = tpl
+            ? t(`tab4.events.${ev.templateKey}.rateLabel`, { defaultValue: tpl.rateLabel })
+            : '';
           return (
             <div
               key={ev.id}
@@ -119,7 +123,7 @@ export function PolicyTimeline({
                     onChange={(e) => onUpdateEvent(ev.id, { enabled: e.target.checked })}
                     className="mt-0.5 accent-[#D52B1E]"
                   />
-                  <span className="font-semibold text-[#111111]">{ev.name}</span>
+                  <span className="font-semibold text-[#111111]">{displayName}</span>
                 </label>
 
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -128,7 +132,7 @@ export function PolicyTimeline({
                   </span>
                   <CitationBadge
                     sourceId={ev.sourceId}
-                    metricLabel={ev.name}
+                    metricLabel={displayName}
                     metricValue={`+${formatChfBn(yieldBn, lang, 2)}`}
                     onInspect={onInspect}
                   />
@@ -137,7 +141,7 @@ export function PolicyTimeline({
 
               <div className="mt-2 flex flex-wrap items-center gap-3 pl-5">
                 <label className="inline-flex items-center gap-1.5 text-[11px] text-[#575B5F]">
-                  <span>Start:</span>
+                  <span>{t('tab4.startLabel')}:</span>
                   <select
                     value={ev.startYear}
                     onChange={(e) => onUpdateEvent(ev.id, { startYear: Number(e.target.value) })}
@@ -154,7 +158,7 @@ export function PolicyTimeline({
                 {tpl && (
                   <div className="flex items-center gap-2 flex-1 min-w-[140px]">
                     <span className="text-[11px] text-[#575B5F] shrink-0">
-                      {tpl.rateLabel}:
+                      {displayRateLabel}:
                     </span>
                     <input
                       type="range"

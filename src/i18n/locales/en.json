@@ -12,6 +12,9 @@
     "presetsLabel": "Scenarios",
     "citizenProposedBadge": "Citizen-Proposed Scenario (Illustrative)"
   },
+  "units": {
+    "chfBn": "CHF Bn"
+  },
   "presets": {
     "baseline": "Baseline 2025–2035",
     "high_disruption": "AI High-Disruption",
@@ -87,7 +90,8 @@
     "reserveExhausted": "Projected AHV Reserve Exhaustion: {{year}}",
     "reserveSafe": "AHV Reserve remains solvent through 2035 (CHF {{amount}} Bn)",
     "inputsChartTitle": "Funding Inputs (2025–2035, CHF Bn) — Solid: Active · Dashed: Baseline",
-    "outputsChartTitle": "Benefit Outputs (2025–2035, CHF Bn) — Solid: Active · Dashed: Baseline"
+    "outputsChartTitle": "Benefit Outputs (2025–2035, CHF Bn) — Solid: Active · Dashed: Baseline",
+    "baseSuffix": "Base"
   },
   "tab3": {
     "title": "Citizen Impact Lab — Individual & Workforce Reality",
@@ -102,6 +106,10 @@
     "capitalLoss": "Projected Capital Loss at Age 65",
     "annuityLoss": "Annual Pension Loss (6.8% ref.)",
     "portableRecovery": "Recovered via Portable BVG",
+    "axisAge": "Age",
+    "seriesUninterrupted": "Uninterrupted Career",
+    "seriesVested": "0.5% Vested Account",
+    "seriesPortable": "Portable BVG Reform",
     "careTitle": "Nursing Retraining (Obsan) & Safety Tech (Suva / MaschV)",
     "careSubtitle": "Adult career-switcher (Quereinstieg) income shock & 50% Präventionsprämie occupational injury ROI.",
     "trainees": "Adult Quereinstieg Trainees",
@@ -112,15 +120,29 @@
     "obsanGrads": "Domestic Tertiary Grads (47% age-40 retention)",
     "incomeShock": "Trainee Annual Income Shock",
     "preventedCases": "Prevented Suva Occupational Cases",
-    "savedPayouts": "Estimated UVG Payout Savings"
+    "savedPayouts": "Estimated UVG Payout Savings",
+    "barDomesticGrads": "Domestic Grads",
+    "barQuereinstieg": "+ Quereinstieg",
+    "barDemandLow": "Obsan Demand (Low)",
+    "barDemandHigh": "Obsan Demand (High)"
   },
   "tab4": {
     "title": "Policy Events Timeline & BI Export Studio",
     "timelineTitle": "Dated Policy Events (2027–2035)",
     "timelineSubtitle": "Toggle events, shift implementation years, or adjust rates. Pact 2.0 Waves 1–3 sync with Tab 1.",
     "addCustom": "Add Custom Event",
+    "measureName": "Measure Name",
+    "measurePlaceholder": "e.g., Cantonal Digital Tax",
+    "yieldChfBn": "Yield (CHF Bn)",
+    "addBtn": "Add",
+    "startLabel": "Start",
     "waterfallTitle": "4-Year Stress-Test Deficit Bridge (-CHF 25.1 Bn → Remaining Gap)",
     "waterfallSub": "Starts from the 4-year stress-test permanent structural deficit (546,098 displaced jobs @ CHF 107.5k blended wage).",
+    "stressGapCard": "4-Yr Stress Gap",
+    "activeOffsetsCard": "Active Offsets",
+    "remainingGapCard": "Remaining Gap",
+    "tooltipImpact": "Impact",
+    "tooltipCumulative": "Cumulative",
     "biTitle": "BI Export & SQL Studio",
     "biSubtitle": "Download open scenarios or run DuckDB-WASM SQL & Parquet exports directly in your browser (Cloudflare-safe).",
     "exportJson": "Download JSON",
@@ -129,7 +151,25 @@
     "exportParquet": "Export Apache Parquet",
     "openSql": "Open DuckDB SQL Explorer",
     "runSql": "Run Query",
-    "neonGuideTitle": "Neon PostgreSQL & External BI (Metabase / Superset / Looker Studio)"
+    "copyBtn": "Copy",
+    "copiedNeonCmd": "Copied Neon sync command.",
+    "neonGuideTitle": "Neon PostgreSQL & External BI (Metabase / Superset / Looker Studio)",
+    "neonConnectNote": "Connect Metabase, Apache Superset, or Looker Studio directly to PostgreSQL views v_bi_annual_flows and v_bi_kpis.",
+    "events": {
+      "stress_gap_start": { "short": "Stress Gap" },
+      "remaining_gap_end": { "short": "Remaining Gap" },
+      "five_pillar_vat": { "name": "VAT Surcharge (+2.0 pp)", "short": "VAT (+2pp)", "rateLabel": "VAT increase" },
+      "five_pillar_cit": { "name": "Coordinated Federal CIT (+3.0 pp)", "short": "Fed. CIT (+3pp)", "rateLabel": "CIT increase" },
+      "five_pillar_compute_micro": { "name": "Foreign AI Compute Levy (5%) + 0.05% Micro-Levy", "short": "Compute/Micro", "rateLabel": "Implementation" },
+      "five_pillar_cit_capture": { "name": "Automatic CIT / Windfall Profit Capture", "short": "CIT Capture", "rateLabel": "Capture rate" },
+      "five_pillar_cap_gains": { "name": "Capital Gains Tax (15% > CHF 25k/yr)", "short": "Cap. Gains", "rateLabel": "Tax rate" },
+      "pact2_wave1": { "name": "Helvetic Pact 2.0 — Wave 1 (Portable BVG & 24-mo ALV Pivot)", "short": "Wave 1 (2027)", "rateLabel": "Execution" },
+      "pact2_wave2": { "name": "Helvetic Pact 2.0 — Wave 2 (Citizen Ownership Pillar)", "short": "Wave 2 (2029)", "rateLabel": "Execution" },
+      "pact2_wave3": { "name": "Helvetic Pact 2.0 — Wave 3 (Automation-Neutral Wages + EBIT Swap)", "short": "Wave 3 (2031)", "rateLabel": "Execution" },
+      "dc_power_tax": { "name": "Data Center Power Tax (\"Silver Bullet Test\")", "short": "DC Power Tax", "rateLabel": "Power levy" },
+      "maschv_safety_grant": { "name": "MaschV 2027 Safety Tech Grant (50% Präventionsprämie)", "short": "MaschV Grant", "rateLabel": "Grant match" },
+      "nursing_safe_staffing": { "name": "Nursing Safe-Staffing & Quereinstieg Mandate", "short": "Nursing Mandate", "rateLabel": "Rollout" }
+    }
   },
   "tab5": {
     "title": "Sources & Data Lineage Mind Map",
@@ -138,7 +178,21 @@
     "filterOfficial": "Official Federal/Cantonal",
     "filterStudy": "Academic/Industry Study",
     "filterScenario": "Citizen-Proposed Scenario",
-    "searchPlaceholder": "Search institution, topic, or key figure..."
+    "searchPlaceholder": "Search institution, topic, or key figure...",
+    "treeRoot": "Helvetic Pact\nSources",
+    "groups": {
+      "official": "Official Federal/Cantonal",
+      "study": "Academic/Industry Study",
+      "scenario": "Citizen-Proposed Scenario"
+    },
+    "categories": {
+      "labor": "Labor Market & AI Exposure",
+      "social": "Social Security & Public Finances",
+      "taxes": "Taxes, Compute, Energy & Sovereign AI",
+      "care": "Healthcare, Nursing & Safety",
+      "democracy": "Direct Democracy & 2027 Levers",
+      "scenarios": "Citizen-Proposed Scenarios"
+    }
   },
   "drawer": {
     "title": "Source & Data Lineage Inspector",

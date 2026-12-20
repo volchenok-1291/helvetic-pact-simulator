@@ -48,7 +48,7 @@ export function TrajectoryTab({
         data: trajectory.map((d) => d.inputs[key]),
       },
       {
-        name: `${t(`nodes.${key}`)} (Base)`,
+        name: `${t(`nodes.${key}`)} (${t('tab2.baseSuffix')})`,
         type: 'line',
         smooth: true,
         symbol: 'none',
@@ -67,7 +67,7 @@ export function TrajectoryTab({
       },
       grid: { left: 48, right: 20, top: 20, bottom: 48 },
       xAxis: { type: 'category', data: years },
-      yAxis: { type: 'value', name: 'CHF Bn' },
+      yAxis: { type: 'value', name: t('units.chfBn') },
       series,
     };
   }, [trajectory, baselineTrajectory, t, years]);
@@ -84,7 +84,7 @@ export function TrajectoryTab({
         data: trajectory.map((d) => d.outputs[key]),
       },
       {
-        name: `${t(`nodes.${key}`)} (Base)`,
+        name: `${t(`nodes.${key}`)} (${t('tab2.baseSuffix')})`,
         type: 'line',
         smooth: true,
         symbol: 'none',
@@ -103,7 +103,7 @@ export function TrajectoryTab({
       },
       grid: { left: 48, right: 20, top: 20, bottom: 48 },
       xAxis: { type: 'category', data: years },
-      yAxis: { type: 'value', name: 'CHF Bn' },
+      yAxis: { type: 'value', name: t('units.chfBn') },
       series,
     };
   }, [trajectory, baselineTrajectory, t, years]);
