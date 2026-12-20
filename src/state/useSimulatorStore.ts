@@ -21,19 +21,34 @@ export interface InspectedSource {
   metricValue?: string;
 }
 
-function getInitialConfig(): ScenarioConfig {
-  if (typeof window !== 'undefined' && window.location.hash.startsWith('#s=')) {
-    const decoded = decodeScenarioFromHash(window.location.hash);
+export interface UseSimulatorStoreOptions {
+  syncUrlHash?: boolean;
+  initialTab?: ActiveTab;
+  initialHash?: string;
+}
+
+function getInitialConfig(initialHash?: string): ScenarioConfig {
+  const hash =
+    initialHash ?? (typeof window !== 'undefined' ? window.location.hash : '');
+  if (hash.startsWith('#s=')) {
+    const decoded = decodeScenarioFromHash(hash);
     if (decoded) return decoded;
   }
   return clonePreset('baseline');
 }
 
-export function useSimulatorStore() {
-  const [config, setConfig] = useState<ScenarioConfig>(getInitialConfig);
-  const [activeTab, setActiveTab] = useState<ActiveTab>('flows');
+export function useSimulatorStore(options: UseSimulatorStoreOptions = {}) {
+  const { syncUrlHash = true, initialTab, initialHash } = options;
+  const [config, setConfig] = useState<ScenarioConfig>(() => getInitialConfig(initialHash));
+  const [activeTab, setActiveTab] = useState<ActiveTab>(initialTab ?? 'flows');
   const [inspectedSource, setInspectedSource] = useState<InspectedSource | null>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
+
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab]);
 
   const baselineTrajectory = useMemo(
     () => simulateTrajectory(clonePreset('baseline')),
@@ -61,13 +76,18 @@ export function useSimulatorStore() {
     [baselineTrajectory, config.selectedYear],
   );
 
-  // Sync compact URL hash quietly when config changes
+  // Sync compact URL hash quietly when config changes (only when scoped to /simulator)
   useEffect(() => {
+    if (!syncUrlHash) return;
     const { encoded, exceedsLimit } = encodeScenarioToHash(config);
     if (!exceedsLimit && typeof window !== 'undefined') {
-      window.history.replaceState(null, '', `#s=${encoded}`);
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}#s=${encoded}`,
+      );
     }
-  }, [config]);
+  }, [config, syncUrlHash]);
 
   const selectPreset = useCallback((presetId: Exclude<PresetId, 'custom'>) => {
     setConfig((prev) => {

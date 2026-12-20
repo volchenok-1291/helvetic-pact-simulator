@@ -1,86 +1,77 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AboutModal } from './components/layout/AboutModal';
 import { Footer } from './components/layout/Footer';
-import { SourceDrawer } from './components/layout/SourceDrawer';
-import { TabNav } from './components/layout/TabNav';
-import { TopBar } from './components/layout/TopBar';
-import { MoneyFlowsTab } from './components/tab1/MoneyFlowsTab';
-import { TrajectoryTab } from './components/tab2/TrajectoryTab';
-import { CitizenImpactTab } from './components/tab3/CitizenImpactTab';
-import { PolicyExportTab } from './components/tab4/PolicyExportTab';
-import { LineageMapTab } from './components/tab5/LineageMapTab';
-import { useSimulatorStore } from './state/useSimulatorStore';
+import { SiteHeader } from './components/layout/SiteHeader';
+import { DiaryArticlePage } from './pages/DiaryArticlePage';
+import { DiaryIndexPage } from './pages/DiaryIndexPage';
+import { FeedbackPage } from './pages/FeedbackPage';
+import { GuidePage } from './pages/GuidePage';
+import { LandingPage } from './pages/LandingPage';
+import { ReleasesPage } from './pages/ReleasesPage';
+import { SimulatorPage } from './pages/SimulatorPage';
+import { Link, RouterProvider, useRouter } from './router/Router';
 
-export function App() {
-  const store = useSimulatorStore();
+function NotFoundView({ pathname }: { pathname: string }) {
+  const { t } = useTranslation();
+  return (
+    <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-12 space-y-4">
+      <h1 className="text-2xl font-bold text-[#111111]">{t('notFound.title')}</h1>
+      <p className="text-sm text-[#575B5F]">
+        {t('notFound.description', { path: pathname })}
+      </p>
+      <div className="flex flex-wrap gap-3 pt-2">
+        <Link
+          to="/"
+          className="px-4 py-2 rounded-lg bg-[#D52B1E] text-white text-xs font-semibold hover:bg-[#B82218]"
+        >
+          {t('notFound.backHome')}
+        </Link>
+        <Link
+          to="/simulator"
+          className="px-4 py-2 rounded-lg border border-slate-300 bg-white text-[#111111] text-xs font-semibold hover:bg-slate-50"
+        >
+          {t('nav.simulator')}
+        </Link>
+      </div>
+    </main>
+  );
+}
+
+function AppShell() {
+  const { route } = useRouter();
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111111]">
-      <TopBar
-        config={store.config}
-        onSelectPreset={store.selectPreset}
-        onJumpToBiExport={() => store.setActiveTab('policy')}
-        onJumpToSources={() => store.setActiveTab('lineage')}
-      />
-      <TabNav activeTab={store.activeTab} onChangeTab={store.setActiveTab} />
+      <SiteHeader />
 
-      <main className="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-3">
-        {store.activeTab === 'flows' && (
-          <MoneyFlowsTab
-            current={store.selectedYearData}
-            baseline={store.baselineYearData}
-            levers={store.config.levers}
-            advanced={store.config.advanced}
-            onChangeYear={store.setSelectedYear}
-            onUpdateLever={store.updateLever}
-            onUpdateAdvanced={store.updateAdvanced}
-            onInspect={store.inspectSourceById}
-          />
-        )}
+      {route.name === 'simulator' ? (
+        <SimulatorPage initialTab={route.tab} />
+      ) : (
+        <main className="flex-1">
+          {route.name === 'home' && <LandingPage />}
+          {route.name === 'guide' && <GuidePage />}
+          {route.name === 'diary-index' && <DiaryIndexPage />}
+          {route.name === 'diary-article' && <DiaryArticlePage slug={route.slug} />}
+          {route.name === 'releases' && <ReleasesPage />}
+          {route.name === 'feedback' && <FeedbackPage />}
+          {route.name === 'not-found' && <NotFoundView pathname={route.pathname} />}
+        </main>
+      )}
 
-        {store.activeTab === 'trajectory' && (
-          <TrajectoryTab
-            trajectory={store.trajectory}
-            baselineTrajectory={store.baselineTrajectory}
-            stressTest={store.stressTest}
-            onInspect={store.inspectSourceById}
-          />
-        )}
+      <Footer onOpenAbout={() => setAboutOpen(true)} />
 
-        {store.activeTab === 'citizen' && (
-          <CitizenImpactTab
-            use2027Thresholds={store.config.advanced.use2027Thresholds}
-            onInspect={store.inspectSourceById}
-          />
-        )}
-
-        {store.activeTab === 'policy' && (
-          <PolicyExportTab
-            config={store.config}
-            trajectory={store.trajectory}
-            onUpdateEvent={store.updateEvent}
-            onAddCustomEvent={store.addCustomEvent}
-            onImportConfig={store.importConfig}
-            onInspect={store.inspectSourceById}
-          />
-        )}
-
-        {store.activeTab === 'lineage' && (
-          <LineageMapTab onInspect={store.inspectSourceById} />
-        )}
-      </main>
-
-      <Footer onOpenAbout={() => store.setAboutOpen(true)} />
-
-      <SourceDrawer
-        inspected={store.inspectedSource}
-        onClose={() => store.setInspectedSource(null)}
-      />
-
-      <AboutModal
-        open={store.aboutOpen}
-        onClose={() => store.setAboutOpen(false)}
-      />
+      <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <RouterProvider>
+      <AppShell />
+    </RouterProvider>
   );
 }
 
