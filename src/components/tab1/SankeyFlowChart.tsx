@@ -130,8 +130,8 @@ export function SankeyFlowChart({
   }, [data, lang, t]);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+    <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-2">
         <div className="flex-1 min-w-[260px]">
           <YearScrubber year={data.year} onChangeYear={onChangeYear} />
         </div>
@@ -162,7 +162,7 @@ export function SankeyFlowChart({
       <EChartCanvas
         ref={chartRef}
         option={option}
-        heightClassName="h-[460px] sm:h-[430px]"
+        heightClassName="h-[430px] sm:h-[375px]"
         onChartClick={(params) => {
           const d = params.data as Record<string, unknown> | undefined;
           if (!d) return;

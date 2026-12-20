@@ -52,12 +52,12 @@ export function KpiRibbon({ current, baseline, onInspect }: KpiRibbonProps) {
   ];
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
       {cards.map((card) => (
         <div
           key={card.label}
           title={card.tooltip}
-          className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs flex flex-col justify-between gap-1.5"
+          className="rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs flex flex-col justify-between gap-1"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#575B5F]">{card.label}</span>
@@ -68,7 +68,7 @@ export function KpiRibbon({ current, baseline, onInspect }: KpiRibbonProps) {
               onInspect={onInspect}
             />
           </div>
-          <div className="text-2xl font-bold tabular-nums tracking-tight text-[#111111]">
+          <div className="text-xl font-bold tabular-nums tracking-tight text-[#111111]">
             {card.value}
           </div>
           <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -81,7 +81,7 @@ export function KpiRibbon({ current, baseline, onInspect }: KpiRibbonProps) {
             </span>
           </div>
           {card.subLabel && (
-            <div className="text-[11px] text-[#575B5F] leading-tight border-t border-slate-100 pt-1">
+            <div className="text-[10px] text-[#575B5F] leading-tight border-t border-slate-100 pt-1">
               {card.subLabel}
             </div>
           )}

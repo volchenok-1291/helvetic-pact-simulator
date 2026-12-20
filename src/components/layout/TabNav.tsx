@@ -38,7 +38,7 @@ export function TabNav({ activeTab, onChangeTab }: TabNavProps) {
               type="button"
               onClick={() => onChangeTab(id)}
               aria-current={active ? 'page' : undefined}
-              className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
                 active
                   ? 'border-[#D52B1E] text-[#D52B1E] bg-white'
                   : 'border-transparent text-[#575B5F] hover:text-[#111111] hover:bg-white/60'

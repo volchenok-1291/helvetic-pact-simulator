@@ -12,6 +12,27 @@ interface WaterfallBridgeChartProps {
   onInspect: (sourceId: string, metricLabel?: string, metricValue?: string) => void;
 }
 
+const SHORT_EVENT_LABELS: Record<string, string> = {
+  stress_gap_start: 'Stress Gap',
+  remaining_gap_end: 'Remaining Gap',
+  pact2_wave1: 'Wave 1 (2027)',
+  pact2_wave2: 'Wave 2 (2029)',
+  pact2_wave3: 'Wave 3 (2031)',
+  five_pillar_vat: 'VAT (+2pp)',
+  five_pillar_cit: 'Fed. CIT (+3pp)',
+  five_pillar_compute_micro: 'Compute/Micro',
+  five_pillar_cit_capture: 'CIT Capture',
+  five_pillar_cap_gains: 'Cap. Gains',
+  dc_power_tax: 'DC Power Tax',
+  maschv_safety_grant: 'MaschV Grant',
+  nursing_safe_staffing: 'Nursing Mandate',
+};
+
+function getConciseLabel(id: string, fullLabel: string): string {
+  if (SHORT_EVENT_LABELS[id]) return SHORT_EVENT_LABELS[id];
+  return fullLabel.length > 16 ? `${fullLabel.slice(0, 14)}…` : fullLabel;
+}
+
 export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChartProps) {
   const { t, i18n } = useTranslation();
   const lang = (i18n.language as SupportedLang) || 'en';
@@ -19,58 +40,88 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
   const bridge = useMemo(() => computeWaterfallBridge(config, 2035), [config]);
 
   const option = useMemo<EChartsCoreOption>(() => {
-    const labels = bridge.steps.map((s) =>
-      s.label.length > 26 ? `${s.label.slice(0, 24)}…` : s.label,
-    );
+    const labels = bridge.steps.map((s) => getConciseLabel(s.id, s.label));
 
-    const placeholders: number[] = [];
-    const positives: Array<{ value: number | '-'; itemStyle?: { color: string } }> = [];
-    const negatives: Array<{ value: number | '-'; itemStyle?: { color: string } }> = [];
+    // True cumulative waterfall using paired negative & positive stacks
+    const negBase: Array<number | '-'> = [];
+    const negVisible: Array<{ value: number | '-'; itemStyle?: { color: string }; labelText?: string }> = [];
+    const posBase: Array<number | '-'> = [];
+    const posVisible: Array<{ value: number | '-'; itemStyle?: { color: string }; labelText?: string }> = [];
 
-    let running = 0;
+    let prevCum = 0;
+
     for (const step of bridge.steps) {
       if (step.kind === 'start') {
-        placeholders.push(0);
-        positives.push({ value: '-' });
-        negatives.push({ value: Math.abs(step.valueBn), itemStyle: { color: '#D93025' } });
-        running = step.valueBn; // -25.1
+        negBase.push(0);
+        negVisible.push({
+          value: step.valueBn, // -25.1
+          itemStyle: { color: '#D93025' },
+          labelText: step.valueBn.toFixed(1),
+        });
+        posBase.push('-');
+        posVisible.push({ value: '-' });
+        prevCum = step.cumulativeBn;
       } else if (step.kind === 'end') {
-        placeholders.push(0);
-        if (step.valueBn >= 0) {
-          positives.push({ value: step.valueBn, itemStyle: { color: '#0F8B78' } });
-          negatives.push({ value: '-' });
+        if (step.valueBn < -0.05) {
+          negBase.push(0);
+          negVisible.push({
+            value: step.valueBn,
+            itemStyle: { color: '#D97706' },
+            labelText: step.valueBn.toFixed(1),
+          });
+          posBase.push('-');
+          posVisible.push({ value: '-' });
         } else {
-          positives.push({ value: '-' });
-          negatives.push({ value: Math.abs(step.valueBn), itemStyle: { color: '#D97706' } });
+          negBase.push('-');
+          negVisible.push({ value: '-' });
+          posBase.push(0);
+          posVisible.push({
+            value: Math.abs(step.valueBn) < 0.05 ? 0.25 : step.valueBn,
+            itemStyle: { color: '#0F8B78' },
+            labelText: (Math.abs(step.valueBn) < 0.05 ? 0 : step.valueBn).toFixed(1),
+          });
         }
       } else {
-        // Positive policy offset rising from negative running towards 0
-        const base = Math.min(running, running + step.valueBn);
-        placeholders.push(base < 0 ? 0 : base);
-        positives.push({ value: step.valueBn, itemStyle: { color: '#1A73E8' } });
-        negatives.push({ value: '-' });
-        running += step.valueBn;
+        const nextCum = step.cumulativeBn;
+        const delta = step.valueBn;
+        if (prevCum < 0 && nextCum <= 0) {
+          // Step upward from prevCum toward nextCum (both <= 0)
+          negBase.push(nextCum);
+          negVisible.push({
+            value: -delta,
+            itemStyle: { color: '#1A73E8' },
+            labelText: `+${delta.toFixed(1)}`,
+          });
+          posBase.push('-');
+          posVisible.push({ value: '-' });
+        } else if (prevCum < 0 && nextCum > 0) {
+          // Crosses zero: negative portion from prevCum to 0, positive portion from 0 to nextCum
+          negBase.push(0);
+          negVisible.push({
+            value: prevCum,
+            itemStyle: { color: '#1A73E8' },
+            labelText: '',
+          });
+          posBase.push(0);
+          posVisible.push({
+            value: nextCum,
+            itemStyle: { color: '#1A73E8' },
+            labelText: `+${delta.toFixed(1)}`,
+          });
+        } else {
+          // Both >= 0
+          negBase.push('-');
+          negVisible.push({ value: '-' });
+          posBase.push(prevCum);
+          posVisible.push({
+            value: delta,
+            itemStyle: { color: '#1A73E8' },
+            labelText: `+${delta.toFixed(1)}`,
+          });
+        }
+        prevCum = nextCum;
       }
     }
-
-    // Standard signed bar waterfall
-    const signedData = bridge.steps.map((step) => ({
-      value: step.kind === 'end' ? step.valueBn : step.valueBn,
-      itemStyle: {
-        color:
-          step.kind === 'start'
-            ? '#D93025'
-            : step.kind === 'end'
-              ? step.valueBn >= -0.05
-                ? '#0F8B78'
-                : '#D97706'
-              : '#1A73E8',
-      },
-    }));
-
-    void placeholders;
-    void positives;
-    void negatives;
 
     return {
       tooltip: {
@@ -83,18 +134,66 @@ export function WaterfallBridgeChart({ config, onInspect }: WaterfallBridgeChart
           return `<div class="text-xs"><strong>${s.label}</strong><br/>Impact: ${s.valueBn >= 0 ? '+' : ''}${formatChfBn(s.valueBn, lang, 2)}<br/>Cumulative: ${formatChfBn(s.cumulativeBn, lang, 2)}</div>`;
         },
       },
-      grid: { left: 52, right: 16, top: 20, bottom: 72 },
+      grid: { left: 48, right: 16, top: 24, bottom: 52 },
       xAxis: {
         type: 'category',
         data: labels,
-        axisLabel: { rotate: 24, fontSize: 10 },
+        axisLabel: { rotate: 15, fontSize: 11, interval: 0 },
       },
-      yAxis: { type: 'value', name: 'CHF Bn' },
+      yAxis: {
+        type: 'value',
+        name: 'CHF Bn',
+        min: (value: { min: number }) => Math.min(-28, Math.floor(value.min)),
+      },
       series: [
         {
+          name: 'NegBase',
           type: 'bar',
-          barWidth: '52%',
-          data: signedData,
+          stack: 'neg',
+          silent: true,
+          itemStyle: { borderColor: 'transparent', color: 'transparent' },
+          emphasis: { itemStyle: { borderColor: 'transparent', color: 'transparent' } },
+          data: negBase,
+        },
+        {
+          name: 'NegBar',
+          type: 'bar',
+          stack: 'neg',
+          barWidth: '48%',
+          label: {
+            show: true,
+            position: 'top',
+            fontSize: 10,
+            fontWeight: 600,
+            color: '#111111',
+            formatter: (p: { data?: { labelText?: string } }) => p.data?.labelText ?? '',
+          },
+          data: negVisible,
+        },
+        {
+          name: 'PosBase',
+          type: 'bar',
+          stack: 'pos',
+          barGap: '-100%',
+          silent: true,
+          itemStyle: { borderColor: 'transparent', color: 'transparent' },
+          emphasis: { itemStyle: { borderColor: 'transparent', color: 'transparent' } },
+          data: posBase,
+        },
+        {
+          name: 'PosBar',
+          type: 'bar',
+          stack: 'pos',
+          barWidth: '48%',
+          label: {
+            show: true,
+            position: 'top',
+            fontSize: 10,
+            fontWeight: 600,
+            color: '#111111',
+            formatter: (p: { data?: { labelText?: string } }) => p.data?.labelText ?? '',
+          },
+          data: posVisible,
         },
       ],
     };

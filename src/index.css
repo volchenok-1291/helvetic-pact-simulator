@@ -21,6 +21,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Native <dialog> modal scroll-chaining prevention (Modern Web Guidance) */
 dialog:modal {
   overscroll-behavior: contain;

@@ -32,7 +32,7 @@ export function MoneyFlowsTab({
   onInspect,
 }: MoneyFlowsTabProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <KpiRibbon current={current} baseline={baseline} onInspect={onInspect} />
       <SankeyFlowChart
         data={current}

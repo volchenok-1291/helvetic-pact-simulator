@@ -23,7 +23,7 @@ export function App() {
       />
       <TabNav activeTab={store.activeTab} onChangeTab={store.setActiveTab} />
 
-      <main className="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-5">
+      <main className="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-3">
         {store.activeTab === 'flows' && (
           <MoneyFlowsTab
             current={store.selectedYearData}

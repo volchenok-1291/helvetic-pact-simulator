@@ -55,26 +55,24 @@ export function TopBar({
 
   return (
     <header className="border-b border-slate-200 bg-white">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-2 flex flex-col gap-2">
         {/* Row 1: Brand + Language Switcher + Action Buttons */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className="w-8 h-8 rounded bg-[#D52B1E] flex items-center justify-center shrink-0 shadow-xs"
+              className="w-7 h-7 rounded bg-[#D52B1E] flex items-center justify-center shrink-0 shadow-xs"
               aria-hidden="true"
             >
-              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white">
+              <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white">
                 <path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z" />
               </svg>
             </div>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#111111] truncate">
-                  {t('app.title')}
-                </h1>
-                {isCitizenPreset && <CitizenBadge compact />}
-              </div>
-              <p className="text-xs text-[#575B5F] truncate">{t('app.subtitle')}</p>
+            <div className="min-w-0 flex items-baseline gap-2.5 flex-wrap">
+              <h1 className="text-base sm:text-lg font-bold tracking-tight text-[#111111] whitespace-nowrap">
+                {t('app.title')}
+              </h1>
+              {isCitizenPreset && <CitizenBadge compact />}
+              <p className="hidden xl:block text-xs text-[#575B5F] truncate">{t('app.subtitle')}</p>
             </div>
           </div>
 
@@ -144,8 +142,8 @@ export function TopBar({
         )}
 
         {/* Row 2: 4 Scenario Presets */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#575B5F] mr-1">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-1.5">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#575B5F] mr-1 shrink-0">
             {t('app.presetsLabel')}:
           </span>
           {PRESET_LIST.map((preset) => {
@@ -155,7 +153,7 @@ export function TopBar({
                 key={preset.id}
                 type="button"
                 onClick={() => onSelectPreset(preset.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-all whitespace-nowrap shrink-0 ${
                   active
                     ? 'border-[#D52B1E] bg-[#D52B1E] text-white shadow-xs'
                     : 'border-slate-200 bg-slate-50 text-[#111111] hover:border-slate-300 hover:bg-slate-100'
@@ -164,7 +162,7 @@ export function TopBar({
                 <span>{t(`presets.${preset.id}`)}</span>
                 {preset.citizenProposed && (
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                    className={`text-[10px] px-1 rounded-full ${
                       active
                         ? 'bg-white/20 text-white'
                         : 'bg-amber-100 text-amber-900'
@@ -177,7 +175,7 @@ export function TopBar({
             );
           })}
           {config.presetId === 'custom' && (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-white">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-white whitespace-nowrap shrink-0">
               {t('presets.custom')}
             </span>
           )}
