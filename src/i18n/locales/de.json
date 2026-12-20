@@ -118,7 +118,7 @@
     "title": "Massnahmen-Zeitachse & BI-Export-Studio",
     "timelineTitle": "Datierte Politikmassnahmen (2027–2035)",
     "timelineSubtitle": "Massnahmen ein-/ausschalten, Jahre verschieben oder Sätze anpassen. Pact 2.0 Wellen 1–3 folgen Tab 1.",
-    "addCustom": "+ Eigene Massnahme",
+    "addCustom": "Eigene Massnahme",
     "waterfallTitle": "Brücke zum strukturellen Defizit (-25,1 Mrd. CHF → Restlücke)",
     "waterfallSub": "Startet beim dauerhaften 4-Jahres-Stresstest-Defizit (546'098 verdrängte Stellen à CHF 107'500).",
     "biTitle": "BI-Export & SQL-Studio",
@@ -133,7 +133,7 @@
   },
   "tab5": {
     "title": "Quellen- & Datenherkunfts-Mindmap",
-    "subtitle": "Alle 40 verifizierten Primärquellen und Szenario-Annahmen nach Herkunft gruppiert.",
+    "subtitle": "Alle {{count}} verifizierten Primärquellen und Szenario-Annahmen nach Herkunft gruppiert.",
     "filterAll": "Alle Quellen",
     "filterOfficial": "Offiziell Bund/Kantone",
     "filterStudy": "Studie / Wissenschaft",

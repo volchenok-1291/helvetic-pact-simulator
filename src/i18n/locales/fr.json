@@ -118,7 +118,7 @@
     "title": "Chronologie des réformes & Studio d'export BI",
     "timelineTitle": "Événements politiques datés (2027–2035)",
     "timelineSubtitle": "Activez, décalez les années ou ajustez les taux. Les vagues 1–3 du Pacte 2.0 sont synchronisées avec l'onglet 1.",
-    "addCustom": "+ Ajouter une mesure",
+    "addCustom": "Ajouter une mesure",
     "waterfallTitle": "Pont du déficit structurel (-25,1 Mia CHF → Solde restant)",
     "waterfallSub": "Part du déficit structurel permanent du test de stress sur 4 ans (546 098 emplois déplacés à 107 500 CHF).",
     "biTitle": "Studio d'export BI & SQL",
@@ -133,7 +133,7 @@
   },
   "tab5": {
     "title": "Carte des sources & lignage des données",
-    "subtitle": "Les 40 sources primaires vérifiées et hypothèses citoyennes groupées par provenance.",
+    "subtitle": "Les {{count}} sources primaires vérifiées et hypothèses citoyennes groupées par provenance.",
     "filterAll": "Toutes les sources",
     "filterOfficial": "Officiel Fédéral/Cantonal",
     "filterStudy": "Étude Académique/Secteur",

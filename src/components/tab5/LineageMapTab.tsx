@@ -130,7 +130,7 @@ export function LineageMapTab({ onInspect }: LineageMapTabProps) {
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
         <div>
           <h2 className="text-base font-bold text-[#111111]">{t('tab5.title')}</h2>
-          <p className="text-xs text-[#575B5F]">{t('tab5.subtitle')}</p>
+          <p className="text-xs text-[#575B5F]">{t('tab5.subtitle', { count: VERIFIED_SOURCES.length })}</p>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">

@@ -118,7 +118,7 @@
     "title": "Cronologia riforme & Studio export BI",
     "timelineTitle": "Misure politiche datate (2027–2035)",
     "timelineSubtitle": "Attiva, sposta gli anni o modifica le aliquote. Le fasi 1–3 del Patto 2.0 sono sincronizzate con la scheda 1.",
-    "addCustom": "+ Aggiungi misura",
+    "addCustom": "Aggiungi misura",
     "waterfallTitle": "Ponte sul deficit strutturale (-25,1 Mia CHF → Divario residuo)",
     "waterfallSub": "Parte dal deficit strutturale permanente dello stress test a 4 anni (546'098 posti sostituiti).",
     "biTitle": "Studio Export BI & SQL",
@@ -133,7 +133,7 @@
   },
   "tab5": {
     "title": "Mappa delle fonti & lignaggio dei dati",
-    "subtitle": "Tutte le 40 fonti primarie verificate e ipotesi cittadine raggruppate per provenienza.",
+    "subtitle": "Tutte le {{count}} fonti primarie verificate e ipotesi cittadine raggruppate per provenienza.",
     "filterAll": "Tutte le fonti",
     "filterOfficial": "Ufficiale Federale/Cantonale",
     "filterStudy": "Studio Accademico/Settore",

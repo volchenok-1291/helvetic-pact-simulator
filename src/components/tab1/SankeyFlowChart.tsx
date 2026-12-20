@@ -108,7 +108,7 @@ export function SankeyFlowChart({
           layout: 'none',
           layoutIterations: 0,
           left: 8,
-          right: 145,
+          right: 185,
           top: 12,
           bottom: 12,
           nodeWidth: 14,
