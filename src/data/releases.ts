@@ -11,6 +11,57 @@ export interface ReleaseNote {
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: 'v1.1.0',
+    date: '2026-12-20',
+    status: 'released',
+    title: {
+      en: 'Architecture Blueprint, Multi-Page Site Shell & Workers Builds',
+      fr: 'Plan d’architecture, portail multi-pages & Cloudflare Workers Builds',
+      de: 'Architektur-Bauplan, mehrseitiges Portal & Cloudflare Workers Builds',
+      it: 'Blueprint architetturale, portale multipagina & Cloudflare Workers Builds',
+      rm: 'Plan d’architectura, portal cun pliras paginas & Cloudflare Workers Builds',
+    },
+    summary: {
+      en: 'Introduces the interactive /architecture page with 5 live Mermaid diagrams, modular contributor documentation, the multi-page civic site shell, and unified Cloudflare Workers Builds hosting.',
+      fr: 'Introduit la page interactive /architecture avec 5 diagrammes Mermaid en direct, la documentation modulaire pour contributeurs, le portail multi-pages et l’hébergement unifié Cloudflare Workers Builds.',
+      de: 'Führt die interaktive Seite /architecture mit 5 Live-Mermaid-Diagrammen, modularer Entwicklerdokumentation, dem mehrseitigen Webportal und Cloudflare Workers Builds ein.',
+      it: 'Introduce la pagina interattiva /architecture con 5 diagrammi Mermaid dal vivo, documentazione modulare per contributori, portale multipagina e hosting Cloudflare Workers Builds.',
+      rm: 'Introducescha la pagina interactiva /architecture cun 5 diagrams Mermaid dal viv, documentaziun modulara per sviluppaders, il portal cun pliras paginas e Cloudflare Workers Builds.',
+    },
+    highlights: {
+      en: [
+        'Interactive /architecture page rendering 5 single-source Mermaid diagrams (docs/diagrams/*.mmd) with View Source, Copy Mermaid, #FFFFFF SVG export, and downloadable docs/architecture.json.',
+        'Modular contributor & fork blueprint in docs/ (ARCHITECTURE.md, FUNCTIONAL_SPEC.md, TECH_STACK.md, CONTRIBUTING.md) detailing every mathematical invariant and extension recipe.',
+        'Multi-page site shell: dedicated Landing (/), First-Time User Guide (/guide), Build Diary & Journalistic Series (/diary), Release Notes (/releases), and zero-tracker Community Feedback (/feedback).',
+        'Cloudflare Workers Builds deployment (wrangler.jsonc + worker/index.ts + ASSETS SPA binding + POST /api/feedback) with DuckDB-WASM and Mermaid strictly isolated from the main bundle.',
+      ],
+      fr: [
+        'Page interactive /architecture affichant 5 diagrammes Mermaid à source unique (docs/diagrams/*.mmd) avec vue source, copie Mermaid, export SVG #FFFFFF et téléchargement de docs/architecture.json.',
+        'Documentation modulaire dans docs/ (ARCHITECTURE.md, FUNCTIONAL_SPEC.md, TECH_STACK.md, CONTRIBUTING.md) détaillant les invariants mathématiques et les recettes d’extension.',
+        'Portail multi-pages : Accueil (/), Guide d’utilisation (/guide), Journal de bord (/diary), Versions (/releases) et Retours citoyens sans traceur (/feedback).',
+        'Déploiement Cloudflare Workers Builds (wrangler.jsonc + worker/index.ts + ASSETS + POST /api/feedback) avec DuckDB-WASM et Mermaid strictement isolés du bundle principal.',
+      ],
+      de: [
+        'Interaktive Seite /architecture mit 5 Single-Source-Mermaid-Diagrammen (docs/diagrams/*.mmd), Quelltext-Ansicht, Kopierfunktion, #FFFFFF-SVG-Export und docs/architecture.json.',
+        'Modulare Entwicklerdokumentation in docs/ (ARCHITECTURE.md, FUNCTIONAL_SPEC.md, TECH_STACK.md, CONTRIBUTING.md) mit allen mathematischen Invarianten und Erweiterungsanleitungen.',
+        'Mehrseitiges Webportal: Startseite (/), Benutzerhandbuch (/guide), Bautagebuch (/diary), Versionen (/releases) und datenschutzfreundliches Feedback (/feedback).',
+        'Cloudflare Workers Builds Deployment (wrangler.jsonc + worker/index.ts + ASSETS + POST /api/feedback) mit strikter Trennung von DuckDB-WASM und Mermaid vom Haupt-Bundle.',
+      ],
+      it: [
+        'Pagina interattiva /architecture con 5 diagrammi Mermaid a sorgente unica (docs/diagrams/*.mmd), vista sorgente, copia Mermaid, export SVG #FFFFFF e download di docs/architecture.json.',
+        'Documentazione modulare in docs/ (ARCHITECTURE.md, FUNCTIONAL_SPEC.md, TECH_STACK.md, CONTRIBUTING.md) con tutte le invarianti matematiche e guide di estensione.',
+        'Portale multipagina: Pagina iniziale (/), Guida utente (/guide), Diario di sviluppo (/diary), Versioni (/releases) e Segnalazioni senza tracciamento (/feedback).',
+        'Distribuzione Cloudflare Workers Builds (wrangler.jsonc + worker/index.ts + ASSETS + POST /api/feedback) con DuckDB-WASM e Mermaid isolati dal bundle principale.',
+      ],
+      rm: [
+        'Pagina interactiva /architecture cun 5 diagrams Mermaid ord ina suletta funtauna (docs/diagrams/*.mmd), vista da funtauna, copiar Mermaid, export SVG #FFFFFF e docs/architecture.json.',
+        'Documentaziun modulara en docs/ (ARCHITECTURE.md, FUNCTIONAL_SPEC.md, TECH_STACK.md, CONTRIBUTING.md) cun tut las invariantas matematicas e recepts d’extensiun.',
+        'Portal cun pliras paginas: Pagina principala (/), Manual d’utilisaziun (/guide), Diari da svilup (/diary), Versiuns (/releases) e Resuns senza trackers (/feedback).',
+        'Deployment Cloudflare Workers Builds (wrangler.jsonc + worker/index.ts + ASSETS + POST /api/feedback) cun DuckDB-WASM e Mermaid isolads dal bundle principal.',
+      ],
+    },
+  },
+  {
     version: 'v1.0.0',
     date: '2026-04-12',
     status: 'released',
