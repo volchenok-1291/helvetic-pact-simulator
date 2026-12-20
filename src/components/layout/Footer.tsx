@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from '../../router/Router';
 
 interface FooterProps {
   onOpenAbout: () => void;
@@ -12,6 +13,30 @@ export function Footer({ onOpenAbout }: FooterProps) {
   return (
     <footer className="border-t border-slate-200 bg-slate-50 mt-10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-5 flex flex-col gap-3">
+        <nav
+          aria-label={t('nav.footerAria')}
+          className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs border-b border-slate-200 pb-3"
+        >
+          <Link to="/" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
+            {t('nav.home')}
+          </Link>
+          <Link to="/simulator" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
+            {t('nav.simulator')}
+          </Link>
+          <Link to="/guide" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
+            {t('nav.guide')}
+          </Link>
+          <Link to="/diary" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
+            {t('nav.diary')}
+          </Link>
+          <Link to="/releases" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
+            {t('nav.releases')}
+          </Link>
+          <Link to="/feedback" className="text-[#575B5F] hover:text-[#D52B1E] font-medium">
+            {t('nav.feedback')}
+          </Link>
+        </nav>
+
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div className="text-xs text-[#575B5F] space-y-1">
             <p className="font-medium text-[#111111]">{t('footer.attribution')}</p>
