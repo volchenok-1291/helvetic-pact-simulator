@@ -1,0 +1,22 @@
+---
+slug: entry-06-designing-an-app-for-the-people
+series: build-diary
+date: 2026-12-19
+lang: de
+---
+
+# Eine App für das Volk entwerfen
+
+Heute ging es darum, diesen Impuls in einen konkreten Plan zu giessen – und sicherzustellen, dass das Design einer zivilen, nicht-kommerziellen Mission treu bleibt.
+
+Zuerst sorgte ich dafür, dass das Framing wasserdicht war. Das **Fünf-Säulen-Rebalancing** und der **Helvetische Pakt 2.0** sind *keine* echten Gesetze oder offiziellen Vorschläge; es sind meine eigenen konstruktiven «Was-wäre-wenn»-Szenarien, die durch die Vogel-Strauss-Politik schneiden und zur direktdemokratischen Debatte einladen sollen. Um Vertrauen bei Skeptikern zu gewinnen, beschlossen wir, eine harte Linie zwischen verifizierten Schweizer Bundesgrundlagen (BSV, BFS, SECO, BAG, Obsan, Suva) und meinen Reformvorschlägen zu ziehen – und die Reformen in der App ausdrücklich als **Bürgervorschläge (Illustrativ)** zu kennzeichnen.
+
+Von da an lief jede Architekturentscheidung auf eine Frage hinaus: *Wie machen wir dies wirklich zu einer App für das Volk?*
+
+* **Sofortig, reibungslos und CHF 0 im Betrieb:** Statt eines schweren Servers, der bei Traffic-Spitzen langsam wird oder Geld kostet, führt der Simulator seine gesamte Mathematik direkt im Browser der Besuchenden aus. Wenn jemand einen Schieberegler zieht, reagieren die Diagramme sofort. Besuchende können ihr exaktes individuelles Szenario mit einem Kollegen teilen, indem sie einfach einen Weblink kopieren – keine Konten, keine Logins, keine Paywalls. Die gesamte zugrunde liegende Hosting- und Datenbank-Infrastruktur läuft auf kostenlosen Tarifen, registriert unter meiner persönlichen E-Mail, damit das Projekt unabhängig bleibt, und ich kaufte gleich helvetic-pact.ch bei Infomaniak.
+* **Gebaut für Transparenz und Weiterverwendung:** Jede Zahl verlinkt zurück auf ihre offizielle Schweizer Quelle, und wir fügten eine eigene **Quellen- & Datenherkunftskarte** hinzu – einen interaktiven visuellen Baum, damit jede und jeder nachverfolgen kann, woher die Basisdaten stammen. Journalistinnen und Analysten werden zudem saubere Datensätze direkt aus der App exportieren können, während im Hintergrund eine jederzeit verfügbare kostenlose Datenbank für tiefere öffentliche Analysen bereitsteht.
+* **Wahrhaft schweizerisch:** Statt bei Englisch, Französisch und Deutsch stehen zu bleiben, drängte ich auf alle **fünf Sprachen** – einschliesslich Italienisch und **Rätoromanisch** (*Rumantsch Grischun*, mit einem kleinen Hinweis, der Muttersprachlerinnen und Muttersprachler einlädt, Formulierungsvorschläge einzureichen, ganz im Geist der direkten Demokratie).
+* **Open Source mit Transparenz beim Arbeitskonto:** Da ich die App mit Google Antigravity über mein Arbeitskonto baue, prüfte ich, was sie an KI-Nutzung kosten würde, damit ich meinem Chef gegenüber völlig transparent sein kann (CHF 0 bei einem Flatrate-Sitzplatz, oder rund CHF 5–25 bei Abrechnung nach Nutzung). Das Tool strikt Open Source zu halten – frei für alle zum Prüfen, Kopieren und Nutzen –, es gleichzeitig in einer sauberen Schweizer Rot-Weiss-Charta im Stil von ICUBE SA zu gestalten und einen kleinen **«Powered by ICUBE SA»**-Link in der Ecke (neben einem **«Über den Co-Creator»**-Link zu meinem LinkedIn, mit Nennung von Gemini und Antigravity) zu platzieren, macht es zu einer echten Win-win-Situation.
+* **Null Programmieraufwand für mich:** Da ich kein Git oder Entwickler-Tools nutze, halte ich das Projekt in einem einfachen lokalen Ordner (ausserhalb von Google Drive, damit die Synchronisation nichts zerschiesst) und lasse Antigravity die gesamte Versionskontrolle im Hintergrund erledigen.
+
+Am Ende der Sitzung hatte ich Kopfschmerzen, also bat ich vor dem Zuklappen des Laptops um einen ehrlichen, ungeschminkten Realitätscheck. Das Feedback war geerdet und nützlich: Dichte Recherche in einen interaktiven Sandkasten zu verwandeln ist der richtige Schritt, **Scope Creep** ist mein grösstes Risiko (fünf Tabs und fünf Sprachen sind viel für eine erste Version), und ein Simulator wird Stammespolitik nicht magisch heilen – seine wahre Kraft liegt darin, als *Trojanisches Pferd für bessere Gespräche* zu dienen, indem man jemandem die Maus in die Hand drückt und sagt: *«Okay, löse du das Defizit 2032.»* Wir legten zudem eine Regel fest, um KI-Drift über ein langes Projekt zu verhindern: ein frischer Chat pro Phase, verankert in schriftlichen Dateien statt im Chat-Gedächtnis.

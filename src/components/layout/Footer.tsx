@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { SHOW_ICUBE_BADGE } from '../../config/branding';
 import { Link } from '../../router/Router';
 
 interface FooterProps {
@@ -69,16 +70,18 @@ export function Footer({ onOpenAbout }: FooterProps) {
             )}
           </div>
 
-          <a
-            href="https://icube-sa.ch"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-start md:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 bg-white text-xs font-semibold text-[#111111] hover:border-[#D52B1E] hover:text-[#D52B1E] transition-colors shrink-0 shadow-2xs"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#D52B1E]" aria-hidden="true" />
-            <span>{t('footer.poweredBy')}</span>
-            <ExternalLink className="w-3 h-3 text-[#575B5F]" />
-          </a>
+          {SHOW_ICUBE_BADGE && (
+            <a
+              href="https://icube-sa.ch"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="self-start md:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 bg-white text-xs font-semibold text-[#111111] hover:border-[#D52B1E] hover:text-[#D52B1E] transition-colors shrink-0 shadow-2xs"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#D52B1E]" aria-hidden="true" />
+              <span>{t('footer.poweredBy')}</span>
+              <ExternalLink className="w-3 h-3 text-[#575B5F]" />
+            </a>
+          )}
         </div>
       </div>
     </footer>

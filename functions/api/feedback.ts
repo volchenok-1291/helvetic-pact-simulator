@@ -1,10 +1,13 @@
-interface PagesFunctionEnv {
+export interface FeedbackEnv {
+  RESEND_API_KEY?: string;
+  FEEDBACK_TO_EMAIL?: string;
+  FEEDBACK_FROM_EMAIL?: string;
   FEEDBACK_WEBHOOK_URL?: string;
 }
 
 interface PagesFunctionContext {
   request: Request;
-  env: PagesFunctionEnv;
+  env: FeedbackEnv;
 }
 
 const VALID_CATEGORIES = new Set([
@@ -14,6 +17,10 @@ const VALID_CATEGORIES = new Set([
   'general',
 ]);
 
+const UPSTREAM_TIMEOUT_MS = 8000;
+const DEFAULT_FROM_EMAIL = 'Helvetic Pact Simulator <onboarding@resend.dev>';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -22,6 +29,89 @@ function jsonResponse(body: unknown, status = 200): Response {
       'Cache-Control': 'no-store',
     },
   });
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function formatFeedbackText(params: {
+  category: string;
+  subject: string;
+  message: string;
+  pageContext: string;
+  contact: string;
+  receivedAt: string;
+}): string {
+  const lines = [
+    'Helvetic Pact Simulator — Community Feedback',
+    `Category: ${params.category}`,
+    `Subject: ${params.subject}`,
+    `Received: ${params.receivedAt}`,
+  ];
+  if (params.pageContext) {
+    lines.push(`Page Context: ${params.pageContext}`);
+  }
+  if (params.contact) {
+    lines.push(`Contact: ${params.contact}`);
+  }
+  lines.push('', 'Message:', params.message);
+  return lines.join('\n');
+}
+
+function formatFeedbackHtml(params: {
+  category: string;
+  subject: string;
+  message: string;
+  pageContext: string;
+  contact: string;
+  receivedAt: string;
+}): string {
+  const rows = [
+    ['Category', params.category],
+    ['Subject', params.subject],
+    ['Received', params.receivedAt],
+    ...(params.pageContext ? [['Page Context', params.pageContext]] : []),
+    ...(params.contact ? [['Contact', params.contact]] : []),
+  ]
+    .map(
+      ([label, val]) =>
+        `<tr><th align="left" style="padding:4px 8px;color:#575B5F;font-weight:600;">${escapeHtml(label)}</th><td style="padding:4px 8px;color:#111111;">${escapeHtml(val)}</td></tr>`,
+    )
+    .join('');
+
+  return [
+    '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:640px;color:#111111;">',
+    '<h2 style="color:#D52B1E;margin:0 0 12px;">Helvetic Pact Simulator — Community Feedback</h2>',
+    `<table style="border-collapse:collapse;margin-bottom:16px;font-size:14px;">${rows}</table>`,
+    '<div style="padding:12px 16px;background:#F8FAFC;border-left:3px solid #D52B1E;white-space:pre-wrap;font-size:14px;line-height:1.5;">',
+    escapeHtml(params.message),
+    '</div>',
+    '</div>',
+  ].join('');
+}
+
+function createTimeoutSignal(ms: number): { signal: AbortSignal; cleanup: () => void } {
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+    return { signal: AbortSignal.timeout(ms), cleanup: () => {} };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new DOMException('TimeoutError', 'TimeoutError')), ms);
+  return {
+    signal: controller.signal,
+    cleanup: () => clearTimeout(timer),
+  };
+}
+
+function isTimeoutError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const name = (err as { name?: string }).name;
+  return name === 'TimeoutError' || name === 'AbortError';
 }
 
 export async function onRequestPost(context: PagesFunctionContext): Promise<Response> {
@@ -59,32 +149,80 @@ export async function onRequestPost(context: PagesFunctionContext): Promise<Resp
     return jsonResponse({ ok: false, code: 'VALIDATION_ERROR' }, 400);
   }
 
-  const webhookUrl = context.env.FEEDBACK_WEBHOOK_URL;
-  if (!webhookUrl) {
-    return jsonResponse({ ok: false, code: 'ENDPOINT_NOT_CONFIGURED' }, 501);
-  }
+  const receivedAt = new Date().toISOString();
+  const payload = { category, subject, message, pageContext, contact, receivedAt };
+  const formattedText = formatFeedbackText(payload);
 
-  try {
-    const upstream = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        source: 'helvetic-pact-simulator',
-        category,
-        subject,
-        message,
-        pageContext,
-        contact,
-        receivedAt: new Date().toISOString(),
-      }),
-    });
+  const resendApiKey = context.env.RESEND_API_KEY?.trim();
+  const toEmail = context.env.FEEDBACK_TO_EMAIL?.trim();
+  const fromEmail = context.env.FEEDBACK_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
+  const webhookUrl = context.env.FEEDBACK_WEBHOOK_URL?.trim();
 
-    if (!upstream.ok) {
-      return jsonResponse({ ok: false, code: 'UPSTREAM_ERROR' }, 502);
+  if (resendApiKey && toEmail) {
+    const { signal, cleanup } = createTimeoutSignal(UPSTREAM_TIMEOUT_MS);
+    try {
+      const resendBody: Record<string, unknown> = {
+        from: fromEmail,
+        to: [toEmail],
+        subject: `[Helvetic Pact Feedback · ${category}] ${subject}`,
+        text: formattedText,
+        html: formatFeedbackHtml(payload),
+      };
+      if (contact && EMAIL_PATTERN.test(contact)) {
+        resendBody.reply_to = contact;
+      }
+
+      const upstream = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(resendBody),
+        signal,
+      });
+
+      if (!upstream.ok) {
+        return jsonResponse({ ok: false, code: 'UPSTREAM_ERROR' }, 502);
+      }
+      return jsonResponse({ ok: true }, 200);
+    } catch (err) {
+      if (isTimeoutError(err)) {
+        return jsonResponse({ ok: false, code: 'UPSTREAM_TIMEOUT' }, 504);
+      }
+      return jsonResponse({ ok: false, code: 'UPSTREAM_UNREACHABLE' }, 502);
+    } finally {
+      cleanup();
     }
-
-    return jsonResponse({ ok: true }, 200);
-  } catch {
-    return jsonResponse({ ok: false, code: 'UPSTREAM_UNREACHABLE' }, 502);
   }
+
+  if (webhookUrl) {
+    const { signal, cleanup } = createTimeoutSignal(UPSTREAM_TIMEOUT_MS);
+    try {
+      const upstream = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'helvetic-pact-simulator',
+          ...payload,
+          formattedText,
+        }),
+        signal,
+      });
+
+      if (!upstream.ok) {
+        return jsonResponse({ ok: false, code: 'UPSTREAM_ERROR' }, 502);
+      }
+      return jsonResponse({ ok: true }, 200);
+    } catch (err) {
+      if (isTimeoutError(err)) {
+        return jsonResponse({ ok: false, code: 'UPSTREAM_TIMEOUT' }, 504);
+      }
+      return jsonResponse({ ok: false, code: 'UPSTREAM_UNREACHABLE' }, 502);
+    } finally {
+      cleanup();
+    }
+  }
+
+  return jsonResponse({ ok: false, code: 'ENDPOINT_NOT_CONFIGURED' }, 501);
 }

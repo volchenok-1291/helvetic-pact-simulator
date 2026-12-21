@@ -1,0 +1,64 @@
+---
+slug: series-08-2027-swiss-playbook
+series: journalistic
+date: 2026-12-15
+lang: fr
+---
+# À vous de jouer — Une feuille de route suisse pratique pour 2027
+
+*LA TRANSITION IA SUISSE — PARTIE 8 SUR 8 | ARC 3 : LE DIVIDENDE ET LA FEUILLE DE ROUTE*
+
+**L'IA est un levier, pas un astéroïde — et la démocratie directe suisse, le système dual de formation professionnelle et le partenariat social donnent aux résidents ordinaires, aux PME et aux artisans de première ligne des outils inhabituellement affûtés pour l'actionner dès cette semaine.**
+
+Si vous ne retenez qu'une seule phrase de toute cette série en huit parties, que ce soit celle-ci : **la posture la plus risquée dans une transition IA est de rester sur la touche.** L'histoire ne distribue jamais automatiquement des dividendes technologiques équitables ; les citoyens négocient, votent, s'organisent et les inscrivent dans la loi et la culture d'entreprise.
+
+Que vous travailliez à un bureau, sur un chantier, dans un service hospitalier ou à la tête d'une PME, vous n'avez pas besoin d'un diplôme en informatique ni d'une épargne personnelle considérable pour agir. Voici une feuille de route suisse unifiée à plusieurs volets, construite autour des leviers concrets ouverts dès maintenant.
+
+**Figure 8.1 — Calendrier d'action IA 2027–2028 de la Suisse et feuille de route en 3 volets**
+
+![Figure 8.1](../assets/en/fig-8-1.png)
+
+## Volet 1 : Négocier la sécurité et l'IA au sein de votre lieu de travail
+
+Les règles du lieu de travail doivent être co-conçues avec celles et ceux qui font le travail, pas parachutées du jour au lendemain par note interne.
+
+* **Protégez votre corps aujourd'hui (ligne de front physique) :** En vertu du droit suisse, les employeurs portent la responsabilité légale de la sécurité au travail, et la Suva soutient explicitement le droit de chaque travailleur de dire **« STOPP »** dès qu'une règle vitale est enfreinte ([Règles vitales Suva](https://www.suva.ch/de-ch/praevention/lebenswichtige-regeln-und-bestimmungen/lebenswichtige-regeln-am-arbeitsplatz)). Approchez votre chef de chantier ou spécialiste MSST avec une proposition orientée entreprise — en leur rappelant que prévenir les blessures abaisse les [primes bonus-malus Suva](https://www.suva.ch/de-ch/versicherung/loehne-und-praemien/praemienbemessung-berufsunfall-nicht-berufsunfall/bonus-malus-system). Demandez un [contrôle ergonomique gratuit de la Suva](https://www.suva.ch/de-ch/praevention/nach-gefahren/gefaehrliche-materialien-strahlungen-und-situationen/koerperliche-belastung-und-ergonomie) ou un essai sur site de deux semaines d'exosquelettes passifs dos/épaules ou de capteurs de proximité IA en périphérie (*edge*), tout en exigeant par écrit que les caméras et capteurs portables restent strictement basés sur les zones et ne pistent jamais les individus.
+* **Ancrez la codécision dans votre CCT et votre commission du personnel :** Les conventions collectives de travail (CCT) couvrent plus de 1,2 million d'employés rien qu'à travers [Unia](https://unia.ch/de/schwerpunkte/aeltere-arbeitnehmende), garantissant souvent des jours de formation payés et des protections pour les 55 ans+. Poussez pour ancrer des règles IA dans les CCT et commissions du personnel (*Personalvertretung*), à l'image du fonds paritaire de reconversion IA à 1 CHF/mois de l'industrie suisse des machines et de la [position 2025–2029 du syndicat des transports SEV](https://sev-online.ch/de/der-sev/kongress/kongress-2025/positionspapiere-2025-2029-vollstaendige-texte/) exigeant une codécision précoce sur les outils numériques. Les membres de syndicats peuvent réserver des ateliers IA gratuits en entreprise via [Movendo (Programme 2027)](https://www.movendo.ch/media/kurse/2027/2027%20Mitglieder%20de.pdf), et les dirigeants de PME peuvent co-concevoir des lignes directrices transparentes à l'aide de la [**Boîte à outils Code de conduite IA de l'OFCOM**](https://www.bakom.admin.ch/de/kuenstliche-intelligenz). Comme le conseille l'économiste de l'ETH Michael Siegenthaler, les travailleurs utilisant l'IA pour fournir 20 % de production en plus devraient négocier activement une part équitable de ce gain — en salaire, en temps de formation ou via un pilote structuré de semaine de quatre jours.
+
+## Volet 2 : Réclamer les subventions fédérales de 50 % pour revaloriser vos compétences
+
+Dans toutes les données suisses d'embauche de 2026, la formule gagnante est **une force humaine difficile à automatiser (savoir-faire, empathie, conduite de chantier, jugement critique) fusionnée avec une maîtrise fluide de l'IA**.
+
+* **Remboursement fédéral de 50 % des frais de cours (*financement axé sur la personne*) :** La Confédération rembourse **50 % des frais de cours préparatoires éligibles** — jusqu'à **9 500 CHF** pour un examen professionnel fédéral (*brevet fédéral*) et **10 500 CHF** pour un examen professionnel supérieur (*diplôme fédéral*) — que vous réussissiez ou non dès la première tentative ([SEFRI](https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten)).
+* **Titre fédéral IA accessible aux non-informaticiens :** Découvrez le titre suisse d'[**AI Business Specialist (*avec brevet fédéral*)**](https://www.ict-berufsbildung.ch/projekte/weiterbildung/neuer-ki-abschluss) lancé en 2026 : aucun apprentissage informatique préalable n'est requis — tout certificat fédéral de capacité (CFC) ou maturité plus quatre ans d'expérience professionnelle suffisent.
+* **Parcours sectoriels :** Puisez dans des programmes appliqués tels que les [Cours construction SSE](https://baumeister.swiss/bildung/weiterbildung-und-kurse/), [L'IA générative pour la construction de la HSLU](https://sites.hslu.ch/architektur/kuenstliche-intelligenz-am-cctp/), les [Formations sécurité CFST](https://www.ekas.admin.ch/de/arbeitssicherheit-und-gesundheitsschutz/informationen-fuer-arbeitnehmende/aus-und-weiterbildungen), les partenariats d'innovation PME via Innosuisse/ZHAW/FHNW et les ressources de science ouverte de la [Swiss AI Initiative](https://www.swiss-ai.org/). Si vous envisagez les soins de santé, consultez d'abord les bourses officielles et filières réalistes sur [OFSP Initiative soins infirmiers](https://www.bag.admin.ch/de/umsetzung-pflegeinitiative-artikel-117b-bv) et [Einstieg Pflege](https://www.einstieg-pflege.ch/).
+
+## Volet 3 : Contribuer à rédiger les règles suisses 2027 sur l'IA et les machines
+
+Le cadre juridique suisse de l'IA et de la robotique au travail prend activement forme en ce moment même — et la démocratie directe donne une voix à chaque résident :
+
+1. **Participer à la consultation sur la loi sur l'IA au printemps 2027 (*Vernehmlassung*) :** Le 28 octobre 2026, le [Conseil fédéral a confirmé](https://www.admin.ch/de/newnsb/s2TQiUUjrA5D) que l'Office fédéral de la justice ouvrira la consultation publique sur une législation suisse contraignante sur l'IA (mettant en œuvre la Convention IA du Conseil de l'Europe) au **printemps 2027**. Tout résident, corporation, syndicat ou PME peut soumettre un avis via [Fedlex](https://www.fedlex.admin.ch/de/fga), s'abonner aux alertes du [DETEC](https://www.uvek.admin.ch/de/vernehmlassungen), ou soutenir des alliances de la société civile comme AlgorithmWatch CH et [Pro Juventute](https://www.projuventute.ch/de/stiftung/aktuelles/politisches-engagement/so-kann-kuenstliche-intelligenz-kinder-benachteiligen). Suivez les mises à jour sur les machines sur [SECO OMach](https://www.seco.admin.ch/de/maschinen).
+2. **Actionner les leviers de démocratie directe :** Toute personne vivant en Suisse — y compris les résidents étrangers et les adolescents — peut lancer ou signer une **Pétition (art. 33 Cst.)** sans aucun seuil de signatures ([Guide pétition ch.ch](https://www.ch.ch/de/politisches-system/politische-rechte/petition/)). Les électeurs suisses peuvent déclencher un **Référendum facultatif** (50 000 signatures en 100 jours, par ex. sur AVS 2030 ou les lois IA) ou lancer une **Initiative populaire** (100 000 signatures en 18 mois ; voir [ch.ch Initiative](https://www.ch.ch/de/abstimmungen-und-wahlen/initiativen/was-ist-eine-eidgenossische-volksinitiative/) & [Référendum](https://www.ch.ch/de/abstimmungen-und-wahlen/referendum/)). Les jeunes résidents peuvent postuler à la [Session fédérale des jeunes](https://jugendsession.ch/spiel-mit) annuelle, qui a remis des revendications formelles sur l'éthique numérique et les bons de formation au Parlement en novembre 2026.
+
+## Volet 4 : Lancer la conversation dès ce soir
+
+Partagez un graphique ou un article de cette série autour d'un café avec des collègues, lors de votre prochaine assemblée communale (*Gemeindeversammlung*) ou autour de la table du dimanche. Posez une question directe : *« Si l'IA rend notre société 20 % à 30 % plus productive au cours de la prochaine décennie, qui devrait recevoir ce dividende — et quel genre de vie voulons-nous qu'il nous achète ? »*
+
+## Matrice unifiée d'action rapide
+
+| Votre objectif immédiat | Première action concrète | Ressource suisse principale |
+| :---- | :---- | :---- |
+| **Protéger votre dos et votre sécurité sur chantier dès aujourd'hui** | Demandez un contrôle ergonomique ou un pilote de 2 semaines d'exosquelette/capteur via votre employeur ou préposé MSST | [Suva Ergonomie & Prévention](https://www.suva.ch/de-ch/praevention/nach-gefahren/gefaehrliche-materialien-strahlungen-und-situationen/koerperliche-belastung-und-ergonomie) |
+| **Financer une montée en compétences (50 % pris en charge)** | Choisissez un cours préparatoire aux examens fédéraux éligible (BIM, sécurité, conduite de chantier ou AI Business Specialist) | [Contributions fédérales SEFRI](https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten) & [AI Business Specialist](https://www.ict-berufsbildung.ch/projekte/weiterbildung/neuer-ki-abschluss) |
+| **Fixer des règles IA équitables au travail** | Réservez un atelier IA financé par les syndicats et portez des clauses de confidentialité/formation dans votre CCT ou commission du personnel | [Programme de cours Movendo 2027](https://www.movendo.ch/media/kurse/2027/2027%20Mitglieder%20de.pdf) & [Boîte à outils IA OFCOM](https://www.bakom.admin.ch/de/kuenstliche-intelligenz) |
+| **Façonner la loi suisse sur l'IA 2027** | Suivez la consultation IA du printemps 2027 et soumettez un retour de terrain directement ou via votre association | [Consultations Fedlex](https://www.fedlex.admin.ch/de/fga) & [Alertes DETEC](https://www.uvek.admin.ch/de/vernehmlassungen) |
+
+## Vérification des faits et liens rapides
+
+| Sujet | Source primaire (lien cliquable) | Faits clés vérifiés |
+| :---- | :---- | :---- |
+| **Sécurité au travail et codécision** | [Règles vitales Suva](https://www.suva.ch/de-ch/praevention/lebenswichtige-regeln-und-bestimmungen/lebenswichtige-regeln-am-arbeitsplatz), [CCT Unia](https://unia.ch/de/schwerpunkte/aeltere-arbeitnehmende), [Position SEV](https://sev-online.ch/de/der-sev/kongress/kongress-2025/positionspapiere-2025-2029-vollstaendige-texte/), [Movendo 2027](https://www.movendo.ch/media/kurse/2027/2027%20Mitglieder%20de.pdf), [Travail.Suisse](https://www.travailsuisse.ch/de/bildung/2026-10-09/berufseinstieg-im-ki-zeitalter-chancen-fuer-junge-menschen-sichern) | 1,2 M+ d'employés sous CCT Unia ; cours IA Movendo financés par les syndicats ; mandat de codécision précoce du SEV. |
+| **Subventions et formation professionnelle** | [Subventions 50 % SEFRI](https://www.sbfi.admin.ch/de/bundesbeitraege-fuer-kurse-die-auf-eidgenoessische-pruefungen-vorbereiten), [ICT-Formation prof. IA](https://www.ict-berufsbildung.ch/projekte/weiterbildung/neuer-ki-abschluss), [Cours SSE](https://baumeister.swiss/bildung/weiterbildung-und-kurse/), [IA Construction HSLU](https://sites.hslu.ch/architektur/kuenstliche-intelligenz-am-cctp/), [OFSP Soins](https://www.bag.admin.ch/de/umsetzung-pflegeinitiative-artikel-117b-bv) | Remboursement fédéral de 50 % (jusqu'à 9 500 / 10 500 CHF) ; AI Business Specialist ouvert à tout CFC/maturité + 4 ans d'exp. |
+| **Régulation 2027 et démocratie directe** | [Point IA Conseil fédéral (oct. 2026)](https://www.admin.ch/de/newnsb/s2TQiUUjrA5D), [IA OFCOM](https://www.bakom.admin.ch/de/kuenstliche-intelligenz), [OMach SECO](https://www.seco.admin.ch/de/maschinen), [Pétition ch.ch](https://www.ch.ch/de/politisches-system/politische-rechte/petition/), [Session des jeunes](https://jugendsession.ch/spiel-mit) | Consultation loi IA printemps 2027 ; OMach 20 janv. 2027 ; pétitions art. 33 Cst. ouvertes à tous les résidents. |
+
+**Précédemment dans la Partie 7 :** *Le vrai prix — Transformer l'IA en temps, en soins et en richesse partagée.* **Fin de la série :** Revenez à l'onglet *Vue d'ensemble de la série* pour l'index complet en 8 parties et le Répertoire principal des liens rapides.

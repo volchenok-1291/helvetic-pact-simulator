@@ -1,10 +1,9 @@
-import { onRequestPost } from '../functions/api/feedback';
+import { onRequestPost, type FeedbackEnv } from '../functions/api/feedback';
 
-interface WorkerEnv {
+interface WorkerEnv extends FeedbackEnv {
   ASSETS: {
     fetch(request: Request): Promise<Response>;
   };
-  FEEDBACK_WEBHOOK_URL?: string;
 }
 
 export default {

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, X } from 'lucide-react';
+import { SHOW_ICUBE_BADGE } from '../../config/branding';
 
 interface AboutModalProps {
   open: boolean;
@@ -84,15 +85,17 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
               <span>{t('footer.aboutCoCreator')}</span>
               <ExternalLink className="w-3 h-3" />
             </a>
-            <a
-              href="https://icube-sa.ch"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#111111] hover:text-[#D52B1E] hover:underline font-semibold"
-            >
-              <span>{t('footer.poweredBy')}</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
+            {SHOW_ICUBE_BADGE && (
+              <a
+                href="https://icube-sa.ch"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#111111] hover:text-[#D52B1E] hover:underline font-semibold"
+              >
+                <span>{t('footer.poweredBy')}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
           </div>
         </div>
       </div>

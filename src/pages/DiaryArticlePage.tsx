@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, Calendar, Clock, ExternalLink, Info } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Clock, ExternalLink, Info, Play } from 'lucide-react';
 import {
   DIARY_ENTRIES,
   getDiaryEntryMeta,
@@ -11,6 +11,7 @@ import type { DiaryContentBlock } from '../data/diaryMarkdown';
 import { VERIFIED_SOURCES } from '../data/sources';
 import { SWISS_LOCALE_MAP, type SupportedLang } from '../i18n';
 import { Link } from '../router/Router';
+import { parseVideoSource } from '../utils/videoEmbed';
 
 interface DiaryArticlePageProps {
   slug: string;
@@ -163,6 +164,11 @@ export function DiaryArticlePage({ slug }: DiaryArticlePageProps) {
   const [body, setBody] = useState<DiaryArticleBody | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<boolean>(false);
+  const [videoLoaded, setVideoLoaded] = useState<boolean>(false);
+
+  useEffect(() => {
+    setVideoLoaded(false);
+  }, [slug]);
 
   useEffect(() => {
     let cancelled = false;
@@ -223,6 +229,9 @@ export function DiaryArticlePage({ slug }: DiaryArticlePageProps) {
     .map((id) => SOURCE_BY_ID.get(id))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
+  const videoSource = parseVideoSource(meta.videoUrl);
+  const entryTitle = meta.title[lang] ?? meta.title.en;
+
   const formattedDate = new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'long',
@@ -280,6 +289,55 @@ export function DiaryArticlePage({ slug }: DiaryArticlePageProps) {
 
       {!loading && body && (
         <div className="space-y-6">
+          {videoSource && (
+            <section
+              aria-label={t('diary.videoHeading')}
+              className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3"
+            >
+              {!videoLoaded ? (
+                <div className="space-y-3">
+                  {meta.videoPoster && (
+                    <img
+                      src={meta.videoPoster}
+                      alt={entryTitle}
+                      loading="lazy"
+                      className="w-full max-h-80 object-cover rounded-lg border border-slate-200 bg-white"
+                    />
+                  )}
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <p className="text-xs text-[#575B5F]">{t('diary.videoPrivacyNote')}</p>
+                    <button
+                      type="button"
+                      onClick={() => setVideoLoaded(true)}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#D52B1E] hover:bg-[#B82218] text-white text-xs font-semibold transition-colors shrink-0"
+                    >
+                      <Play className="w-3.5 h-3.5" />
+                      <span>{t('diary.videoLoadCta')}</span>
+                    </button>
+                  </div>
+                </div>
+              ) : videoSource.kind === 'native' ? (
+                <video
+                  controls
+                  preload="metadata"
+                  poster={meta.videoPoster}
+                  src={videoSource.src}
+                  className="w-full rounded-lg border border-slate-200 bg-black"
+                />
+              ) : (
+                <iframe
+                  src={videoSource.src}
+                  title={entryTitle}
+                  allow="fullscreen; picture-in-picture"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  loading="lazy"
+                  className="w-full aspect-video rounded-lg border border-slate-200 bg-black"
+                />
+              )}
+            </section>
+          )}
+
           {body.kicker && (
             <p className="text-xs font-semibold uppercase tracking-wide text-[#D52B1E]">
               {body.kicker}

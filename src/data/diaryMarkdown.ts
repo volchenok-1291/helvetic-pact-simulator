@@ -184,7 +184,9 @@ export function parseDiaryMarkdown(raw: string): DiaryArticleBody {
 
   let kicker: string | undefined;
   if (cursor < lines.length) {
-    const kickerMatch = lines[cursor].trim().match(/^\*(THE SWISS AI TRANSITION[^*]+)\*$/i);
+    const kickerMatch = lines[cursor]
+      .trim()
+      .match(/^\*((?:THE SWISS AI TRANSITION|LA TRANSITION IA SUISSE|DER SCHWEIZER KI-WANDEL|LA TRANSIZIONE IA SVIZZERA)[^*]+)\*$/i);
     if (kickerMatch) {
       kicker = kickerMatch[1].trim();
       cursor += 1;

@@ -11,6 +11,8 @@ export interface DiaryEntryMeta {
   entryNumber?: number;
   availableLangs?: SupportedLang[];
   sourceIds?: string[];
+  videoUrl?: string;
+  videoPoster?: string;
   title: Record<SupportedLang, string>;
   summary: Record<SupportedLang, string>;
   tags: string[];
@@ -36,7 +38,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
   {
     slug: 'v1-architecture-open-civic-modeling',
     series: 'build-diary',
-    publishedAt: '2026-04-01',
+    publishedAt: '2026-12-19',
     readingTimeMin: 6,
     entryNumber: 1,
     availableLangs: ['en', 'fr', 'de', 'it', 'rm'],
@@ -60,7 +62,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
   {
     slug: 'data-lineage-five-language-qa',
     series: 'build-diary',
-    publishedAt: '2026-04-12',
+    publishedAt: '2026-12-19',
     readingTimeMin: 5,
     entryNumber: 2,
     availableLangs: ['en', 'fr', 'de', 'it', 'rm'],
@@ -87,7 +89,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     publishedAt: '2026-12-14',
     readingTimeMin: 8,
     entryNumber: 3,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['kof-uzh-2026', 'bsv-ahv-2030', 'ch-vote-nov2026', 'obsan-05-26', 'suva-uvg-2026', 'seco-maschv', 'sbfi-subsidies'],
     title: {
       en: 'Build Log (Dec 14) — The Shrinking Tax Base, the Swiss Math, and Why Nobody Is Safe on the Sidelines',
@@ -111,7 +113,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     publishedAt: '2026-12-15',
     readingTimeMin: 6,
     entryNumber: 4,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['kof-uzh-2026', 'seco-unemp-2026', 'jobsch-ki-2026', 'suva-uvg-2026', 'suva-bms'],
     title: {
       en: 'Build Log (Dec 15) — AI, Automation, and Insurance in the Swiss Labor Market',
@@ -135,7 +137,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     publishedAt: '2026-12-16',
     readingTimeMin: 8,
     entryNumber: 5,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['eth-alps-2026', 'swiss-ai-init', 'bfe-dc-2026', 'vse-deloitte-2026', 'efv-budget-2027'],
     title: {
       en: 'Build Log (Dec 16) — Sovereign Swiss AI, Compute-Tax Math, and the Helvetic Capital Pact',
@@ -159,7 +161,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     publishedAt: '2026-12-17',
     readingTimeMin: 8,
     entryNumber: 6,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['scenario-pact2', 'efv-snb-2026', 'deloitte-pillar2', 'seco-sme-2026', 'ch-vote-nov2026'],
     title: {
       en: 'Build Log (Dec 17) — Stress-Testing Pact 1.0, Pivoting to Pact 2.0, and Running the Numbers',
@@ -183,7 +185,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     publishedAt: '2026-12-18',
     readingTimeMin: 4,
     entryNumber: 7,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['scenario-5pillar', 'scenario-pact2'],
     title: {
       en: 'Build Log (Dec 18) — Why Build an Open-Source Simulator?',
@@ -207,7 +209,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     publishedAt: '2026-12-19',
     readingTimeMin: 5,
     entryNumber: 8,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['bsv-contrib', 'bfs-sake-2026', 'seco-unemp-2026', 'obsan-05-26', 'suva-uvg-2026'],
     title: {
       en: 'Build Log (Dec 19) — Designing an App for the People',
@@ -231,7 +233,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     publishedAt: '2026-12-20',
     readingTimeMin: 5,
     entryNumber: 9,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['eth-alps-2026', 'hslu-ai-2026', 'scenario-pact2'],
     title: {
       en: 'Build Log (Dec 20) — Sovereignty, Sanity Checks, and Launching the Helvetic Pact Simulator',
@@ -254,7 +256,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 4,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['bfs-sake-2026', 'seco-unemp-2026', 'kof-uzh-2026', 'bfe-dc-2026', 'oak-bv-2026', 'suva-uvg-2026', 'obsan-05-26'],
     title: {
       en: 'Series Overview — The Swiss AI Transition: Three Arcs, Eight Parts',
@@ -277,7 +279,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 7,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['bfs-sake-2026', 'seco-unemp-2026', 'kof-uzh-2026', 'jobsch-ki-2026', 'hslu-ai-2026', 'pwc-ai-2026', 'einstain-2026', 'swissai-2025', 'sotomo-vita-2026'],
     title: {
       en: 'Part 1 of 8 — The Plot Twist Nobody Ordered: Switzerland’s Two-Speed Labor Market',
@@ -300,7 +302,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 7,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['bsv-contrib', 'bfs-wages-2024', 'skos-2027', 'ch-vote-nov2026', 'compenswiss-2025', 'efv-budget-2027', 'bfs-pensions-2024', 'oak-bv-2026', 'bsv-bvg'],
     title: {
       en: 'Part 2 of 8 — Algorithms Don’t Pay AHV: The Fiscal Scissors and Your Pension Statement',
@@ -323,7 +325,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 6,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['bfe-dc-2026', 'fc-ftt-report', 'kpmg-tax-2026', 'deloitte-pillar2', 'fedlex-dbg', 'swissvotes-ubi', 'scenario-5pillar'],
     title: {
       en: 'Part 3 of 8 — Why "Tax the Robots" Fails — And the Math That Actually Works',
@@ -346,7 +348,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 7,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['obsan-05-26', 'obsan-pflemo', 'zh-pflege', 'bfs-wages-2024'],
     title: {
       en: 'Part 4 of 8 — The "Just Retrain Into Nursing" Fallacy',
@@ -369,7 +371,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 7,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['suva-uvg-2026', 'suva-bms', 'bgbau-de'],
     title: {
       en: 'Part 5 of 8 — AI That Saves Backs, Not Just Budgets',
@@ -392,7 +394,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 7,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['seco-maschv'],
     title: {
       en: 'Part 6 of 8 — Why Humanoids Will Fall Flat — While Real Construction Robots Already Scale',
@@ -415,7 +417,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 6,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['swiss-ai-init', 'eth-alps-2026', 'efv-snb-2026'],
     title: {
       en: 'Part 7 of 8 — The Real Prize: Turning AI Into Time, Care, and Shared Wealth',
@@ -438,7 +440,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-15',
     readingTimeMin: 6,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['sbfi-subsidies', 'ict-ai-spec', 'bakom-ai', 'fedlex-consult'],
     title: {
       en: 'Part 8 of 8 — Your Move: A Practical Swiss Playbook for 2027',
@@ -461,7 +463,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-16',
     readingTimeMin: 6,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['eth-alps-2026', 'swiss-ai-init', 'bfe-dc-2026', 'vse-deloitte-2026'],
     title: {
       en: 'Part 9 (Bonus) — The Sovereign Alpine Cloud: What Happens If Switzerland Enforces Its Own AI?',
@@ -484,7 +486,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-16',
     readingTimeMin: 6,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['bfe-dc-2026', 'vse-deloitte-2026', 'efv-budget-2027', 'deloitte-pillar2'],
     title: {
       en: 'Part 10 (Bonus) — Does Sovereign AI Fix the Compute-Tax Math — And Would Europe Change the Equation?',
@@ -507,7 +509,7 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     series: 'journalistic',
     publishedAt: '2026-12-17',
     readingTimeMin: 9,
-    availableLangs: ['en'],
+    availableLangs: ['en', 'fr', 'de', 'it'],
     sourceIds: ['scenario-pact2', 'seco-sme-2026', 'efv-snb-2026', 'deloitte-pillar2', 'efv-budget-2027', 'ch-vote-nov2026'],
     title: {
       en: 'Epilogue (4 Parts) — The Helvetic Pact: A Human–AI Dialogue on Rebuilding the Social Contract',
@@ -527,8 +529,15 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
   },
 ];
 
+export type DiaryLangArticleModule = {
+  default: DiaryArticleBody;
+};
+
 const ARTICLE_LOADERS: Record<string, () => Promise<DiaryArticleModule>> =
   import.meta.glob<DiaryArticleModule>('./diaryContent/*.ts');
+
+const LANG_ARTICLE_LOADERS: Record<string, () => Promise<DiaryLangArticleModule>> =
+  import.meta.glob<DiaryLangArticleModule>('./diaryContent/{fr,de,it}/*.ts');
 
 export function getDiaryEntryMeta(slug: string): DiaryEntryMeta | undefined {
   return DIARY_ENTRIES.find((entry) => entry.slug === slug);
@@ -538,6 +547,14 @@ export async function loadDiaryArticleBody(
   slug: string,
   lang: SupportedLang,
 ): Promise<DiaryArticleBody | null> {
+  if (lang === 'fr' || lang === 'de' || lang === 'it') {
+    const langKey = `./diaryContent/${lang}/${slug}.ts`;
+    const langLoader = LANG_ARTICLE_LOADERS[langKey];
+    if (langLoader) {
+      const mod = await langLoader();
+      return mod.default;
+    }
+  }
   const key = `./diaryContent/${slug}.ts`;
   const loader = ARTICLE_LOADERS[key];
   if (!loader) return null;
