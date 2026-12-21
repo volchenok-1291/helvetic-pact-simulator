@@ -1,5 +1,14 @@
-import type { PresetId, ScenarioConfig } from '../engine/types';
+import type { PresetId, ScenarioConfig, SurgicalPolicyModules } from '../engine/types';
 import { createInitialEvents } from './policyTemplates';
+
+export const DEFAULT_POLICY_MODULES: SurgicalPolicyModules = {
+  autoArt46: false,
+  coordMode: 'flat',
+  alvBvgCreditRate: 0,
+  vestedEquityDefault: false,
+  subjektBudget: 0,
+  coopBudget: 0,
+};
 
 export const PRESET_SCENARIOS: Record<Exclude<PresetId, 'custom'>, ScenarioConfig> = {
   baseline: {
@@ -20,6 +29,7 @@ export const PRESET_SCENARIOS: Record<Exclude<PresetId, 'custom'>, ScenarioConfi
       skosIntakePct: 60,
       dcPowerTwh: 3.5,
     },
+    policyModules: { ...DEFAULT_POLICY_MODULES },
     events: createInitialEvents([]),
   },
   high_disruption: {
@@ -40,6 +50,7 @@ export const PRESET_SCENARIOS: Record<Exclude<PresetId, 'custom'>, ScenarioConfi
       skosIntakePct: 60,
       dcPowerTwh: 5.0,
     },
+    policyModules: { ...DEFAULT_POLICY_MODULES },
     events: createInitialEvents([]),
   },
   five_pillar: {
@@ -60,6 +71,7 @@ export const PRESET_SCENARIOS: Record<Exclude<PresetId, 'custom'>, ScenarioConfi
       skosIntakePct: 60,
       dcPowerTwh: 3.5,
     },
+    policyModules: { ...DEFAULT_POLICY_MODULES },
     events: createInitialEvents(['five_pillar']),
   },
   pact_2_0: {
@@ -79,6 +91,14 @@ export const PRESET_SCENARIOS: Record<Exclude<PresetId, 'custom'>, ScenarioConfi
       alvCapChf: 148200,
       skosIntakePct: 60,
       dcPowerTwh: 3.5,
+    },
+    policyModules: {
+      autoArt46: true,
+      coordMode: 'prorated',
+      alvBvgCreditRate: 5,
+      vestedEquityDefault: true,
+      subjektBudget: 0.8,
+      coopBudget: 0,
     },
     events: createInitialEvents(['pact_2_0']),
   },

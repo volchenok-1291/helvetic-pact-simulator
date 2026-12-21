@@ -11,6 +11,7 @@ import type {
   PrimaryLevers,
   ScenarioConfig,
   SourceRecord,
+  SurgicalPolicyModules,
 } from '../engine/types';
 
 export type ActiveTab = 'flows' | 'trajectory' | 'citizen' | 'policy' | 'lineage';
@@ -30,7 +31,7 @@ export interface UseSimulatorStoreOptions {
 function getInitialConfig(initialHash?: string): ScenarioConfig {
   const hash =
     initialHash ?? (typeof window !== 'undefined' ? window.location.hash : '');
-  if (hash.startsWith('#s=')) {
+  if (hash.startsWith('#s=') || hash.includes('portableBvgCoop=true')) {
     const decoded = decodeScenarioFromHash(hash);
     if (decoded) return decoded;
   }
@@ -146,6 +147,17 @@ export function useSimulatorStore(options: UseSimulatorStoreOptions = {}) {
     [],
   );
 
+  const updatePolicyModule = useCallback(
+    <K extends keyof SurgicalPolicyModules>(key: K, value: SurgicalPolicyModules[K]) => {
+      setConfig((prev) => ({
+        ...prev,
+        presetId: 'custom',
+        policyModules: { ...prev.policyModules, [key]: value },
+      }));
+    },
+    [],
+  );
+
   const updateEvent = useCallback((id: string, patch: Partial<PolicyEventConfig>) => {
     setConfig((prev) => {
       const nextEvents = prev.events.map((ev) =>
@@ -207,6 +219,7 @@ export function useSimulatorStore(options: UseSimulatorStoreOptions = {}) {
     setSelectedYear,
     updateLever,
     updateAdvanced,
+    updatePolicyModule,
     updateEvent,
     addCustomEvent,
     importConfig,

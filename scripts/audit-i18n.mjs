@@ -20,6 +20,8 @@ const IDENTICAL_ALLOWLIST = new Set([
   'nodes.UVG_EO_FamZ',
   'footer.poweredBy',
   'presets.pact_2_0',
+  'tab3.horizonShort',
+  'tab3.horizonLong',
 ]);
 
 function flattenObject(obj, prefix = '') {

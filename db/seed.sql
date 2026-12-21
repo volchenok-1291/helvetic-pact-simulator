@@ -46,7 +46,9 @@ INSERT INTO sources (id, institution, document_title, data_type, lineage_group, 
 ('bakom-ai', 'BAKOM', 'BAKOM AI Regulation & Toolkit', 'official_forecast', 'Official Federal/Cantonal', 'Direct Democracy & 2027 Levers', '2026-10-01', 'Spring 2027', 'Spring 2027 AI law consultation & SME AI Code of Conduct', 'https://www.bakom.admin.ch/de/kuenstliche-intelligenz'),
 ('fedlex-consult', 'Fedlex', 'Fedlex Public Consultations (Vernehmlassungen)', 'official_actual', 'Official Federal/Cantonal', 'Direct Democracy & 2027 Levers', '2026-01-01', 'Ongoing', 'Official federal public consultation portal', 'https://www.fedlex.admin.ch/de/fga'),
 ('scenario-5pillar', 'Citizen Proposal (Illustrative)', 'Five-Pillar Fiscal Rebalancing', 'scenario_assumption', 'Citizen-Proposed Scenario', 'Citizen-Proposed Scenarios', '2026-12-20', 'Illustrative v1', 'Illustrative citizen scenario combining +2 pp VAT, +3 pp coordinated CIT, 0.05% domestic micro-levy + 5% foreign compute levy, automatic CIT capture, and 15% capital gains >CHF 25k/yr', 'https://www.efv.admin.ch/de/haupteinnahmen-des-bundes'),
-('scenario-pact2', 'Citizen Proposal (Illustrative)', 'Helvetic Pact 2.0 (3-Wave Strategy)', 'scenario_assumption', 'Citizen-Proposed Scenario', 'Citizen-Proposed Scenarios', '2026-12-20', 'Illustrative v1', 'Illustrative citizen scenario combining Wave 1 (portable BVG, 24-mo ALV Pivot, cost-rent cooperatives), Wave 2 (debt-free Citizen Ownership Pillar), and Wave 3 (Automation-Neutral Wages + EBIT swap)', 'https://www.bsv.admin.ch/de/ahv-2030')
+('scenario-pact2', 'Citizen Proposal (Illustrative)', 'Helvetic Pact 2.0 (3-Wave Strategy)', 'scenario_assumption', 'Citizen-Proposed Scenario', 'Citizen-Proposed Scenarios', '2026-12-20', 'Illustrative v1', 'Illustrative citizen scenario combining Wave 1 (portable BVG, 24-mo ALV Pivot, cost-rent cooperatives), Wave 2 (debt-free Citizen Ownership Pillar), and Wave 3 (Automation-Neutral Wages + EBIT swap)', 'https://www.bsv.admin.ch/de/ahv-2030'),
+('bsv-el-2027', 'BSV', 'BSV Supplementary Benefits (EL) 2027 Thresholds & Regional Rent Caps', 'official_actual', 'Official Federal/Cantonal', 'Social Security & Public Finances', '2026-10-15', 'Jan 1, 2027', 'EL living needs CHF 21,000 single / CHF 31,500 couple; regional rent caps CHF 19,260 / 18,600 / 16,980; AHV max gross CHF 33,280 (13× CHF 2,560)', 'https://www.bsv.admin.ch/de/ergaenzungsleistungen-el'),
+('swiss-econ-housing-2026', 'Swiss Economics / BWO', 'Swiss Economics Housing Policy Audit (Dec 2026): Subjektförderung vs. Objektförderung', 'industry_study', 'Academic/Industry Study', 'Social Security & Public Finances', '2026-12-01', 'Dec 2026', 'Subjektförderung 95% targeting & 0-yr lag vs. Objektförderung 10–15 yr ramp, 40% middle-class lock-in leakage, and 35% cantonal land-lease opportunity cost', 'https://www.bwo.admin.ch/de/wohnungspolitik')
 ON CONFLICT (id) DO UPDATE SET
     institution = EXCLUDED.institution,
     document_title = EXCLUDED.document_title,
@@ -107,7 +109,17 @@ INSERT INTO statutory_thresholds (param_key, effective_from_year, value, unit, n
 ('alv_insured_salary_cap', 2026, 148200, 'CHF/yr', 'ALV 2.2% contribution and benefit cap', 'bsv-contrib'),
 ('ahv_iv_eo_rate', 2026, 10.6, '%', 'Uncapped AHV/IV/EO combined payroll contribution', 'bsv-contrib'),
 ('ahv_non_employed_min', 2026, 530, 'CHF/yr', 'Minimum annual AHV contribution for non-employed', 'bsv-contrib'),
-('skos_basic_need_monthly', 2027, 1078, 'CHF/mo', '2027 SKOS basic subsistence before rent & OKP', 'skos-2027')
+('skos_basic_need_monthly', 2027, 1078, 'CHF/mo', '2027 SKOS basic subsistence before rent & OKP', 'skos-2027'),
+('bvg_upper_mandatory_limit', 2027, 92160, 'CHF/yr', '2027 BVG upper mandatory insured salary ceiling', 'bsv-bvg'),
+('bvg_max_coordinated_salary', 2027, 65280, 'CHF/yr', '2027 BVG maximum coordinated salary (92,160 - 26,880)', 'bsv-bvg'),
+('bvg_min_coordinated_salary', 2027, 3840, 'CHF/yr', '2027 BVG minimum coordinated salary', 'bsv-bvg'),
+('pillar_3a_self_employed_max', 2027, 36288, 'CHF/yr', '2027 Pillar 3a self-employed max (20% of net income; verify final BSV indexation)', 'bsv-bvg'),
+('ahv_max_annual_gross', 2027, 33280, 'CHF/yr', '2027 AHV max annual gross (CHF 2,560/mo x 13 months)', 'bsv-el-2027'),
+('el_living_needs_single', 2027, 21000, 'CHF/yr', '2027 EL living needs single', 'bsv-el-2027'),
+('el_living_needs_couple', 2027, 31500, 'CHF/yr', '2027 EL living needs couple', 'bsv-el-2027'),
+('el_rent_cap_single_r1', 2027, 19260, 'CHF/yr', '2027 EL rent cap single Region 1', 'bsv-el-2027'),
+('el_rent_cap_single_r2', 2027, 18600, 'CHF/yr', '2027 EL rent cap single Region 2', 'bsv-el-2027'),
+('el_rent_cap_single_r3', 2027, 16980, 'CHF/yr', '2027 EL rent cap single Region 3', 'bsv-el-2027')
 ON CONFLICT (param_key, effective_from_year) DO UPDATE SET
     value = EXCLUDED.value,
     unit = EXCLUDED.unit,

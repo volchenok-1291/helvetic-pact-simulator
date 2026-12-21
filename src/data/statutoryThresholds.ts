@@ -1,4 +1,11 @@
 import type { StatutoryThreshold } from '../engine/types';
+import constants2027Json from './constants_2027.json';
+
+export const CONSTANTS_2027 = {
+  ...constants2027Json,
+  // 20% of net income; verify final 2027 BSV indexation
+  PILLAR_3A_SELF_EMPLOYED_MAX: constants2027Json.PILLAR_3A_SELF_EMPLOYED_MAX,
+} as const;
 
 export const STATUTORY_THRESHOLDS: StatutoryThreshold[] = [
   {
@@ -12,7 +19,7 @@ export const STATUTORY_THRESHOLDS: StatutoryThreshold[] = [
   {
     paramKey: 'bvg_entry_threshold',
     effectiveFromYear: 2027,
-    value: 23040,
+    value: CONSTANTS_2027.BVG_ENTRY_THRESHOLD,
     unit: 'CHF/yr',
     notes: '2027 BVG mandatory entry threshold',
     sourceId: 'bsv-bvg',
@@ -28,7 +35,7 @@ export const STATUTORY_THRESHOLDS: StatutoryThreshold[] = [
   {
     paramKey: 'bvg_coordination_deduction',
     effectiveFromYear: 2027,
-    value: 26880,
+    value: CONSTANTS_2027.BVG_COORD_DEDUCTION,
     unit: 'CHF/yr',
     notes: '2027 BVG coordination deduction',
     sourceId: 'bsv-bvg',
@@ -44,10 +51,90 @@ export const STATUTORY_THRESHOLDS: StatutoryThreshold[] = [
   {
     paramKey: 'bvg_min_interest_rate',
     effectiveFromYear: 2027,
-    value: 2.0,
+    value: CONSTANTS_2027.BVG_MIN_INTEREST_RATE * 100,
     unit: '%',
     notes: '2027 BVG mandatory minimum interest rate',
     sourceId: 'bsv-bvg',
+  },
+  {
+    paramKey: 'bvg_upper_mandatory_limit',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.BVG_UPPER_MANDATORY_LIMIT,
+    unit: 'CHF/yr',
+    notes: '2027 BVG upper mandatory insured salary ceiling',
+    sourceId: 'bsv-bvg',
+  },
+  {
+    paramKey: 'bvg_max_coordinated_salary',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.BVG_MAX_COORDINATED_SALARY,
+    unit: 'CHF/yr',
+    notes: '2027 BVG maximum coordinated salary',
+    sourceId: 'bsv-bvg',
+  },
+  {
+    paramKey: 'bvg_min_coordinated_salary',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.BVG_MIN_COORDINATED_SALARY,
+    unit: 'CHF/yr',
+    notes: '2027 BVG minimum coordinated salary',
+    sourceId: 'bsv-bvg',
+  },
+  {
+    paramKey: 'pillar_3a_self_employed_max',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.PILLAR_3A_SELF_EMPLOYED_MAX,
+    unit: 'CHF/yr',
+    notes: '2027 Pillar 3a self-employed max (20% of net income; verify final 2027 BSV indexation)',
+    sourceId: 'bsv-bvg',
+  },
+  {
+    paramKey: 'ahv_max_annual_gross',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.AHV_MAX_ANNUAL_GROSS,
+    unit: 'CHF/yr',
+    notes: '2027 AHV max annual gross (CHF 2,560/mo x 13 months)',
+    sourceId: 'bsv-el-2027',
+  },
+  {
+    paramKey: 'el_living_needs_single',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.EL_LIVING_NEEDS_SINGLE,
+    unit: 'CHF/yr',
+    notes: '2027 EL living needs single',
+    sourceId: 'bsv-el-2027',
+  },
+  {
+    paramKey: 'el_living_needs_couple',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.EL_LIVING_NEEDS_COUPLE,
+    unit: 'CHF/yr',
+    notes: '2027 EL living needs couple',
+    sourceId: 'bsv-el-2027',
+  },
+  {
+    paramKey: 'el_rent_cap_single_r1',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.EL_RENT_CAP_SINGLE.region1,
+    unit: 'CHF/yr',
+    notes: '2027 EL rent cap single Region 1',
+    sourceId: 'bsv-el-2027',
+  },
+  {
+    paramKey: 'el_rent_cap_single_r2',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.EL_RENT_CAP_SINGLE.region2,
+    unit: 'CHF/yr',
+    notes: '2027 EL rent cap single Region 2',
+    sourceId: 'bsv-el-2027',
+  },
+  {
+    paramKey: 'el_rent_cap_single_r3',
+    effectiveFromYear: 2027,
+    value: CONSTANTS_2027.EL_RENT_CAP_SINGLE.region3,
+    unit: 'CHF/yr',
+    notes: '2027 EL rent cap single Region 3',
+    sourceId: 'bsv-el-2027',
   },
   {
     paramKey: 'alv_insured_salary_cap',

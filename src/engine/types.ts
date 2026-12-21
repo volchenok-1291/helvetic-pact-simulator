@@ -58,6 +58,16 @@ export interface StatutoryThreshold {
     | 'bvg_entry_threshold'
     | 'bvg_coordination_deduction'
     | 'bvg_min_interest_rate'
+    | 'bvg_upper_mandatory_limit'
+    | 'bvg_max_coordinated_salary'
+    | 'bvg_min_coordinated_salary'
+    | 'pillar_3a_self_employed_max'
+    | 'ahv_max_annual_gross'
+    | 'el_living_needs_single'
+    | 'el_living_needs_couple'
+    | 'el_rent_cap_single_r1'
+    | 'el_rent_cap_single_r2'
+    | 'el_rent_cap_single_r3'
     | 'alv_insured_salary_cap'
     | 'ahv_iv_eo_rate'
     | 'ahv_non_employed_min'
@@ -114,12 +124,25 @@ export type PresetId =
   | 'pact_2_0'
   | 'custom';
 
+export type CoordMode = 'flat' | 'prorated' | 'percent20';
+export type HousingHorizon = '2027_2030' | '2035_2045';
+
+export interface SurgicalPolicyModules {
+  autoArt46: boolean;            // false = Opt-in (~15%), true = Automatic via AHV-Ausgleichskasse (95% > CHF 23,040)
+  coordMode: CoordMode;          // 'flat' | 'prorated' | 'percent20'
+  alvBvgCreditRate: number;      // 0..10 (% of insured salary during ALV / retraining)
+  vestedEquityDefault: boolean;  // false = 0.75% cash yield, true = 4.5% nominal global equity yield
+  subjektBudget: number;         // 0..2.5 CHF Bn/yr (0-yr lag, 95% targeting efficiency)
+  coopBudget: number;            // 0..2.5 CHF Bn/yr (10-15 yr ramp, 60% targeting, 35% cantonal opportunity cost)
+}
+
 export interface ScenarioConfig {
   schemaVersion: 1;
   presetId: PresetId;
   selectedYear: number; // 2025..2035
   levers: PrimaryLevers;
   advanced: AdvancedStatutoryParams;
+  policyModules: SurgicalPolicyModules;
   events: PolicyEventConfig[];
 }
 
@@ -164,15 +187,77 @@ export interface WaterfallStep {
   sourceId: string;
 }
 
+export interface InsuredSalaryInput {
+  grossIncome: number;
+  jobsCount?: number;
+  pensum?: number; // 0..1, default 1
+  autoArt46: boolean;
+  coordMode: CoordMode;
+  use2027Thresholds?: boolean;
+  capMandatory?: boolean;
+}
+
 export interface BvgCliffInput {
   displacementAge: number;     // 35..58, default 45
   annualSalaryChf: number;     // 60000..220000, default 135000
   currentBalanceChf: number;   // default 220000
   useSuperMandatory22: boolean;// false = statutory 15%/18%, true = 22%
-  vestedReturnPct: number;     // default 0.5
+  vestedReturnPct: number;     // fallback when vestedEquityDefault is omitted
   realFundReturnPct: number;   // default 2.0
-  portableBvgEnabled: boolean; // false = frozen vested account; true = continued credits
-  use2027Thresholds: boolean;  // 2026 vs 2027 coordination deduction
+  portableBvgEnabled?: boolean; // legacy test compatibility
+  use2027Thresholds: boolean;  // 2026 vs 2027 thresholds
+  jobsCount?: number;
+  pensum?: number;
+  autoArt46?: boolean;
+  coordMode?: CoordMode;
+  alvBvgCreditRate?: number;
+  vestedEquityDefault?: boolean;
+}
+
+export interface HousingImpactInput {
+  yearsElapsed: number;
+  subjektBudget: number;
+  coopBudget: number;
+}
+
+export interface HousingImpactResult {
+  coopMaturity: number;
+  subjektEffectiveRelief: number;
+  coopEffectiveRelief: number;
+  totalEffectiveRelief: number;
+  coopOpportunityCost: number;
+  netFiscalCost: number;
+}
+
+export type CohortId =
+  | 'mid_career_renters'
+  | 'fragmented_gig_pivots'
+  | 'locked_out_graduates'
+  | 'late_career'
+  | 'homeowners'
+  | 'freelance_and_coop_tenants';
+
+export interface CohortDefinition {
+  id: CohortId;
+  weight: number;
+  baseBvgMult: number;
+  rentMult: number;
+}
+
+export interface CohortExposureRow {
+  id: CohortId;
+  weight: number;
+  workers: number;
+  bvgMult: number;
+  rentMult: number;
+}
+
+export interface CohortExposureResult {
+  rows: CohortExposureRow[];
+  aggregateBvgExposure: number;
+  aggregateRentExposure: number;
+  multiJobUptakePct: number;
+  delayedElSavingsBn: number;
 }
 
 export interface BvgProjectionPoint {

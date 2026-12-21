@@ -11,6 +11,57 @@ export interface ReleaseNote {
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: 'v1.2.0',
+    date: '2026-12-21',
+    status: 'released',
+    title: {
+      en: 'Statutory 2027 Alignment, Surgical BVG Portability & Housing Shield Realism',
+      fr: 'Alignement légal 2027, portabilité LPP ciblée & réalisme du bouclier logement',
+      de: 'Rechtsstand 2027, gezielte BVG-Portabilität & Wohnschutz-Realismus',
+      it: 'Allineamento legale 2027, portabilità LPP mirata & realismo scudo abitativo',
+      rm: 'Aliniament legal 2027, portabladad LPP precisa & realissem dal scut d’abitar',
+    },
+    summary: {
+      en: 'Updates all AHV, BVG, and EL thresholds to official January 1, 2027 Swiss statutory figures, replaces the binary Portable BVG toggle with four surgical policy levers, introduces the Subjektförderung vs. Objektförderung Housing Shield, and adds the 6-cohort household exposure engine.',
+      fr: 'Met à jour tous les seuils AVS, LPP et PC selon les valeurs légales suisses du 1er janvier 2027, remplace le bouton binaire LPP portable par quatre leviers ciblés, introduit le bouclier logement (aide à la personne vs à la pierre) et ajoute le moteur d’exposition à 6 cohortes.',
+      de: 'Aktualisiert alle AHV-, BVG- und EL-Grenzwerte auf den offiziellen Schweizer Rechtsstand vom 1. Januar 2027, ersetzt den binären Portable-BVG-Schalter durch vier gezielte Hebel, führt den Wohnschutz-Split (Subjekt- vs. Objektförderung) ein und ergänzt die 6-Kohorten-Haushaltsmatrix.',
+      it: 'Aggiorna tutte le soglie AVS, LPP e PC ai valori legali svizzeri del 1° gennaio 2027, sostituisce il selettore binario LPP portatile con quattro leve mirate, introduce lo scudo abitativo (Subjektförderung vs. Objektförderung) e aggiunge il motore di esposizione a 6 coorti.',
+      rm: 'Actualisescha tut las limitas AVS, LPP e PC tenor ils valurs legals svizzers dal 1. da schaner 2027, remplazza il buttun binar LPP portabla cun quatter levers precis, introducescha il scut d’abitar (Subjektförderung vs. Objektförderung) ed agiunta la matritga da 6 cohortas.',
+    },
+    highlights: {
+      en: [
+        '2027 Swiss Law Baseline: Official Jan 1, 2027 figures in constants_2027.json (BVG entry CHF 23,040; coordination deduction CHF 26,880; 2.0% min interest; regional EL rent caps CHF 19,260 / 18,600 / 16,980; AHV max gross CHF 33,280).',
+        'Surgical BVG Controls: Automatic Art. 46 multi-job aggregation (15% opt-in vs. 95% auto), 3-way Coordination Deduction formula (flat, pro-rated, 20%), and ALV/Retraining BVG savings credits (0%–10%) with optional 4.5% equity default for vested-benefits accounts.',
+        'Housing Shield Realism (Subjekt vs. Objekt): Splits housing relief into immediate means-tested rent relief (95% targeting, 0-yr lag) and cost-rent cooperatives (10–15 yr ramp, 40% lock-in leakage, 35% cantonal opportunity cost), with a 2027–2030 Construction Lag Alert and direct feed into Tab 1 & Tab 2.',
+        '6-Cohort Exposure Engine & Legacy Migration: Groups displaced households across 6 weighted cohorts (sum = 1.00) and automatically migrates legacy portableBvgCoop: true links to autoArt46: true, coordMode: prorated, and subjektBudget: 0.8.',
+      ],
+      fr: [
+        'Base légale suisse 2027 : chiffres officiels au 1er janv. 2027 dans constants_2027.json (seuil d’entrée LPP 23 040 CHF ; déduction de coordination 26 880 CHF ; intérêt min. 2,0% ; plafonds de loyer PC 19 260 / 18 600 / 16 980 CHF ; AVS max 33 280 CHF).',
+        'Leviers LPP ciblés : agrégation automatique art. 46 multi-emplois (15% facultatif vs 95% auto), formule de coordination à 3 choix (forfait, prorata, 20%) et bonifications AC/reconversion (0%–10%) avec option actions 4,5% sur le libre passage.',
+        'Réalisme du bouclier logement (Subjekt vs Objekt) : distingue l’aide directe au loyer (ciblage 95%, délai 0 an) des coopératives (montée 10–15 ans, 40% d’aubaine, 35% coût d’opportunité cantonal), avec alerte de délai 2027–2030 et flux directs dans les onglets 1 et 2.',
+        'Matrice à 6 cohortes & migration : répartit les ménages déplacés en 6 cohortes pondérées (somme = 1,00) et migre automatiquement les anciens liens portableBvgCoop: true vers autoArt46: true, coordMode: prorated et subjektBudget: 0,8.',
+      ],
+      de: [
+        'Schweizer Rechtsstand 2027: Offizielle Werte per 1. Jan. 2027 in constants_2027.json (BVG-Eintrittsschwelle CHF 23’040; Koordinationsabzug CHF 26’880; 2,0% Mindestzins; regionale EL-Mietzinsmaxima CHF 19’260 / 18’600 / 16’980; AHV max. CHF 33’280).',
+        'Gezielte BVG-Steuerung: Automatische Art. 46 Mehrfachbeschäftigungs-Aggregation (15% Opt-in vs. 95% Auto), 3-teilige Koordinationsabzugs-Formel (Pauschal, Pro rata, 20%) und ALV-/Umschulungs-Spargutschriften (0%–10%) mit optionalem 4,5%-Aktien-Standard.',
+        'Wohnschutz-Realismus (Subjekt vs. Objekt): Trennt bedarfsgeprüfte Mietzuschüsse (95% Zielgenauigkeit, 0 Jahre Verzug) von Kostenmiete-Genossenschaften (10–15 Jahre Bauanlauf, 40% Mitnahmeeffekt, 35% kantonale Opportunitätskosten) samt 2027–2030 Bauzeit-Warnung und direkter Tab-1/2-Anbindung.',
+        '6-Kohorten-Matrix & Migration: Gliedert verdrängte Haushalte in 6 gewichtete Kohorten (Summe = 1,00) und migriert alte portableBvgCoop: true-Links automatisch auf autoArt46: true, coordMode: prorated und subjektBudget: 0,8.',
+      ],
+      it: [
+        'Base legale svizzera 2027: cifre ufficiali dal 1° gen. 2027 in constants_2027.json (soglia d’entrata LPP CHF 23’040; deduzione di coordinamento CHF 26’880; interesse min. 2,0%; massimali pigione PC CHF 19’260 / 18’600 / 16’980; AVS max CHF 33’280).',
+        'Controlli LPP mirati: aggregazione automatica art. 46 multi-impiego (15% opt-in vs. 95% auto), formula di coordinamento a 3 opzioni (fissa, pro rata, 20%) e accrediti LPP AD/riqualificazione (0%–10%) con opzione azionaria 4,5% sul libero passaggio.',
+        'Realismo scudo abitativo (Subjekt vs. Objekt): separa il sostegno diretto all’affitto (efficienza 95%, ritardo 0 anni) dalle cooperative (avvio 10–15 anni, 40% dispersione, 35% costo opportunità cantonale), con avviso ritardo 2027–2030 e flusso diretto nelle schede 1 e 2.',
+        'Motore a 6 coorti & migrazione: suddivide i nuclei familiari in 6 coorti ponderate (somma = 1,00) e migra automaticamente i vecchi link portableBvgCoop: true in autoArt46: true, coordMode: prorated e subjektBudget: 0,8.',
+      ],
+      rm: [
+        'Basa legala svizra 2027: cifras uffizialas dal 1. da schaner 2027 en constants_2027.json (limita d’entrada LPP CHF 23’040; deducziun da coordinaziun CHF 26’880; tschains min. 2,0%; maximas da tschains PC CHF 19’260 / 18’600 / 16’980; AVS max CHF 33’280).',
+        'Levers LPP precis: aggregaziun automatica art. 46 pliras plazzas (15% facultativ vs. 95% auto), furmla da coordinaziun a 3 modas (pauschal, pro rata, 20%) e credits LPP AD/requalificaziun (0%–10%) cun opziun d’aczias 4,5% sin libra cunvegnientscha.',
+        'Realissem dal scut d’abitar (Subjekt vs. Objekt): separa il sustegn direct al tschains (effizienza 95%, retard 0 onns) da las cooperativas (10–15 onns construcziun, 40% sperdita, 35% custs d’opportunitad chantunals), cun avis 2027–2030 e colliaziun directa en Tabs 1 e 2.',
+        'Matritga da 6 cohortas & migraziun: repartescha las chasadas en 6 cohortas ponderadas (summa = 1,00) e migrescha automaticamain vegls links portableBvgCoop: true sin autoArt46: true, coordMode: prorated e subjektBudget: 0,8.',
+      ],
+    },
+  },
+  {
     version: 'v1.1.1',
     date: '2026-12-20',
     status: 'released',

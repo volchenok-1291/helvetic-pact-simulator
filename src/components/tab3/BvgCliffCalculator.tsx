@@ -1,18 +1,29 @@
 import { useMemo, useState } from 'react';
 import type { EChartsCoreOption } from 'echarts/core';
+import { Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { calculateBvgCliff } from '../../engine/bvgCalculator';
+import type { CoordMode, SurgicalPolicyModules } from '../../engine/types';
 import { formatChf, type SupportedLang } from '../../i18n';
 import { CitationBadge } from '../common/CitationBadge';
 import { EChartCanvas } from '../common/EChartCanvas';
 
 interface BvgCliffCalculatorProps {
   use2027Thresholds: boolean;
+  policyModules: SurgicalPolicyModules;
+  onUpdatePolicyModule: <K extends keyof SurgicalPolicyModules>(
+    key: K,
+    value: SurgicalPolicyModules[K],
+  ) => void;
   onInspect: (sourceId: string, metricLabel?: string, metricValue?: string) => void;
 }
 
+const COORD_MODES: CoordMode[] = ['flat', 'prorated', 'percent20'];
+
 export function BvgCliffCalculator({
   use2027Thresholds,
+  policyModules,
+  onUpdatePolicyModule,
   onInspect,
 }: BvgCliffCalculatorProps) {
   const { t, i18n } = useTranslation();
@@ -21,9 +32,9 @@ export function BvgCliffCalculator({
   const [displacementAge, setDisplacementAge] = useState(45);
   const [annualSalaryChf, setAnnualSalaryChf] = useState(135000);
   const [currentBalanceChf, setCurrentBalanceChf] = useState(220000);
+  const [jobsCount, setJobsCount] = useState(1);
+  const [pensumPct, setPensumPct] = useState(100);
   const [useSuperMandatory22, setUseSuperMandatory22] = useState(false);
-  const [vestedReturnPct, setVestedReturnPct] = useState(0.5);
-  const [portableBvgEnabled, setPortableBvgEnabled] = useState(true);
 
   const result = useMemo(
     () =>
@@ -32,19 +43,28 @@ export function BvgCliffCalculator({
         annualSalaryChf,
         currentBalanceChf,
         useSuperMandatory22,
-        vestedReturnPct,
-        realFundReturnPct: 2.0,
-        portableBvgEnabled,
+        vestedReturnPct: policyModules.vestedEquityDefault ? 4.5 : 0.75,
+        realFundReturnPct: use2027Thresholds ? 2.0 : 1.25,
         use2027Thresholds,
+        jobsCount,
+        pensum: pensumPct / 100,
+        autoArt46: policyModules.autoArt46,
+        coordMode: policyModules.coordMode,
+        alvBvgCreditRate: policyModules.alvBvgCreditRate,
+        vestedEquityDefault: policyModules.vestedEquityDefault,
       }),
     [
       displacementAge,
       annualSalaryChf,
       currentBalanceChf,
       useSuperMandatory22,
-      vestedReturnPct,
-      portableBvgEnabled,
       use2027Thresholds,
+      jobsCount,
+      pensumPct,
+      policyModules.autoArt46,
+      policyModules.coordMode,
+      policyModules.alvBvgCreditRate,
+      policyModules.vestedEquityDefault,
     ],
   );
 
@@ -78,21 +98,17 @@ export function BvgCliffCalculator({
           itemStyle: { color: '#D93025' },
           data: result.points.map((p) => p.displacedVestedChf),
         },
-        ...(portableBvgEnabled
-          ? [
-              {
-                name: t('tab3.seriesPortable'),
-                type: 'line',
-                smooth: true,
-                lineStyle: { width: 2.5, color: '#0F8B78' },
-                itemStyle: { color: '#0F8B78' },
-                data: result.points.map((p) => p.portableBvgChf),
-              },
-            ]
-          : []),
+        {
+          name: t('tab3.seriesSurgicalReform'),
+          type: 'line',
+          smooth: true,
+          lineStyle: { width: 2.5, color: '#0F8B78' },
+          itemStyle: { color: '#0F8B78' },
+          data: result.points.map((p) => p.portableBvgChf),
+        },
       ],
     };
-  }, [result, portableBvgEnabled, t]);
+  }, [result, t]);
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-4">
@@ -117,9 +133,9 @@ export function BvgCliffCalculator({
           </div>
         </div>
         <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-          <div className="text-[11px] text-[#575B5F]">{t('tab3.annuityLoss')}</div>
+          <div className="text-[11px] text-[#575B5F]">{t('tab3.insuredSalaryLabel')}</div>
           <div className="text-base font-bold tabular-nums text-[#111111]">
-            {formatChf(result.annualAnnuityLossChf, lang)} / yr
+            {formatChf(result.coordinatedSalaryChf, lang)}
           </div>
         </div>
         <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
@@ -130,8 +146,9 @@ export function BvgCliffCalculator({
         </div>
       </div>
 
-      <EChartCanvas option={option} heightClassName="h-[260px]" />
+      <EChartCanvas option={option} heightClassName="h-[240px]" />
 
+      {/* Household & Career Parameters */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div className="space-y-1">
           <div className="flex justify-between">
@@ -156,7 +173,7 @@ export function BvgCliffCalculator({
           </div>
           <input
             type="range"
-            min={60000}
+            min={25000}
             max={220000}
             step={5000}
             value={annualSalaryChf}
@@ -181,25 +198,131 @@ export function BvgCliffCalculator({
           />
         </div>
 
-        <div className="space-y-1">
-          <div className="flex justify-between">
-            <span className="font-medium">{t('tab3.vestedReturn')}</span>
-            <span className="font-bold tabular-nums">{vestedReturnPct.toFixed(1)}%</span>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="space-y-1">
+            <div className="flex justify-between">
+              <span className="font-medium">{t('tab3.jobsCount')}</span>
+              <span className="font-bold tabular-nums">{jobsCount}</span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={4}
+              step={1}
+              value={jobsCount}
+              onChange={(e) => setJobsCount(Number(e.target.value))}
+              className="w-full accent-[#D52B1E]"
+            />
           </div>
-          <input
-            type="range"
-            min={0.0}
-            max={2.0}
-            step={0.1}
-            value={vestedReturnPct}
-            onChange={(e) => setVestedReturnPct(Number(e.target.value))}
-            className="w-full accent-[#D52B1E]"
-          />
+          <div className="space-y-1">
+            <div className="flex justify-between">
+              <span className="font-medium">{t('tab3.pensumLabel')}</span>
+              <span className="font-bold tabular-nums">{pensumPct}%</span>
+            </div>
+            <input
+              type="range"
+              min={20}
+              max={100}
+              step={10}
+              value={pensumPct}
+              onChange={(e) => setPensumPct(Number(e.target.value))}
+              className="w-full accent-[#D52B1E]"
+            />
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 pt-1 text-xs">
-        <label className="inline-flex items-center gap-2 cursor-pointer">
+      {/* 3 Surgical BVG Levers */}
+      <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-3 text-xs">
+        <div className="font-bold text-[#111111]">{t('tab3.surgicalLeversTitle')}</div>
+
+        {/* Lever 1: Automatic Art. 46 BVG Aggregation */}
+        <label className="flex items-start gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={policyModules.autoArt46}
+            onChange={(e) => onUpdatePolicyModule('autoArt46', e.target.checked)}
+            className="mt-0.5 accent-[#D52B1E]"
+          />
+          <div className="space-y-0.5">
+            <div className="font-semibold text-[#111111]">{t('tab3.autoArt46Label')}</div>
+            <div className="text-[11px] text-[#575B5F]">
+              {policyModules.autoArt46
+                ? t('tab3.autoArt46ActiveDesc')
+                : t('tab3.autoArt46OptInDesc')}
+            </div>
+          </div>
+        </label>
+
+        {/* Lever 2: Coordination Deduction Formula (3-way selector) */}
+        <div className="space-y-1.5">
+          <div className="font-semibold text-[#111111]">{t('tab3.coordModeLabel')}</div>
+          <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t('tab3.coordModeLabel')}>
+            {COORD_MODES.map((mode) => {
+              const active = policyModules.coordMode === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => onUpdatePolicyModule('coordMode', mode)}
+                  className={`px-2 py-1.5 rounded-md border text-[11px] font-semibold transition-colors ${
+                    active
+                      ? 'bg-[#D52B1E] text-white border-[#D52B1E]'
+                      : 'bg-white text-[#111111] border-slate-200 hover:border-slate-400'
+                  }`}
+                >
+                  {t(`tab3.coordModes.${mode}`)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Lever 3a: ALV / Retraining BVG Savings Credit (0% to 10%) */}
+        <div className="space-y-1">
+          <div className="flex justify-between">
+            <span className="font-semibold text-[#111111]">{t('tab3.alvBvgCreditLabel')}</span>
+            <span className="font-bold tabular-nums text-[#D52B1E]">
+              {policyModules.alvBvgCreditRate}%
+            </span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={10}
+            step={1}
+            value={policyModules.alvBvgCreditRate}
+            onChange={(e) => onUpdatePolicyModule('alvBvgCreditRate', Number(e.target.value))}
+            className="w-full accent-[#D52B1E]"
+          />
+        </div>
+
+        {/* Lever 3b: Vested Account Equity Default + Lump-Sum vs Annuity Note */}
+        <label className="flex items-start gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={policyModules.vestedEquityDefault}
+            onChange={(e) => onUpdatePolicyModule('vestedEquityDefault', e.target.checked)}
+            className="mt-0.5 accent-[#D52B1E]"
+          />
+          <div className="space-y-0.5">
+            <div className="font-semibold text-[#111111]">
+              {t('tab3.vestedEquityLabel')}
+            </div>
+            <div className="text-[11px] text-[#575B5F]">
+              {policyModules.vestedEquityDefault
+                ? t('tab3.vestedEquityActive')
+                : t('tab3.vestedCashDefault')}
+            </div>
+          </div>
+        </label>
+
+        <div className="flex items-start gap-2 rounded-md border border-slate-200 bg-white p-2 text-[11px] text-[#575B5F]">
+          <Info className="w-3.5 h-3.5 text-[#1A73E8] shrink-0 mt-0.5" />
+          <span>{t('tab3.vestedTradeoffNote')}</span>
+        </div>
+
+        <label className="inline-flex items-center gap-2 cursor-pointer pt-1">
           <input
             type="checkbox"
             checked={useSuperMandatory22}
@@ -207,15 +330,6 @@ export function BvgCliffCalculator({
             className="accent-[#D52B1E]"
           />
           <span>{t('tab3.superMandatory')}</span>
-        </label>
-        <label className="inline-flex items-center gap-2 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={portableBvgEnabled}
-            onChange={(e) => setPortableBvgEnabled(e.target.checked)}
-            className="accent-[#D52B1E]"
-          />
-          <span>{t('tab3.portableToggle')}</span>
         </label>
       </div>
     </section>

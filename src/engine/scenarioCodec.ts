@@ -1,6 +1,7 @@
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import { z } from 'zod';
 import { POLICY_EVENT_TEMPLATES } from '../data/policyTemplates';
+import { clonePreset, DEFAULT_POLICY_MODULES } from '../data/presets';
 import type { ScenarioConfig } from './types';
 
 export const URL_CHAR_LIMIT = 2000;
@@ -37,14 +38,57 @@ export const PolicyEventConfigSchema = z.object({
   sourceId: z.string().min(1),
 });
 
+export const SurgicalPolicyModulesSchema = z.object({
+  autoArt46: z.boolean(),
+  coordMode: z.enum(['flat', 'prorated', 'percent20']),
+  alvBvgCreditRate: z.number().min(0).max(10),
+  vestedEquityDefault: z.boolean(),
+  subjektBudget: z.number().min(0).max(2.5),
+  coopBudget: z.number().min(0).max(2.5),
+});
+
 export const ScenarioConfigSchema = z.object({
   schemaVersion: z.literal(1),
   presetId: z.enum(['baseline', 'high_disruption', 'five_pillar', 'pact_2_0', 'custom']),
   selectedYear: z.number().int().min(2025).max(2035),
   levers: PrimaryLeversSchema,
   advanced: AdvancedStatutoryParamsSchema,
+  policyModules: SurgicalPolicyModulesSchema.default({ ...DEFAULT_POLICY_MODULES }),
   events: z.array(PolicyEventConfigSchema),
 });
+
+function migrateLegacyScenarioPayload(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object') return raw;
+  const obj = raw as Record<string, unknown>;
+  const levers =
+    obj.levers && typeof obj.levers === 'object'
+      ? (obj.levers as Record<string, unknown>)
+      : undefined;
+  const advanced =
+    obj.advanced && typeof obj.advanced === 'object'
+      ? (obj.advanced as Record<string, unknown>)
+      : undefined;
+
+  const hasLegacyFlag =
+    obj.portableBvgCoop === true ||
+    levers?.portableBvgCoop === true ||
+    advanced?.portableBvgCoop === true;
+
+  if (hasLegacyFlag && !obj.policyModules) {
+    obj.policyModules = {
+      ...DEFAULT_POLICY_MODULES,
+      autoArt46: true,
+      coordMode: 'prorated',
+      subjektBudget: 0.8,
+    };
+  }
+
+  if ('portableBvgCoop' in obj) delete obj.portableBvgCoop;
+  if (levers && 'portableBvgCoop' in levers) delete levers.portableBvgCoop;
+  if (advanced && 'portableBvgCoop' in advanced) delete advanced.portableBvgCoop;
+
+  return obj;
+}
 
 export function encodeScenarioToHash(config: ScenarioConfig): {
   encoded: string;
@@ -70,11 +114,22 @@ export function encodeScenarioToHash(config: ScenarioConfig): {
 
 export function decodeScenarioFromHash(hash: string): ScenarioConfig | null {
   try {
+    if (hash.includes('portableBvgCoop=true') && !hash.startsWith('#s=')) {
+      const migrated = clonePreset('baseline');
+      migrated.presetId = 'custom';
+      migrated.policyModules = {
+        ...DEFAULT_POLICY_MODULES,
+        autoArt46: true,
+        coordMode: 'prorated',
+        subjektBudget: 0.8,
+      };
+      return migrated;
+    }
     const clean = hash.startsWith('#s=') ? hash.slice(3) : hash;
     if (!clean) return null;
     const decompressed = decompressFromEncodedURIComponent(clean);
     if (!decompressed) return null;
-    const parsed = JSON.parse(decompressed);
+    const parsed = migrateLegacyScenarioPayload(JSON.parse(decompressed)) as Record<string, unknown>;
     if (parsed && Array.isArray(parsed.events)) {
       parsed.events = parsed.events.map((e: Record<string, unknown>) => {
         if (e.name === '_' && typeof e.templateKey === 'string') {
@@ -98,7 +153,7 @@ export function parseScenarioJson(rawJson: string): {
   error: string;
 } {
   try {
-    const parsed = JSON.parse(rawJson);
+    const parsed = migrateLegacyScenarioPayload(JSON.parse(rawJson));
     const validated = ScenarioConfigSchema.safeParse(parsed);
     if (!validated.success) {
       return { ok: false, error: validated.error.issues[0]?.message ?? 'Invalid scenario schema' };

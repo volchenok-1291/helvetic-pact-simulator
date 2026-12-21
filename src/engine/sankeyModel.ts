@@ -6,6 +6,7 @@ import {
   ANCHOR_FLOWS_2035_HIGH_DISRUPTION,
 } from '../data/baselines';
 import { balanceAndClampLinks, computeInstitutionBalances } from './conservation';
+import { calcCohortExposure, calcHousingImpact } from './housingAndCohorts';
 import { computePolicyImpactForYear } from './policyEvents';
 import type {
   AnnualFlowResult,
@@ -123,6 +124,83 @@ export function simulateYearFlows(
 
     const totalTaxOffsetBn = policyImpact.taxAndLevyBn + standaloneCaptureBn;
     const totalPayrollRecoveryBn = policyImpact.payrollAndSavingsBn;
+
+    // 4. Housing Shield Split (Subjekt vs Objekt) & 6-Cohort Delayed EL Savings
+    const pm = config.policyModules;
+    if (pm && (pm.subjektBudget > 0 || pm.coopBudget > 0)) {
+      const yearsElapsed = Math.max(0, year - 2027);
+      const housing = calcHousingImpact({
+        yearsElapsed,
+        subjektBudget: pm.subjektBudget,
+        coopBudget: pm.coopBudget,
+      });
+      const rawDisruption =
+        (config.levers.highWageAiDisplacementPct * 0.65 +
+          config.levers.midWageAutomationPct * 0.35) /
+        100;
+      const cohort = calcCohortExposure({
+        displacedJobs: Math.round(546098 * rawDisruption),
+        policyModules: pm,
+        yearsElapsed,
+      });
+
+      if (housing.netFiscalCost > 0) {
+        const taxElLink = baseLinks.find(
+          (l) =>
+            l.stage === 'input_to_institution' &&
+            l.source === 'Taxes_VAT' &&
+            l.target === 'EL_Social',
+        );
+        if (taxElLink) {
+          taxElLink.value += housing.netFiscalCost;
+        } else {
+          baseLinks.push({
+            stage: 'input_to_institution',
+            source: 'Taxes_VAT',
+            target: 'EL_Social',
+            value: housing.netFiscalCost,
+            sourceId: 'swiss-econ-housing-2026',
+          });
+        }
+
+        const elOutLink = baseLinks.find(
+          (l) =>
+            l.stage === 'institution_to_output' &&
+            l.source === 'EL_Social' &&
+            l.target === 'Social_EL',
+        );
+        const elReserveLink = baseLinks.find(
+          (l) =>
+            l.stage === 'institution_to_output' &&
+            l.source === 'EL_Social' &&
+            l.target === 'Reserves_Admin',
+        );
+
+        const netSocialOutDelta = Math.max(
+          0,
+          housing.totalEffectiveRelief - cohort.delayedElSavingsBn,
+        );
+        const remainderToAdmin = Math.max(
+          0,
+          housing.netFiscalCost - netSocialOutDelta,
+        );
+
+        if (elOutLink) {
+          elOutLink.value += netSocialOutDelta;
+        }
+        if (elReserveLink) {
+          elReserveLink.value += remainderToAdmin;
+        } else if (remainderToAdmin > 0.0001) {
+          baseLinks.push({
+            stage: 'institution_to_output',
+            source: 'EL_Social',
+            target: 'Reserves_Admin',
+            value: remainderToAdmin,
+            sourceId: 'swiss-econ-housing-2026',
+          });
+        }
+      }
+    }
 
     if (totalTaxOffsetBn > 0) {
       // Distribute tax/levy offset across AHV (72%), EL_Social (12%), ALV (10%), IV (6%)

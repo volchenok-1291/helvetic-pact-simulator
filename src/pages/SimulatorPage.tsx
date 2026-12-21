@@ -57,6 +57,9 @@ export function SimulatorPage({ initialTab }: SimulatorPageProps) {
         {store.activeTab === 'citizen' && (
           <CitizenImpactTab
             use2027Thresholds={store.config.advanced.use2027Thresholds}
+            policyModules={store.config.policyModules}
+            displacedJobs={store.stressTest.displacedJobs}
+            onUpdatePolicyModule={store.updatePolicyModule}
             onInspect={store.inspectSourceById}
           />
         )}
@@ -65,6 +68,7 @@ export function SimulatorPage({ initialTab }: SimulatorPageProps) {
           <PolicyExportTab
             config={store.config}
             trajectory={store.trajectory}
+            displacedJobs={store.stressTest.displacedJobs}
             onUpdateEvent={store.updateEvent}
             onAddCustomEvent={store.addCustomEvent}
             onImportConfig={store.importConfig}
