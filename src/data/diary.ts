@@ -527,6 +527,29 @@ export const DIARY_ENTRIES: DiaryEntryMeta[] = [
     },
     tags: ['epilogue', 'pact-2', 'dialogue', 'sme'],
   },
+  {
+    slug: 'field-notes-01-stress-testing-pension-housing',
+    series: 'journalistic',
+    publishedAt: '2026-12-21',
+    readingTimeMin: 4,
+    availableLangs: ['en', 'fr', 'de', 'it'],
+    sourceIds: ['bsv-bvg', 'oak-bv-2026', 'seco-unemp-2026', 'scenario-pact2'],
+    title: {
+      en: 'Field Notes — Stress-Testing the "Helvetic 2.0" Pension & Housing Assumptions',
+      fr: 'Notes de terrain — Test de résistance des hypothèses « Helvetic 2.0 » sur les retraites et le logement',
+      de: 'Feldnotizen — Stresstest der «Helvetic 2.0»-Annahmen zu Renten und Wohnen',
+      it: 'Note sul campo — Stress-test delle ipotesi «Helvetic 2.0» su pensioni e alloggi',
+      rm: 'Notas dal champ — Test da stress da las ipotesas «Helvetic 2.0» davart rentas ed abitar',
+    },
+    summary: {
+      en: 'Auditing BVG Art. 46/47a portability, ALV retirement gaps, and Swiss Economics housing data to replace broad pitches with surgical pension and rent-subsidy reforms.',
+      fr: 'Audit de la portabilité LPP (art. 46/47a), des lacunes AC et des données Swiss Economics sur le logement pour privilégier des réformes chirurgicales et la Subjektförderung.',
+      de: 'Prüfung von BVG Art. 46/47a, ALV-Vorsorgelücken und Swiss-Economics-Wohndaten: warum gezielte Reformen und Subjektförderung schneller wirken als Genossenschaften.',
+      it: 'Verifica della portabilità LPP (art. 46/47a), delle lacune AD e dei dati Swiss Economics sugli alloggi per sostituire grandi slogan con riforme mirate e Subjektförderung.',
+      rm: 'Controlla da la portabilitad LPP (art. 46/47a), da las largias AD e da las datas da Swiss Economics per refurmas precisas e sustegns mirads per tschains.',
+    },
+    tags: ['field-notes', 'bvg', 'housing', 'pact-2'],
+  },
 ];
 
 export type DiaryLangArticleModule = {
