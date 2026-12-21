@@ -1,13 +1,15 @@
+export type SecretValue = string | { get(): Promise<string> };
+
 export interface FeedbackEnv {
-  RESEND_API_KEY?: string;
-  FEEDBACK_TO_EMAIL?: string;
-  FEEDBACK_FROM_EMAIL?: string;
-  FEEDBACK_WEBHOOK_URL?: string;
+  RESEND_API_KEY?: SecretValue;
+  FEEDBACK_TO_EMAIL?: SecretValue;
+  FEEDBACK_FROM_EMAIL?: SecretValue;
+  FEEDBACK_WEBHOOK_URL?: SecretValue;
 }
 
 interface PagesFunctionContext {
   request: Request;
-  env: FeedbackEnv;
+  env?: FeedbackEnv;
 }
 
 const VALID_CATEGORIES = new Set([
@@ -20,6 +22,74 @@ const VALID_CATEGORIES = new Set([
 const UPSTREAM_TIMEOUT_MS = 8000;
 const DEFAULT_FROM_EMAIL = 'Helvetic Pact Simulator <onboarding@resend.dev>';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const NAMED_EMAIL_PATTERN = /^[^<>]+<\s*([^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)\s*>$/;
+
+function stripWrappingQuotes(raw: string): string {
+  const trimmed = raw.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+async function readSecret(value: unknown): Promise<string> {
+  if (typeof value === 'string') {
+    return stripWrappingQuotes(value);
+  }
+  if (
+    value &&
+    typeof value === 'object' &&
+    typeof (value as { get?: unknown }).get === 'function'
+  ) {
+    try {
+      const resolved = await (value as { get(): Promise<unknown> }).get();
+      if (typeof resolved === 'string') {
+        return stripWrappingQuotes(resolved);
+      }
+    } catch {
+      return '';
+    }
+  }
+  return '';
+}
+
+function isValidEmailAddress(entry: string): boolean {
+  if (EMAIL_PATTERN.test(entry)) return true;
+  const named = NAMED_EMAIL_PATTERN.exec(entry);
+  return Boolean(named && EMAIL_PATTERN.test(named[1]));
+}
+
+function parseRecipientEmails(raw: string): string[] {
+  if (!raw) return [];
+  return raw
+    .split(',')
+    .map((part) => stripWrappingQuotes(part))
+    .filter((part) => part.length > 0 && isValidEmailAddress(part));
+}
+
+function parseWebhookUrl(raw: string): string | null {
+  if (!raw) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol === 'https:') {
+    return parsed.toString();
+  }
+  if (
+    parsed.protocol === 'http:' &&
+    (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1')
+  ) {
+    return parsed.toString();
+  }
+  return null;
+}
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -153,17 +223,24 @@ export async function onRequestPost(context: PagesFunctionContext): Promise<Resp
   const payload = { category, subject, message, pageContext, contact, receivedAt };
   const formattedText = formatFeedbackText(payload);
 
-  const resendApiKey = context.env.RESEND_API_KEY?.trim();
-  const toEmail = context.env.FEEDBACK_TO_EMAIL?.trim();
-  const fromEmail = context.env.FEEDBACK_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
-  const webhookUrl = context.env.FEEDBACK_WEBHOOK_URL?.trim();
+  const env = context.env ?? {};
+  const [resendApiKey, toEmailRaw, fromEmailRaw, webhookUrlRaw] = await Promise.all([
+    readSecret(env.RESEND_API_KEY),
+    readSecret(env.FEEDBACK_TO_EMAIL),
+    readSecret(env.FEEDBACK_FROM_EMAIL),
+    readSecret(env.FEEDBACK_WEBHOOK_URL),
+  ]);
 
-  if (resendApiKey && toEmail) {
+  const toEmails = parseRecipientEmails(toEmailRaw);
+  const fromEmail = fromEmailRaw || DEFAULT_FROM_EMAIL;
+  const webhookUrl = webhookUrlRaw ? parseWebhookUrl(webhookUrlRaw) : null;
+
+  if (resendApiKey && toEmails.length > 0) {
     const { signal, cleanup } = createTimeoutSignal(UPSTREAM_TIMEOUT_MS);
     try {
       const resendBody: Record<string, unknown> = {
         from: fromEmail,
-        to: [toEmail],
+        to: toEmails,
         subject: `[Helvetic Pact Feedback · ${category}] ${subject}`,
         text: formattedText,
         html: formatFeedbackHtml(payload),
@@ -223,6 +300,13 @@ export async function onRequestPost(context: PagesFunctionContext): Promise<Resp
       cleanup();
     }
   }
+
+  console.warn('POST /api/feedback: ENDPOINT_NOT_CONFIGURED', {
+    hasResendApiKey: Boolean(resendApiKey),
+    hasValidToEmail: toEmails.length > 0,
+    hasFromEmail: Boolean(fromEmailRaw),
+    hasValidWebhookUrl: Boolean(webhookUrl),
+  });
 
   return jsonResponse({ ok: false, code: 'ENDPOINT_NOT_CONFIGURED' }, 501);
 }

@@ -9,7 +9,8 @@ interface WorkerEnv extends FeedbackEnv {
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
-    if (request.method === 'POST' && url.pathname === '/api/feedback') {
+    const normalizedPath = url.pathname.replace(/\/+$/, '') || '/';
+    if (request.method === 'POST' && normalizedPath === '/api/feedback') {
       return onRequestPost({ request, env });
     }
     return env.ASSETS.fetch(request);
